@@ -1,0 +1,437 @@
+<div class="k" data-root="1" onPointerMove="{{ watch }}" onPointerDown="{{ watch }}" style="position: relative; width: 390px; height: 844px; overflow: hidden; background: #EFEDE4; color: #171815; font-family: var(--sans); font-size: 15px; line-height: 1.4; user-select: none; -webkit-user-select: none">
+
+<sc-if value="{{ vToday }}" hint-placeholder-val="{{ true }}">
+<div class="sc in" ref="{{ scRef }}" onScroll="{{ onScroll }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
+<div style="position: relative; height: 1004px">
+<p style="position: absolute; left: 23px; top: 15px; font: italic 34px/1 var(--serif); letter-spacing: -1.6px">Kiri</p>
+<button type="button" onClick="{{ openSettings }}" aria-label="Settings" style="position: absolute; right: 13px; top: 9px; width: 44px; height: 44px; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171815" stroke-width="1.4" aria-hidden="true"><path d="M2 8H22M2 16H22"></path><path d="M15 4.5V11.5M8 12.5V19.5" stroke-width="3"></path></svg></button>
+
+<div style="position: absolute; left: 27px; top: 118px; width: 344px; height: 502px; background: #E2DFD2; border: 1px solid #C4C0B1; box-sizing: border-box"></div>
+<div style="position: absolute; left: 25px; top: 115px; width: 344px; height: 502px; background: #EAE7DB; border: 1px solid #C9C5B7; box-sizing: border-box"></div>
+
+<sc-for list="{{ leaves }}" as="f" hint-placeholder-count="2">
+<div style="{{ f.wrap }}" onPointerDown="{{ f.down }}" onPointerMove="{{ f.move }}" onPointerUp="{{ f.up }}" onPointerCancel="{{ f.up }}">
+<div style="{{ f.page }}">
+<sc-if value="{{ f.a }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; inset: 0; background: #F6F4EC">
+<p style="position: absolute; left: 16px; top: 20px; font: 400 148px/1 var(--serif); letter-spacing: -11px; color: #761D29; font-variant-numeric: lining-nums">02</p>
+<p style="position: absolute; right: 50px; top: 31px; text-align: right; font: 400 13px/1.5 var(--mono)">Saturday<br>January<br>2027</p>
+<p style="position: absolute; right: 15px; top: 30px; font: 500 17px/1 var(--jp); writing-mode: vertical-rl; letter-spacing: .28em">木漏れ日</p>
+<h1 style="position: absolute; left: 20px; top: 184px; width: 306px; font: 400 35px/1.04 var(--serif); letter-spacing: -1.5px">Find something that looks like it is waiting.</h1>
+<img src="assets/d_rojas.png" alt="Two slatted garden chairs, printed in wine-red pixels" draggable="false" style="position: absolute; left: 24px; top: 300px; width: 264px; height: 175.5px; image-rendering: pixelated">
+<svg width="344" height="502" viewBox="0 0 344 502" fill="none" stroke="#171815" stroke-width=".8" style="position: absolute; inset: 0" aria-hidden="true"><path d="M257 311L306 334M234 372L306 396M52 401L46 322"></path><path d="M254 308h6v6h-6zM231 369h6v6h-6zM49 398h6v6h-6z" fill="#F6F4EC"></path></svg>
+<p style="position: absolute; left: 288px; top: 337px; width: 50px; font: 400 12px/1.3 var(--mono)">no one yet</p>
+<p style="position: absolute; left: 288px; top: 399px; width: 50px; font: 400 12px/1.3 var(--mono)">same side</p>
+<p style="position: absolute; left: 20px; top: 303px; font: 400 12px/1.3 var(--mono)">two seats</p>
+</div>
+</sc-if>
+<sc-if value="{{ f.b }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #761D29; color: #EFEDE4">
+<img src="assets/porton.webp" alt="A narrow alley seen past an open gate" draggable="false" style="position: absolute; left: 116px; top: 12px; width: 228px; height: 372px; object-fit: cover">
+<p style="position: absolute; left: 20px; top: 30px; font: 400 13px/1.5 var(--mono)">Saturday<br>02 Jan<br>2027</p>
+<p style="position: absolute; left: 24px; top: 128px; font: 500 30px/1 var(--jp); writing-mode: vertical-rl; letter-spacing: .5em">光の端</p>
+<h1 style="position: absolute; left: 20px; top: 318px; width: 300px; font: 400 47px/.98 var(--serif); letter-spacing: -2.2px">Stand where the light ends.</h1>
+</div>
+</sc-if>
+<sc-if value="{{ f.c }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #F6F4EC; overflow: hidden">
+<p style="position: absolute; left: 20px; top: 30px; font: 400 13px/1.5 var(--mono)">Saturday<br>02 Jan<br>2027</p>
+<div aria-hidden="true" style="position: absolute; left: 168px; top: 34px; transform-origin: 0 0; transform: scaleY(1.62); font: 400 142px/1.3 var(--serif); letter-spacing: -10px; writing-mode: vertical-rl; color: #171815; height: 210px; width: 160px"><span style="position: absolute; left: 0; top: 0; filter: blur(13px); opacity: .75">hush</span><span style="position: absolute; left: 0; top: 0; filter: blur(2.5px); -webkit-mask: linear-gradient(#000 20%, transparent 82%); mask: linear-gradient(#000 20%, transparent 82%)">hush</span></div>
+<h1 style="position: absolute; left: 20px; top: 326px; width: 168px; font: 400 29px/1.08 var(--serif); letter-spacing: -1.1px">Record a sound you usually ignore.</h1>
+</div>
+</sc-if>
+<div style="position: absolute; left: 0; right: 0; top: 0; height: 12px; background: #761D29; box-shadow: 0 1px 0 rgba(23,24,21,.25)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: repeating-linear-gradient(90deg, rgba(23,24,21,.34) 0 3px, transparent 3px 7px)"></div>
+</div>
+<div style="{{ f.flap }}"></div>
+</div>
+</sc-for>
+
+<sc-if value="{{ notTorn }}" hint-placeholder-val="{{ true }}">
+<div style="position: absolute; left: 23px; right: 23px; top: 634px; display: flex; align-items: center; justify-content: space-between">
+<button class="press" type="button" onClick="{{ toCapture }}" style="height: 48px; padding: 0 26px; background: #761D29; color: #F6F4EC; font-size: 16px; font-weight: 500">Observe</button>
+<button type="button" onClick="{{ keepLeaf }}" style="height: 48px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ keepText }}</button>
+<button type="button" onClick="{{ tearNow }}" style="height: 48px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Tear off</button>
+</div>
+</sc-if>
+<sc-if value="{{ torn }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 23px; right: 23px; top: 634px; height: 48px; display: flex; align-items: center; justify-content: space-between">
+<p style="font: italic 19px/1 var(--serif)">{{ tornText }}</p>
+<div style="display: flex; gap: 20px"><button type="button" onClick="{{ keepTorn }}" style="height: 48px; text-decoration: underline; text-underline-offset: 5px">Keep it</button><button type="button" onClick="{{ letGo }}" style="height: 48px; text-decoration: underline; text-underline-offset: 5px">Let it go</button></div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 23px; right: 23px; top: 708px; border-top: 1px solid #A6A79D; padding-top: 14px">
+<p style="font: 400 12px/1.4 var(--mono); color: #55564E">From your archive</p>
+<button type="button" onClick="{{ toChairs }}" style="display: block; width: 344px; margin-top: 6px">
+<span style="display: block; font: 400 28px/1.08 var(--serif); letter-spacing: -1px">You keep photographing chairs nobody is using.</span>
+<span style="display: flex; gap: 6px; margin-top: 14px; align-items: flex-end"><img src="assets/mimbre.webp" alt="Woven café chair" draggable="false" style="width: 150px; height: 124px; object-fit: cover; object-position: 50% 30%"><img src="assets/rojas.webp" alt="Red garden chairs" draggable="false" style="width: 104px; height: 96px; object-fit: cover"><img src="assets/mesa.webp" alt="Chairs around café tables" draggable="false" style="width: 78px; height: 70px; object-fit: cover"></span>
+</button>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vDial }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px">
+<button type="button" onClick="{{ openCity }}" style="position: absolute; left: 23px; top: 18px; width: 344px">
+<span style="display: block; font: 400 12px/1.4 var(--mono); color: #173CAD">{{ cityNote }}</span>
+<span style="display: flex; align-items: center; gap: 10px; font: 400 42px/1.1 var(--serif); letter-spacing: -2px">{{ city }}<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="#171815" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5L8 8.5L15 1.5"></path></svg></span>
+</button>
+<div style="position: absolute; left: 23px; right: 23px; top: 90px; height: 1px; background: #A6A79D"></div>
+<div aria-hidden="true" style="position: absolute; left: 18px; top: 98px; width: 84px; height: 126px; overflow: hidden"><sc-for list="{{ big }}" as="n" hint-placeholder-count="3"><p style="{{ n.style }}">{{ n.t }}</p></sc-for></div>
+<h1 style="position: absolute; left: 108px; top: 108px; width: 276px; font: 400 35px/1.05 var(--serif); letter-spacing: -1.6px; white-space: nowrap">{{ who }}</h1>
+<p style="position: absolute; left: 109px; top: 151px; width: 205px; font: italic 18px/1.22 var(--serif)">{{ sees }}</p>
+<div style="position: absolute; left: 19px; top: 240px; width: 352px; height: 352px; border-radius: 50%; touch-action: none; cursor: grab" onPointerDown="{{ dDown }}" onPointerMove="{{ dMove }}" onPointerUp="{{ dUp }}" onPointerCancel="{{ dUp }}">
+<div style="position: absolute; left: 3px; top: 4px; width: 352px; height: 352px; box-sizing: border-box; border-radius: 50%; background: #E2DFD2; border: 1px solid #C4C0B1"></div>
+<div style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: #F6F4EC; box-shadow: 0 0 0 1px #CFCBBD, 0 1px 2px rgba(23,24,21,.25), 0 9px 18px rgba(23,24,21,.13)"></div>
+<div style="{{ ring }}">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -.3deg, #171815 0 .6deg, transparent .6deg 2.571deg); -webkit-mask: radial-gradient(circle, transparent 165.5px, #000 166px 172px, transparent 172.5px); mask: radial-gradient(circle, transparent 165.5px, #000 166px 172px, transparent 172.5px)"></div>
+<sc-for list="{{ bites }}" as="n" hint-placeholder-count="7"><i style="{{ n.style }}"></i></sc-for>
+<sc-for list="{{ nums }}" as="n" hint-placeholder-count="7"><span style="{{ n.style }}">{{ n.n }}</span></sc-for>
+</div>
+<div style="position: absolute; left: 57px; top: 57px; width: 238px; height: 238px; box-sizing: border-box; border: 1px solid #171815; border-radius: 50%"></div>
+<div aria-hidden="true" style="position: absolute; left: 64px; top: 64px; width: 224px; height: 224px; border-radius: 50%; overflow: hidden; background: #EFEDE4"><sc-for list="{{ views }}" as="n" hint-placeholder-count="3"><img src="{{ n.img }}" alt="" draggable="false" style="{{ n.style }}"></sc-for><div style="position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 3px 5px rgba(23,24,21,.34), inset 0 0 0 1px rgba(23,24,21,.5)"></div></div>
+</div>
+<svg width="18" height="13" viewBox="0 0 18 13" style="position: absolute; left: 186px; top: 225px" aria-hidden="true"><path d="M0 0H18L9 13Z" fill="#173CAD"></path></svg>
+
+<div style="position: absolute; left: 0; right: 0; top: 600px; height: 84px; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); mask: linear-gradient(90deg, transparent, #000 16% 84%, transparent); touch-action: none; cursor: grab" onPointerDown="{{ rDown }}" onPointerMove="{{ rMove }}" onPointerUp="{{ rUp }}" onPointerCancel="{{ rUp }}">
+<div style="{{ ruler }}"><div style="position: absolute; left: -400px; top: 14px; width: 1300px; height: 11px; background: repeating-linear-gradient(90deg, #171815 0 1px, transparent 1px 10px); opacity: .6"></div>
+<sc-for list="{{ times }}" as="t" hint-placeholder-count="5"><button type="button" onClick="{{ t.go }}" style="{{ t.style }}"><i style="position: absolute; left: 49.5px; top: 14px; width: 1px; height: 24px; background: #171815"></i>{{ t.t }}</button></sc-for></div>
+<div style="position: absolute; left: 194px; top: 4px; width: 2px; height: 38px; background: #173CAD"></div>
+</div>
+<button class="press" type="button" onClick="{{ findDetour }}" style="position: absolute; left: 23px; right: 23px; bottom: 18px; height: 54px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 17px; font-weight: 500">Find a detour</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ vTickets }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px">
+<button type="button" onClick="{{ toDial }}" style="position: absolute; left: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Back to the dial</button>
+<h1 style="position: absolute; left: 23px; top: 52px; font: 400 42px/1.05 var(--serif); letter-spacing: -2px">{{ city }}</h1>
+<p style="position: absolute; left: 24px; top: 103px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ query }}</p>
+<div class="sc" onScroll="{{ tixScroll }}" style="position: absolute; left: 0; right: 0; top: 140px; height: 612px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 34px; box-sizing: border-box">
+<sc-for list="{{ tickets }}" as="t" hint-placeholder-count="3">
+<div style="{{ t.shell }}"><div style="{{ t.style }}">
+<button type="button" onClick="{{ t.open }}" aria-label="{{ t.aria }}" style="position: absolute; left: 0; top: 0; width: 322px; height: 446px; overflow: hidden">
+<span style="position: absolute; left: 18px; right: 18px; top: 13px; display: flex; justify-content: space-between; font: 400 13px/1.3 var(--mono)"><span>Detour {{ t.no }}</span><span>{{ t.kind }}</span></span>
+<span style="{{ t.back }}"></span>
+<img src="{{ t.img }}" alt="{{ t.alt }}" draggable="false" style="{{ t.pic }}">
+<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; font: 400 37px/1 var(--serif); letter-spacing: -1.7px">{{ t.name }}</span>
+</button>
+<div style="{{ t.perf }}"></div>
+<p style="position: absolute; left: 18px; top: 464px; width: 158px; color: #171815; font: 400 17px/1.25 var(--serif)">{{ t.task }}</p>
+<p style="position: absolute; right: 18px; top: 458px; color: #171815; font: 400 54px/1 var(--serif); letter-spacing: -3px; font-variant-numeric: lining-nums">{{ t.no }}</p>
+<button type="button" onClick="{{ t.save }}" aria-pressed="{{ t.on }}" style="position: absolute; right: 18px; bottom: 10px; height: 44px; color: #171815; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ t.saveText }}</button>
+<button type="button" onClick="{{ t.open }}" style="position: absolute; left: 18px; bottom: 10px; height: 44px; color: #171815; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">View place</button>
+<sc-if value="{{ t.saved }}" hint-placeholder-val="{{ false }}"><div class="stamp" style="position: absolute; left: 176px; top: 450px; width: 92px; height: 92px; box-sizing: border-box; border: 2px solid #761D29; border-radius: 50%; color: #761D29; transform: rotate(-14deg); pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 500 12px/1.35 var(--mono)"><span>Kiri</span><span style="border-block: 1px solid #761D29; padding: 2px 9px">2. 1. 27</span><span>saved</span></div></sc-if>
+</div></div>
+</sc-for>
+<sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 322px; height: 560px; box-sizing: border-box; border: 1px dashed #173CAD; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end"><p style="font: 400 34px/1.05 var(--serif); letter-spacing: -1.4px; color: #173CAD">Your tickets for {{ city }} will be printed here.</p><p style="margin-top: 14px">This prototype only carries sample tickets for Shanghai.</p></div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vPlace }}" hint-placeholder-val="{{ false }}">
+<div class="sc" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; background: #EFEDE4">
+<img class="grow" src="{{ tk.img }}" alt="{{ tk.alt }}" draggable="false" style="{{ placePic }}">
+<button type="button" onClick="{{ toTickets }}" style="position: absolute; left: 0; top: 18px; height: 44px; padding: 0 18px 0 23px; background: #EFEDE4; font-size: 15px">Back to tickets</button>
+<div class="in" style="padding: 18px 23px 28px">
+<div style="display: flex; justify-content: space-between; font: 400 13px/1.4 var(--mono); color: #173CAD"><span>Detour {{ tk.no }}</span><span>{{ tk.area }}</span></div>
+<h1 style="margin-top: 6px; font: 400 42px/1 var(--serif); letter-spacing: -2px">{{ tk.name }}</h1>
+<p style="margin-top: 6px; font: 400 17px/1.3 var(--jp)">{{ tk.local }}</p>
+<p style="margin-top: 18px; font: 400 21px/1.3 var(--serif)">{{ tk.task }}</p>
+<p style="margin-top: 24px; padding-top: 12px; border-top: 1px solid #A6A79D; font: 400 13px/1.4 var(--mono); color: #55564E">Three things to notice</p>
+<sc-for list="{{ tk.three }}" as="x" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #CFCCBF"><span style="font: 400 34px/1 var(--serif); color: #173CAD; font-variant-numeric: lining-nums">{{ x.n }}</span><span style="font-size: 16px">{{ x.t }}</span></div></sc-for>
+<div style="margin-top: 18px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 0; font-size: 14px"><span style="color: #55564E">Access</span><span>{{ tk.access }}</span><span style="color: #55564E">You have</span><span>{{ q30 }}</span></div>
+<button class="press" type="button" onClick="{{ begin }}" style="margin-top: 22px; width: 100%; height: 54px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 17px; font-weight: 500">Begin detour</button>
+<button type="button" onClick="{{ tk.save }}" aria-pressed="{{ tk.on }}" style="margin-top: 6px; height: 48px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ tk.saveText }}</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vSpecies }}" hint-placeholder-val="{{ false }}">
+<div class="sc in" onScroll="{{ onScroll }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
+<h1 style="position: absolute; left: 23px; top: 20px; font: 400 42px/.98 var(--serif); letter-spacing: -2px">A world<br>of things</h1>
+<p style="position: absolute; right: 23px; top: 29px; text-align: right; font: 400 13px/1.5 var(--mono); color: #55564E">{{ nFinds }}<br>{{ nDrawers }}</p>
+<div style="position: absolute; left: 23px; top: 176px; width: 344px; height: 584px; background: #171815"></div>
+<sc-for list="{{ drawers }}" as="d" hint-placeholder-count="5">
+<div style="{{ d.box }}">
+<div style="position: absolute; inset: 0; display: flex; gap: 5px; padding: 8px; box-sizing: border-box; background: linear-gradient(#A9A596, #D5D1C3 70%)"><sc-for list="{{ d.in }}" as="p" hint-placeholder-count="2"><img src="{{ p.img }}" alt="" draggable="false" style="flex: 1 1 0; min-width: 0; height: 74px; object-fit: cover"></sc-for></div>
+<button type="button" onClick="{{ d.open }}" aria-label="{{ d.aria }}" style="{{ d.front }}">
+<sc-for list="{{ d.art }}" as="p" hint-placeholder-count="2"><img src="{{ p.img }}" alt="" draggable="false" style="{{ p.style }}"></sc-for>
+<span style="{{ d.label }}"><span style="font: 400 23px/1 var(--serif); letter-spacing: -.8px">{{ d.name }}</span><span style="font: 400 13px/1 var(--mono)">{{ d.count }}</span></span>
+</button>
+</div>
+</sc-for>
+<div style="position: absolute; left: 0; top: 770px; width: 1px; height: 20px"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vCol }}" hint-placeholder-val="{{ false }}">
+<div class="sc" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
+<button type="button" onClick="{{ toSpecies }}" style="position: absolute; z-index: 3; left: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Close drawer</button>
+<h1 class="in" style="position: absolute; left: 20px; top: 50px; font: 400 76px/1 var(--serif); letter-spacing: -5px">{{ col }}</h1>
+<p style="position: absolute; left: 24px; top: 136px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ colCount }}</p>
+<div style="position: absolute; right: 23px; top: 124px; display: flex; gap: 16px"><button type="button" onClick="{{ toCat }}" aria-pressed="{{ isCat }}" style="{{ catStyle }}">Catalogue</button><button type="button" onClick="{{ toSheet }}" aria-pressed="{{ isSheet }}" style="{{ sheetStyle }}">Contact sheet</button></div>
+<div style="{{ sheetBg }}"><sc-for list="{{ blanks }}" as="b" hint-placeholder-count="9"><i style="{{ b.style }}"></i></sc-for></div>
+<sc-for list="{{ items }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.open }}" aria-label="{{ c.t }}" style="{{ c.box }}">
+<img class="grow" src="{{ c.img }}" alt="" draggable="false" style="{{ c.pic }}">
+<span style="{{ c.cap }}"><span style="display: block; font: 400 13px/1.4 var(--mono); color: #761D29">No. {{ c.no }}</span><span style="display: block; font: 400 21px/1.08 var(--serif); letter-spacing: -.6px">{{ c.t }}</span><span style="display: block; margin-top: 3px; font-size: 13px; color: #55564E">{{ c.p }}</span></span>
+<span style="{{ c.edge }}">{{ c.fr }}</span>
+</button>
+</sc-for>
+<div style="{{ colEnd }}"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vItem }}" hint-placeholder-val="{{ false }}">
+<div class="sc" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
+<div style="position: relative; height: 62px"><button type="button" onClick="{{ toCol }}" style="position: absolute; left: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ col }}</button>
+<button type="button" onClick="{{ flipNotes }}" aria-pressed="{{ notesOn }}" style="position: absolute; right: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ notesText }}</button></div>
+<div style="position: relative; margin-left: 46px; width: 344px; height: 420px"><img class="grow" src="{{ it.img }}" alt="{{ it.t }}" draggable="false" style="display: block; width: 344px; height: 420px; object-fit: cover">
+<p style="position: absolute; left: -33px; top: 0; font: 400 13px/1 var(--mono); writing-mode: vertical-rl; color: #55564E">Specimen {{ it.no }}</p>
+<sc-if value="{{ notesShown }}" hint-placeholder-val="{{ true }}"><div class="in" style="position: absolute; inset: 0"><sc-for list="{{ marks }}" as="m" hint-placeholder-count="2"><i style="{{ m.sq }}"></i><i style="{{ m.line }}"></i><span style="{{ m.tx }}">{{ m.t }}</span></sc-for></div></sc-if>
+</div>
+<div class="in" style="padding: 18px 23px 26px">
+<h1 style="font: 400 40px/1 var(--serif); letter-spacing: -1.9px">{{ it.t }}</h1>
+<p style="margin-top: 8px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ it.when }}</p>
+<p style="margin-top: 16px; font: italic 20px/1.35 var(--serif)">{{ it.n }}</p>
+<div style="margin-top: 20px; border-top: 1px solid #171815"><sc-for list="{{ it.f }}" as="x" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 110px 1fr; padding: 9px 0; border-bottom: 1px solid #CFCCBF"><span style="color: #55564E">{{ x.k }}</span><span>{{ x.v }}</span></div></sc-for></div>
+<sc-if value="{{ hasRel }}" hint-placeholder-val="{{ true }}"><p style="margin: 24px 0 10px; font: 400 24px/1 var(--serif); letter-spacing: -.7px">In the same drawer</p>
+<div style="display: flex; gap: 8px"><sc-for list="{{ rel }}" as="r" hint-placeholder-count="2"><button type="button" onClick="{{ r.open }}" aria-label="{{ r.t }}" style="width: 112px"><img src="{{ r.img }}" alt="" draggable="false" style="display: block; width: 112px; height: 132px; object-fit: cover"></button></sc-for></div></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ vWalk }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px">
+<p style="position: absolute; left: 23px; top: 20px; font: 400 13px/1.4 var(--mono); color: #173CAD">{{ wNo }}</p>
+<p style="position: absolute; right: 23px; top: 20px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ wName }}</p>
+<p style="position: absolute; left: 14px; top: 42px; font: 400 168px/1 var(--serif); letter-spacing: -13px; color: #173CAD; font-variant-numeric: lining-nums">{{ wMin }}</p>
+<p style="position: absolute; left: 216px; top: 150px; font: 400 13px/1.5 var(--mono)">min walking<br>{{ wSec }}</p>
+<h1 style="position: absolute; left: 23px; top: 226px; width: 340px; font: 400 35px/1.06 var(--serif); letter-spacing: -1.5px">{{ wClue }}</h1>
+<button type="button" onClick="{{ wNext }}" style="position: absolute; left: 23px; top: 344px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Another clue</button>
+<p style="position: absolute; right: 23px; top: 356px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ wCnt }}</p>
+<div style="position: absolute; left: 23px; top: 398px; display: flex; gap: 6px"><sc-for list="{{ wPh }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.open }}" aria-label="{{ p.t }}" style="width: 64px; height: 78px; overflow: hidden; background: #F6F4EC; box-shadow: 0 0 0 1px #CFCBBD"><sc-if value="{{ p.has }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" draggable="false" style="display: block; width: 64px; height: 78px; object-fit: cover"></sc-if><sc-if value="{{ p.none }}" hint-placeholder-val="{{ false }}"><span style="display: block; padding: 30px 8px; font: 400 12px/1.3 var(--mono)">{{ p.kind }}</span></sc-if></button></sc-for></div>
+<div style="position: absolute; left: 0; right: 0; top: 574px; height: 1px; background: #171815"></div>
+<div ref="{{ roadRef }}" aria-hidden="true" style="position: absolute; left: 0; right: 0; top: 575px; height: 16px; background: repeating-linear-gradient(90deg, #171815 0 1px, transparent 1px 10px) 0 0/100px 6px repeat-x, linear-gradient(90deg, #173CAD 0 2px, transparent 2px) 0 0/100px 16px repeat-x"></div>
+<button class="press" type="button" onClick="{{ toCapture }}" style="position: absolute; left: 23px; right: 23px; top: 614px; height: 62px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 18px; font-weight: 500">Capture</button>
+<button type="button" onClick="{{ wOff }}" style="position: absolute; left: 23px; top: 698px; height: 48px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ wOffText }}</button>
+<button type="button" onClick="{{ finish }}" style="position: absolute; right: 23px; top: 698px; height: 48px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Finish the walk</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ vCapture }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow: hidden">
+<p style="position: absolute; left: 23px; top: 18px; font: 400 34px/1 var(--serif); letter-spacing: -1.5px">{{ capWhere }}</p>
+<div aria-hidden="true" style="position: absolute; left: 30px; top: 76px; width: 58px; height: 10px; background: #2A2B26; box-shadow: inset 0 1px 0 #55564E"></div>
+<div aria-hidden="true" style="position: absolute; left: 104px; top: 72px; width: 26px; height: 14px; background: repeating-linear-gradient(90deg, #171815 0 1px, #D9D5C7 1px 3px)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 84px; bottom: 0; background: radial-gradient(circle at 2px 2px, #2C2D28 .9px, transparent 1.2px) 0 0/5px 5px, radial-gradient(circle at 2px 2px, #2C2D28 .9px, transparent 1.2px) 2.5px 2.5px/5px 5px, #1C1D19; box-shadow: inset 0 1px 0 #55564E"></div>
+
+<div aria-hidden="true" style="position: absolute; left: 15px; top: 92px; width: 360px; height: 342px; background: #0E0F0D; border-radius: 9px; box-shadow: 0 1px 0 #3A3B35, inset 0 0 0 1px #34352F"></div>
+<div style="position: absolute; left: 23px; top: 98px; width: 344px; height: 330px; overflow: hidden; border-radius: 4px; background: #F3F1E8">
+<sc-if value="{{ isPhoto }}" hint-placeholder-val="{{ true }}">
+<div onPointerDown="{{ vDown }}" onPointerMove="{{ vMove }}" onPointerUp="{{ vUp }}" onPointerCancel="{{ vUp }}" style="position: absolute; inset: 0; touch-action: none; cursor: grab"><img ref="{{ vfRef }}" src="{{ src }}" alt="{{ sceneAlt }}" draggable="false" style="{{ vfPic }}"><sc-if value="{{ filmOn }}" hint-placeholder-val="{{ false }}"><canvas ref="{{ vcRef }}" width="516" height="495" style="position: absolute; left: 0; top: 0; width: 344px; height: 330px"></canvas></sc-if></div>
+<svg width="344" height="330" viewBox="0 0 344 330" fill="none" stroke="#F6F4EC" stroke-width="1.5" style="position: absolute; inset: 0; pointer-events: none; mix-blend-mode: difference" aria-hidden="true"><path d="M14 36V14H36M308 14H330V36M330 294V316H308M36 316H14V294M172 157V173M164 165H180"></path></svg>
+<p style="position: absolute; right: 22px; bottom: 22px; font: 400 12px/1 var(--mono); color: #171815; background: #F3F1E8; padding: 6px 7px; pointer-events: none">{{ sceneTag }}</p>
+<p style="position: absolute; left: 22px; bottom: 22px; display: flex; align-items: baseline; gap: 8px; background: #F3F1E8; padding: 3px 10px 5px 8px; pointer-events: none"><span style="font: 400 12px/1 var(--mono); color: #761D29">{{ filmNo }}</span><span style="font: 400 24px/1 var(--serif); letter-spacing: -.9px">{{ filmName }}</span></p>
+<sc-if value="{{ frameT }}" hint-placeholder-val="{{ false }}"><p style="position: absolute; right: 22px; top: 22px; padding: 0 8px 4px; background: #761D29; font: 400 40px/1 var(--serif); letter-spacing: -1.5px; color: #F6F4EC; font-variant-numeric: lining-nums; pointer-events: none">{{ frameT }}</p></sc-if>
+</sc-if>
+<sc-if value="{{ isSound }}" hint-placeholder-val="{{ false }}">
+<p style="position: absolute; left: 118px; top: 24px; font: 400 12px/1.4 var(--mono); color: #55564E">sample sound</p>
+<p style="position: absolute; left: 14px; top: 3px; font: 400 46px/1.1 var(--serif); letter-spacing: -2px; color: #761D29; font-variant-numeric: lining-nums">{{ recT }}</p>
+<div aria-hidden="true" style="position: absolute; left: 16px; top: 56px; width: 312px; height: 266px; background: repeating-linear-gradient(transparent 0 18.5px, #D9D5C7 18.5px 19.5px, transparent 19.5px 38px)"></div>
+<svg width="312" height="270" viewBox="0 0 312 270" fill="none" stroke="#171815" stroke-width="1.1" stroke-linejoin="round" style="position: absolute; left: 16px; top: 56px" aria-hidden="true"><path d="{{ pen }}"></path></svg>
+</sc-if>
+<sc-if value="{{ isNote }}" hint-placeholder-val="{{ false }}">
+<textarea ref="{{ noteRef }}" value="{{ note }}" onChange="{{ typeNote }}" aria-label="Your note" placeholder="Write what you saw." style="position: absolute; inset: 0; width: 344px; height: 330px; box-sizing: border-box; border: 0; border-radius: 0; resize: none; outline: none; padding: 16px 20px; background: repeating-linear-gradient(transparent 0 41px, #D9D5C7 41px 42px) 0 16px; font: 400 32px/42px var(--serif); letter-spacing: -1.2px; color: #171815"></textarea>
+</sc-if>
+<sc-if value="{{ shut }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; inset: 0; display: grid; place-items: center"><i class="iris" style="flex: none; width: 500px; height: 500px; border-radius: 50%; box-shadow: 0 0 0 400px #0E0F0D"></i></div></sc-if>
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 4px; box-shadow: inset 0 2px 5px rgba(0,0,0,.45); pointer-events: none"></div>
+</div>
+
+<div aria-hidden="true" style="position: absolute; left: 20px; top: 443px; display: flex; gap: 2px; padding: 2px; background: #0E0F0D; box-shadow: 0 1px 0 #3A3B35"><sc-for list="{{ digits }}" as="d" hint-placeholder-count="3"><span style="width: 20px; height: 30px; text-align: center; font: 400 25px/29px var(--serif); font-variant-numeric: lining-nums; color: #F3F1E8; background: linear-gradient(#171815, #2F302A 30%, #2F302A 70%, #171815)">{{ d.t }}</span></sc-for></div>
+<div style="position: absolute; left: 105px; top: 443px; width: 232px; height: 34px; background: #0E0F0D; box-shadow: 0 1px 0 #3A3B35"><i style="{{ knob }}"></i><div style="position: absolute; left: 2px; top: 0; display: grid; grid-template-columns: repeat(4, 57px)"><sc-for list="{{ modes }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.go }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.m }}</button></sc-for></div></div>
+<div aria-hidden="true" style="position: absolute; left: 354px; top: 455px"><div style="{{ lamp }}"></div></div>
+
+<div ref="{{ reRef }}" onPointerDown="{{ fDown }}" onPointerMove="{{ fMove }}" onPointerUp="{{ fUp }}" onPointerCancel="{{ fUp }}" role="group" aria-label="Film reel" style="position: absolute; left: 45px; top: 489px; width: 300px; height: 300px; border-radius: 50%; touch-action: none; cursor: grab; transform: scale(.935)">
+<div aria-hidden="true" style="position: absolute; left: -5px; top: -5px; width: 310px; height: 310px; border-radius: 50%; background: #0E0F0D; box-shadow: 0 1px 0 #3A3B35"></div>
+<div style="{{ reelSpin }}"><div style="{{ reelTurn }}">
+<div style="position: absolute; inset: 0; border-radius: 50%; background: #F3F1E8; box-shadow: inset 0 0 0 1px #CFCBBD"></div>
+<div aria-hidden="true" style="position: absolute; inset: 0; border-radius: 50%; background: repeating-conic-gradient(from -.35deg, #171815 0 .7deg, transparent .7deg 5.1429deg); -webkit-mask: radial-gradient(circle, transparent 142.5px, #000 143px 148px, transparent 148.5px); mask: radial-gradient(circle, transparent 142.5px, #000 143px 148px, transparent 148.5px)"></div>
+<div aria-hidden="true" style="position: absolute; left: 92px; top: 92px; width: 116px; height: 116px; border-radius: 50%; border: 1px solid #A6A79D; box-sizing: border-box"></div>
+<sc-for list="{{ cells }}" as="c" hint-placeholder-count="7"><div style="{{ c.style }}"><canvas width="108" height="108" style="position: absolute; left: 0; top: 0; width: 54px; height: 54px"></canvas><i style="position: absolute; inset: 0; box-shadow: inset 0 2px 3px rgba(23,24,21,.4)"></i></div><span style="{{ c.num }}">{{ c.n }}</span></sc-for>
+</div></div>
+</div>
+<svg width="16" height="12" viewBox="0 0 16 12" style="position: absolute; left: 187px; top: 485px; pointer-events: none" aria-hidden="true"><path d="M0 0H16L8 12Z" fill="#C3CE79"></path></svg>
+<button type="button" onClick="{{ shoot }}" aria-label="{{ shootName }}" class="press" style="position: absolute; left: 145px; top: 589px; width: 100px; height: 100px; border-radius: 50%; background: repeating-conic-gradient(#0E0F0D 0 3deg, #34352F 3deg 6deg)"><i style="position: absolute; inset: 5px; border-radius: 50%; background: #171815"></i><svg width="100" height="100" viewBox="0 0 100 100" fill="none" style="position: absolute; inset: 0; transform: rotate(-90deg)" aria-hidden="true"><circle cx="50" cy="50" r="44" stroke="#C3CE79" stroke-width="4" stroke-dasharray="{{ ring2 }}"></circle></svg><i style="{{ core }}"></i></button>
+
+<sc-if value="{{ isPhoto }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ turnAround }}" aria-label="Turn around" style="position: absolute; left: 15px; top: 496px; width: 48px; height: 48px; border-radius: 50%; background: #0E0F0D; box-shadow: 0 1px 0 #3A3B35; display: grid; place-items: center"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#F3F1E8" stroke-width="1.5" aria-hidden="true"><path d="M4 10A9.5 9.5 0 0 1 21 8M22 16A9.5 9.5 0 0 1 5 18M21 3V8H16M5 23V18H10"></path></svg></button>
+<label style="position: absolute; left: 327px; top: 496px; width: 48px; height: 48px; border-radius: 50%; background: #0E0F0D; box-shadow: 0 1px 0 #3A3B35; display: grid; place-items: center; cursor: pointer"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#F3F1E8" stroke-width="1.5" aria-hidden="true"><path d="M3 7H19V23H3ZM7 7V3H23V19H19M3 19L9 13L13 17L15 15L19 19"></path></svg><input type="file" accept="image/*" aria-label="Use my photo" onChange="{{ pick }}" style="position: absolute; inset: 0; width: 48px; height: 48px; opacity: 0; cursor: pointer"></label>
+<button type="button" onClick="{{ grGo }}" aria-label="{{ grName }}" style="position: absolute; left: 12px; top: 694px; width: 54px; height: 72px"><i style="position: absolute; left: 4px; top: 0; width: 46px; height: 46px; border-radius: 50%; background: repeating-conic-gradient(#BDB9AA 0 4deg, #F3F1E8 4deg 9deg)"><i style="position: absolute; inset: 4px; border-radius: 50%; background: #F3F1E8; box-shadow: 0 0 0 1px #A6A79D"></i><i style="{{ grDot }}"></i></i><span style="position: absolute; left: 0; right: 0; top: 52px; text-align: center; font: 400 12px/1.2 var(--mono); color: #D9D5C7">{{ grT }}</span></button>
+<button type="button" onClick="{{ zmGo }}" aria-label="{{ zmName }}" style="position: absolute; left: 324px; top: 694px; width: 54px; height: 72px"><i style="position: absolute; left: 4px; top: 0; width: 46px; height: 46px; border-radius: 50%; background: repeating-conic-gradient(#BDB9AA 0 4deg, #F3F1E8 4deg 9deg)"><i style="position: absolute; inset: 4px; border-radius: 50%; background: #F3F1E8; box-shadow: 0 0 0 1px #A6A79D"></i><i style="{{ zmDot }}"></i></i><span style="position: absolute; left: 0; right: 0; top: 52px; text-align: center; font: 400 12px/1.2 var(--mono); color: #D9D5C7">{{ zmT }}</span></button>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ vPrint }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px">
+<button type="button" onClick="{{ retake }}" style="position: absolute; left: 23px; top: 8px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Again</button>
+<div style="position: absolute; left: 30px; top: 84px; width: 330px; height: 420px; overflow: hidden">
+<div class="print" style="position: absolute; left: 18px; top: 0; width: 294px; height: 384px; box-sizing: border-box; padding: 12px; background: #FBFAF4; box-shadow: 0 0 0 1px #D5D1C3, 0 8px 14px rgba(23,24,21,.16)">
+<div style="position: relative; width: 270px; height: 259px; overflow: hidden; background: #F1EFE6">
+<sc-if value="{{ prPhoto }}" hint-placeholder-val="{{ true }}"><div class="dev"><img src="{{ prImg }}" alt="The photo you just took" draggable="false" style="{{ prRaw }}"></div></sc-if>
+<sc-if value="{{ prFrame }}" hint-placeholder-val="{{ false }}"><div class="dev"><img ref="{{ frRef }}" src="{{ prSrc }}" alt="The moving frame you just recorded" draggable="false" style="{{ prFr }}"></div></sc-if>
+<sc-if value="{{ prSound }}" hint-placeholder-val="{{ false }}"><svg width="246" height="310" viewBox="0 0 246 310" fill="none" stroke="#171815" stroke-width="1.1" stroke-linejoin="round" style="position: absolute; left: 12px; top: 10px" aria-hidden="true"><path d="{{ prWave }}"></path></svg></sc-if>
+<sc-if value="{{ prNote }}" hint-placeholder-val="{{ false }}"><p style="padding: 20px 16px; font: 400 28px/1.18 var(--serif); letter-spacing: -1px; overflow-wrap: anywhere">{{ prText }}</p></sc-if>
+</div>
+<input type="text" value="{{ title }}" onChange="{{ typeTitle }}" aria-label="Title" placeholder="Give it a name, or not" style="position: absolute; left: 12px; top: 282px; width: 270px; height: 48px; box-sizing: border-box; border: 0; border-radius: 0; padding: 0; background: none; outline-offset: -2px; font: italic 25px/1 var(--serif); letter-spacing: -.7px; color: #171815"><p style="position: absolute; left: 12px; top: 340px; font: 400 12px/1.4 var(--mono); color: #55564E">{{ prCap }}</p>
+</div>
+</div>
+<div aria-hidden="true" style="position: absolute; left: 30px; top: 84px; width: 330px; height: 5px; background: #171815"></div>
+<div style="position: absolute; left: 60px; top: 96px; width: 270px; height: 259px"><sc-for list="{{ stuck }}" as="t" hint-placeholder-count="0"><button type="button" class="stk" onClick="{{ t.off }}" aria-label="{{ t.aria }}" style="{{ t.style }}">{{ t.n }}</button></sc-for></div>
+<sc-if value="{{ canTag }}" hint-placeholder-val="{{ true }}">
+<p style="position: absolute; left: 23px; top: 506px; width: 344px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ tagHint }}</p>
+<div style="position: absolute; left: 26px; top: 548px; width: 344px; display: flex; flex-wrap: wrap; gap: 13px 14px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.aria }}" onPointerDown="{{ c.down }}" onPointerMove="{{ c.move }}" onPointerUp="{{ c.up }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
+</sc-if>
+<button class="press" type="button" onClick="{{ keep }}" style="position: absolute; left: 23px; right: 23px; bottom: 16px; height: 54px; text-align: center; background: #761D29; color: #F6F4EC; font-size: 17px; font-weight: 500">Save</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ vArchive }}" hint-placeholder-val="{{ false }}">
+<div class="sc in" ref="{{ arcRef }}" onScroll="{{ onScroll }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
+<h1 style="position: absolute; left: 23px; top: 18px; font: 400 42px/1.05 var(--serif); letter-spacing: -2px">Ordinary days</h1>
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ findOpen }}" aria-label="Search" style="position: absolute; right: 13px; top: 20px; width: 44px; height: 44px; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171815" stroke-width="1.4" aria-hidden="true"><circle cx="10" cy="10" r="6.5"></circle><path d="M15 15L21.5 21.5" stroke-width="2.4"></path></svg></button>
+<div style="position: absolute; left: 23px; top: 74px; width: 344px; display: flex; justify-content: space-between"><sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-pressed="{{ t.on }}" style="{{ t.style }}">{{ t.t }}</button></sc-for></div>
+</sc-if>
+<sc-if value="{{ searching }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 23px; top: 70px; width: 344px; padding-bottom: 30px">
+<div style="display: flex; align-items: center; border-bottom: 1.5px solid #171815"><input type="text" value="{{ q }}" onChange="{{ typeQ }}" aria-label="Search your archive" placeholder="wood" style="flex: 1; min-width: 0; height: 52px; border: 0; border-radius: 0; padding: 0; background: none; outline: none; font: 400 28px/1 var(--serif); letter-spacing: -1px; color: #171815"><button type="button" onClick="{{ findShut }}" style="height: 48px; padding-left: 14px">Close</button></div>
+<p style="margin: 12px 0 16px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ qNote }}</p>
+<sc-for list="{{ hits }}" as="h" hint-placeholder-count="0"><button type="button" onClick="{{ h.open }}" style="display: grid; grid-template-columns: 104px 1fr; gap: 16px; align-items: end; width: 344px; padding-bottom: 14px"><span style="display: block; width: 104px; height: 124px; overflow: hidden; background: #F6F4EC; box-shadow: 0 0 0 1px #CFCBBD"><sc-if value="{{ h.has }}" hint-placeholder-val="{{ true }}"><img src="{{ h.img }}" alt="" draggable="false" style="display: block; width: 104px; height: 124px; object-fit: cover"></sc-if></span><span><span style="display: block; font: 400 24px/1.06 var(--serif); letter-spacing: -.8px">{{ h.t }}</span><span style="display: block; margin-top: 5px; font-size: 14px; color: #55564E">{{ h.n }}</span></span></button></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ aTime }}" hint-placeholder-val="{{ true }}">
+<div>
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="4"><p style="{{ d.style }}">{{ d.n }}</p><p style="{{ d.sub }}">{{ d.a }}<br>{{ d.m }}</p></sc-for>
+<sc-if value="{{ emptyDay }}" hint-placeholder-val="{{ true }}"><div style="{{ emptyStyle }}"><p style="font: italic 20px/1.2 var(--serif)">Nothing yet. The day is still open.</p><button type="button" onClick="{{ toCapture }}" style="height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Capture</button></div></sc-if>
+<div style="{{ dayRule }}"></div>
+<sc-for list="{{ cards }}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{ c.open }}" aria-label="{{ c.aria }}" style="{{ c.box }}"><sc-if value="{{ c.photo }}" hint-placeholder-val="{{ true }}"><img src="{{ c.img }}" alt="" draggable="false" style="{{ c.pos }}"></sc-if><sc-if value="{{ c.sound }}" hint-placeholder-val="{{ false }}"><svg height="200" fill="none" stroke="#171815" stroke-width="1.1" style="position: absolute; left: 12px; top: 10px; width: calc(100% - 24px)" aria-hidden="true"><path d="{{ c.d }}"></path></svg></sc-if><sc-if value="{{ c.note }}" hint-placeholder-val="{{ false }}"><span style="display: block; padding: 14px; font: 400 23px/1.14 var(--serif); letter-spacing: -.8px; overflow-wrap: anywhere">{{ c.text }}</span></sc-if></button>
+<p style="{{ c.cap }}">{{ c.tm }}</p>
+</sc-for>
+<div style="{{ sndStyle }}"><button type="button" onClick="{{ sndGo }}" aria-label="{{ sndName }}" style="position: absolute; left: 0; top: 3px; width: 48px; height: 48px; border: 1px solid #171815; border-radius: 50%; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#171815" stroke-width="2" aria-hidden="true"><path d="{{ sndIcon }}"></path></svg></button>
+<svg width="282" height="54" viewBox="0 0 282 54" fill="none" stroke="#A6A79D" stroke-width="1.1" style="position: absolute; left: 62px; top: 0" aria-hidden="true"><path d="{{ sndD }}"></path></svg><div style="{{ sndClip }}"><svg width="282" height="54" viewBox="0 0 282 54" fill="none" stroke="#761D29" stroke-width="1.4" aria-hidden="true"><path d="{{ sndD }}"></path></svg></div>
+<p style="position: absolute; left: 62px; top: 56px; font: 400 12px/1.3 var(--mono); color: #55564E">The terrace, 14:02, sample sound</p></div>
+<p style="{{ quote }}">The restaurant was almost empty.</p>
+<div style="{{ stub }}"><p style="font: italic 18px/1.2 var(--serif)">Found on a walk through the old streets.</p><button type="button" onClick="{{ toWalk16 }}" style="height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">See the walk</button></div>
+<div style="{{ arcEnd }}"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ aWalks }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 23px; top: 186px; width: 344px; padding-bottom: 30px">
+<sc-for list="{{ walks }}" as="w" hint-placeholder-count="2">
+<div style="margin-bottom: 14px; filter: drop-shadow(0 1px 1px rgba(23,24,21,.25)) drop-shadow(0 5px 7px rgba(23,24,21,.1))">
+<button type="button" onClick="{{ w.go }}" aria-expanded="{{ w.exp }}" style="display: grid; grid-template-columns: 96px 1fr; width: 344px; height: 118px; background: #F6F4EC; -webkit-mask: radial-gradient(circle at 96px 0, transparent 7px, #000 7.5px) 0 0/100% 51% no-repeat, radial-gradient(circle at 96px 100%, transparent 7px, #000 7.5px) 0 100%/100% 51% no-repeat; mask: radial-gradient(circle at 96px 0, transparent 7px, #000 7.5px) 0 0/100% 51% no-repeat, radial-gradient(circle at 96px 100%, transparent 7px, #000 7.5px) 0 100%/100% 51% no-repeat">
+<span style="{{ w.left }}"><span style="display: block; font: 400 12px/1.3 var(--mono)">{{ w.d }}</span><span style="position: absolute; left: 10px; bottom: 8px; font: 400 48px/1 var(--serif); letter-spacing: -3px; font-variant-numeric: lining-nums">{{ w.no }}</span></span>
+<span style="position: relative; display: block; padding: 11px 12px 0 16px; border-left: 2px dashed #A6A79D"><span style="display: block; font: 400 24px/1.04 var(--serif); letter-spacing: -.9px">{{ w.name }}</span><span style="position: absolute; left: 16px; bottom: 11px; font: 400 12px/1.3 var(--mono); color: #55564E">{{ w.meta }}<br>{{ w.cnt }}</span></span></button>
+<sc-if value="{{ w.on }}" hint-placeholder-val="{{ false }}"><div class="unf" style="background: #171815; padding: 14px 12px 16px; display: flex; flex-wrap: wrap; gap: 8px"><sc-if value="{{ w.bare }}" hint-placeholder-val="{{ false }}"><p style="padding: 4px; color: #EFEDE4; font: italic 20px/1.25 var(--serif)">Nothing kept. Still a walk.</p></sc-if><sc-for list="{{ w.ph }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.open }}" aria-label="{{ p.t }}" style="width: 101px; height: 126px; overflow: hidden; background: #F6F4EC"><sc-if value="{{ p.has }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" draggable="false" style="display: block; width: 101px; height: 126px; object-fit: cover"></sc-if><sc-if value="{{ p.none }}" hint-placeholder-val="{{ false }}"><span style="display: block; padding: 50px 10px; font: 400 13px/1.3 var(--mono)">{{ p.kind }}</span></sc-if></button></sc-for></div></sc-if>
+</div>
+</sc-for>
+<sc-if value="{{ hasWaiting }}" hint-placeholder-val="{{ false }}"><h2 style="margin: 22px 0 8px; font: 400 26px/1.1 var(--serif); letter-spacing: -.9px">Tickets not used yet</h2><sc-for list="{{ waiting }}" as="t" hint-placeholder-count="0"><button type="button" onClick="{{ t.go }}" style="display: flex; align-items: baseline; gap: 16px; width: 344px; height: 58px; border-bottom: 1px dashed #A6A79D"><span style="font: 400 30px/58px var(--serif); color: #173CAD; letter-spacing: -1.5px; font-variant-numeric: lining-nums">{{ t.no }}</span><span style="font-size: 16px">{{ t.name }}</span></button></sc-for></sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ aMap }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 0; top: 186px; width: 390px; padding-bottom: 30px">
+<div style="position: relative; height: 326px; background: #173CAD; overflow: hidden">
+<svg width="390" height="352" viewBox="0 0 390 352" fill="none" stroke="#EFEDE4" style="position: absolute; inset: 0" aria-hidden="true"><path d="M-20 176H410M-20 92Q195 62 410 92M-20 260Q195 290 410 260M-20 20Q195 -32 410 20M-20 332Q195 384 410 332M195 -10V362M105 -10Q64 176 105 362M285 -10Q326 176 285 362M20 -10Q-50 176 20 362M370 -10Q440 176 370 362" stroke-width=".7" opacity=".42"></path><path d="M66 176Q108 104 176 128Q268 128 322 236" stroke-width="1.3"></path><circle cx="176" cy="128" r="17" stroke-width=".8"></circle><circle cx="176" cy="128" r="29" stroke-width=".6" opacity=".7"></circle><circle cx="322" cy="236" r="17" stroke-width=".8"></circle><circle cx="322" cy="236" r="33" stroke-width=".6" opacity=".7"></circle><circle cx="66" cy="176" r="15" stroke-width=".8"></circle></svg>
+<sc-for list="{{ pins }}" as="p" hint-placeholder-count="3"><button type="button" onClick="{{ p.go }}" aria-label="{{ p.aria }}" aria-pressed="{{ p.on }}" style="{{ p.box }}"><img src="{{ p.img }}" alt="" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover"></button><i style="{{ p.dot }}"></i><p style="{{ p.name }}">{{ p.p }}</p></sc-for>
+</div>
+<div style="padding: 16px 23px 0"><div style="display: flex; justify-content: space-between; align-items: baseline"><h2 style="font: 400 42px/1.05 var(--serif); letter-spacing: -2px">{{ place2 }}</h2><p style="font: 400 13px/1.4 var(--mono); color: #173CAD">{{ placeN }}</p></div>
+<div style="margin-top: 12px; display: flex; gap: 6px"><sc-for list="{{ placePh }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.open }}" aria-label="{{ p.t }}" style="width: 81px; height: 100px"><img src="{{ p.img }}" alt="" draggable="false" style="display: block; width: 81px; height: 100px; object-fit: cover"></button></sc-for></div>
+<p style="margin-top: 16px; font: italic 17px/1.3 var(--serif); color: #55564E">{{ noPlace }}</p></div>
+</div>
+</sc-if>
+
+<sc-if value="{{ aPages }}" hint-placeholder-val="{{ false }}">
+<div class="in" style="position: absolute; left: 0; top: 0; width: 390px; height: 760px">
+<div aria-hidden="true" style="position: absolute; left: 53px; top: 190px; width: 292px; height: 420px; background: #E2DFD2; border: 1px solid #C4C0B1; box-shadow: 0 10px 18px rgba(23,24,21,.14)"></div>
+<div style="position: absolute; left: 49px; top: 186px; width: 292px; height: 420px; perspective: 1300px">
+<button type="button" onClick="{{ pgNext }}" aria-label="{{ pgWord }}" style="position: absolute; inset: 0; width: 292px; height: 420px; transform-style: preserve-3d">
+<span style="{{ p0 }}"><span style="position: absolute; left: 18px; top: 16px; font: 400 12px/1.4 var(--mono)">30 Dec to 2 Jan</span><img src="assets/d_mimbre.png" alt="" draggable="false" style="position: absolute; left: 122px; top: 40px; width: 148px; image-rendering: pixelated"><span style="position: absolute; left: 16px; bottom: 18px; width: 262px; font: 400 46px/.96 var(--serif); letter-spacing: -2.2px">A collection of ordinary things</span></span>
+<span style="{{ p1 }}"><img src="assets/mesa.webp" alt="Empty café chairs by a window" draggable="false" style="position: absolute; left: 0; top: 0; width: 292px; height: 330px; object-fit: cover"><span style="position: absolute; left: 18px; bottom: 20px; font: 400 30px/1 var(--serif); letter-spacing: -1.2px">Many seats.<br>Nobody in them.</span></span>
+<span style="{{ p2 }}"><span style="position: absolute; left: 18px; top: 18px; white-space: nowrap; font: 400 27px/1 var(--serif); letter-spacing: -1.2px">Things that hold you up</span><img src="assets/st_mimbre.webp" alt="Woven chair" draggable="false" style="position: absolute; left: 14px; top: 92px; width: 122px"><img src="assets/st_rojas.webp" alt="Red chairs" draggable="false" style="position: absolute; left: 108px; top: 232px; width: 178px"><img src="assets/st_taza.webp" alt="Coffee cup" draggable="false" style="position: absolute; left: 186px; top: 102px; width: 82px"><svg width="292" height="420" viewBox="0 0 292 420" fill="none" stroke="#171815" stroke-width=".8" style="position: absolute; inset: 0" aria-hidden="true"><path d="M84 190L226 144M226 144L214 282M84 190L214 282"></path><path d="M81 187h6v6h-6zM223 141h6v6h-6zM211 279h6v6h-6z" fill="#F6F4EC"></path></svg><span style="position: absolute; left: 18px; bottom: 20px; font: 400 12px/1.4 var(--mono)">before nine, after two, at dusk</span></span>
+<span style="{{ p3 }}"><span aria-hidden="true" style="position: absolute; left: 90px; top: 14px; transform-origin: 0 0; transform: scaleY(1.12); writing-mode: vertical-rl; font: 400 78px/1.2 var(--serif); letter-spacing: -5px; -webkit-mask: linear-gradient(#000 45%, rgba(0,0,0,.25)); mask: linear-gradient(#000 45%, rgba(0,0,0,.25)); filter: blur(1.4px)">noon</span><svg width="250" height="176" viewBox="0 0 250 176" fill="none" stroke="#171815" stroke-width="1.1" style="position: absolute; left: 21px; top: 200px; background: #F6F4EC" aria-hidden="true"><path d="{{ pgW }}"></path></svg><span style="position: absolute; left: 18px; bottom: 16px; font: 400 12px/1.4 var(--mono)">twelve seconds of a terrace</span></span>
+<span style="{{ p4 }}"><span style="position: absolute; inset: 0; background: #761D29; color: #EFEDE4"><span style="position: absolute; left: 14px; top: 4px; font: 400 196px/1 var(--serif); letter-spacing: -12px; font-variant-numeric: lining-nums">{{ pgCount }}</span><span style="position: absolute; left: 18px; top: 206px; width: 240px; font: 400 32px/1.04 var(--serif); letter-spacing: -1.3px">things you stopped for.</span><span style="position: absolute; left: 18px; bottom: 20px; font: 400 12px/1.5 var(--mono)">Three places<br>One almost empty restaurant</span></span></span>
+</button></div>
+<div style="position: absolute; left: 49px; top: 628px; width: 292px; display: flex; justify-content: space-between; align-items: center; height: 46px"><p style="font: 400 13px/1.4 var(--mono); color: #55564E">{{ pgText }}</p><div style="display: flex; gap: 20px"><sc-if value="{{ pgBack }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ pgPrev }}" style="height: 46px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Back</button></sc-if><button type="button" onClick="{{ pgNext }}" style="height: 46px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ pgWord }}</button></div></div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ vPets }}" hint-placeholder-val="{{ false }}">
+<div class="in" ref="{{ petsRef }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px">
+<h1 style="position: absolute; left: 23px; top: 18px; font: 400 42px/1.05 var(--serif); letter-spacing: -2px">Who comes along?</h1>
+<sc-for list="{{ trio }}" as="p" hint-placeholder-count="3"><div style="{{ p.row }}"><div style="position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: #171815"></div><canvas width="60" height="68" aria-hidden="true" style="position: absolute; left: -4px; bottom: -42px; width: 180px; height: 204px; image-rendering: pixelated"></canvas><div style="position: absolute; left: 214px; top: 34px; width: 158px"><h2 style="font: 400 42px/1 var(--serif); letter-spacing: -2px">{{ p.n }}</h2><p style="margin-top: 6px; font-size: 14px; line-height: 1.35">{{ p.t }}</p><button type="button" onClick="{{ p.go }}" aria-pressed="{{ p.on }}" style="{{ p.btn }}">{{ p.word }}</button></div></div></sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ petOn }}" hint-placeholder-val="{{ true }}">
+<div ref="{{ petRef }}" style="position: absolute; z-index: 6; left: 0; top: 0; width: 90px; height: 102px; transform-origin: 45px 81px; pointer-events: none"><canvas width="60" height="68" style="position: absolute; left: 0; top: 0; width: 90px; height: 102px; image-rendering: pixelated"></canvas><button type="button" aria-label="Say hello to the alien" onPointerDown="{{ petDown }}" onPointerMove="{{ petMove }}" onPointerUp="{{ petUp }}" onPointerCancel="{{ petUp }}" style="position: absolute; left: 17px; top: 16px; width: 56px; height: 64px; pointer-events: auto; touch-action: none; cursor: grab"></button></div>
+<sc-if value="{{ petSays }}" hint-placeholder-val="{{ false }}"><p class="in" style="{{ petLine }}">{{ petSays }}</p></sc-if>
+</sc-if>
+
+<div style="position: absolute; z-index: 20; left: 0; right: 0; bottom: 0; height: 72px; background: #EFEDE4; border-top: 1px solid #A6A79D; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="5"><button type="button" onClick="{{ n.go }}" aria-label="{{ n.name }}" aria-current="{{ n.cur }}" style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px"><svg width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="{{ n.ink }}" stroke-width="1.4" aria-hidden="true"><path d="{{ n.d }}"></path><path d="{{ n.e }}" stroke-width="{{ n.w }}"></path></svg><span style="{{ n.style }}">{{ n.name }}</span></button></sc-for>
+</div>
+
+<sc-if value="{{ echoOn }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 30; overflow: hidden">
+<div style="{{ eBg }}"></div>
+<div style="{{ eText }}">
+<button type="button" onClick="{{ shutEcho }}" style="position: absolute; left: 23px; top: 12px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Close</button>
+<p style="position: absolute; right: 23px; top: 25px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ ePos }}</p>
+<p style="position: absolute; left: 19px; top: 548px; font: 400 76px/1 var(--serif); letter-spacing: -4px; font-variant-numeric: lining-nums">{{ eTm }}</p>
+<p style="position: absolute; right: 23px; top: 564px; width: 150px; text-align: right; font: 400 13px/1.45 var(--mono); color: #55564E">{{ eWhere }}</p>
+<p style="position: absolute; left: 23px; top: 638px; width: 340px; font: italic 21px/1.28 var(--serif)">{{ eN }}</p>
+<sc-if value="{{ eWave }}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 23px; top: 712px; width: 344px; height: 50px"><button type="button" onClick="{{ eGo }}" aria-label="{{ eName }}" style="position: absolute; left: 0; top: 0; width: 46px; height: 46px; border: 1px solid #171815; border-radius: 50%; display: grid; place-items: center"><svg width="24" height="24" viewBox="0 0 28 28" fill="none" stroke="#171815" stroke-width="2" aria-hidden="true"><path d="{{ eIcon }}"></path></svg></button><svg width="284" height="40" viewBox="0 0 284 40" fill="none" stroke="#A6A79D" stroke-width="1.1" style="position: absolute; left: 60px; top: 2px" aria-hidden="true"><path d="{{ eD }}"></path></svg><div style="{{ eClip }}"><svg width="284" height="40" viewBox="0 0 284 40" fill="none" stroke="#761D29" stroke-width="1.4" aria-hidden="true"><path d="{{ eD }}"></path></svg></div></div></sc-if>
+<sc-if value="{{ hasPrev }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ ePrev }}" style="position: absolute; left: 23px; bottom: 18px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Earlier</button></sc-if>
+<sc-if value="{{ hasNext }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ eNext }}" style="position: absolute; right: 23px; bottom: 18px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Later</button></sc-if>
+</div>
+<div style="{{ eBox }}" onPointerDown="{{ eDown }}" onPointerMove="{{ eMove }}" onPointerUp="{{ eUp }}" onPointerCancel="{{ eUp }}">
+<sc-if value="{{ ePhoto }}" hint-placeholder-val="{{ true }}"><img src="{{ eImg }}" alt="{{ eT }}" draggable="false" style="display: block; width: 100%; height: 100%; object-fit: cover"></sc-if>
+<sc-if value="{{ eFrame }}" hint-placeholder-val="{{ false }}"><img ref="{{ frRef }}" src="{{ eSrc }}" alt="{{ eT }}" draggable="false" style="{{ eFr }}"></sc-if>
+<sc-if value="{{ eSound }}" hint-placeholder-val="{{ false }}"><svg width="300" height="460" viewBox="0 0 300 460" fill="none" stroke="#171815" stroke-width="1.2" style="position: absolute; left: 22px; top: 6px" aria-hidden="true"><path d="{{ eWbig }}"></path></svg></sc-if>
+<sc-if value="{{ eNote }}" hint-placeholder-val="{{ false }}"><p style="padding: 24px 20px; font: 400 40px/1.1 var(--serif); letter-spacing: -1.7px; overflow-wrap: anywhere">{{ eBig }}</p></sc-if>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: rgba(23,24,21,.38)">
+<button type="button" onClick="{{ closeSheet }}" aria-label="Close" style="position: absolute; inset: 0; width: 390px; height: 844px"></button>
+<div class="up sc" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 640px; overflow-y: auto; background: #F6F4EC; padding: 24px 23px 30px; box-sizing: border-box">
+<sc-if value="{{ sCity }}" hint-placeholder-val="{{ false }}">
+<h2 style="font: 400 38px/1.02 var(--serif); letter-spacing: -1.7px">Where will you be?</h2>
+<label style="display: block; margin-top: 22px"><span style="font-size: 14px; color: #55564E">City or neighbourhood</span><input type="text" value="{{ draft }}" onChange="{{ typeCity }}" placeholder="Lisbon, next weekend" style="display: block; width: 100%; box-sizing: border-box; height: 54px; border: 0; border-bottom: 1.5px solid #173CAD; border-radius: 0; background: none; padding: 0; font: 400 26px/1 var(--serif); color: #171815"></label>
+<button class="press" type="button" onClick="{{ setCity }}" style="margin-top: 22px; width: 100%; height: 54px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 17px; font-weight: 500">Prepare Explore for it</button>
+<button type="button" onClick="{{ stay }}" style="margin-top: 8px; height: 46px; text-decoration: underline; text-underline-offset: 5px">Back to the Shanghai sample</button>
+</sc-if>
+<sc-if value="{{ sSet }}" hint-placeholder-val="{{ false }}">
+<h2 style="font: 400 38px/1.02 var(--serif); letter-spacing: -1.7px">Settings</h2>
+<button type="button" onClick="{{ petToggle }}" aria-pressed="{{ petOn }}" style="margin-top: 18px; width: 100%; height: 54px; border-block: 1px solid #CFCCBF; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><span>The alien</span><span>{{ petText }}</span></button>
+<button type="button" onClick="{{ toPets }}" style="width: 100%; height: 54px; border-bottom: 1px solid #CFCCBF; display: flex; align-items: center; justify-content: space-between; font-size: 16px"><span>Who comes along</span><span style="text-decoration: underline; text-underline-offset: 5px">{{ kindName }}</span></button>
+<p style="margin-top: 20px; font: 400 22px/1 var(--serif)">Sample photographs</p>
+<p style="margin-top: 10px; font-size: 13px; line-height: 1.55; color: #55564E">All from Wikimedia Commons, cropped. Some cut out or printed in pixels.<br>Chairs of an sidewalk cafe, Wouter Hagens, CC BY-SA 3.0<br>Wooden Chair at Downsview Park, Fabian Roudra Baroi, CC BY-SA 4.0<br>Cozy cafe interior, Nenad Stojković, CC BY 2.0<br>Shanghai lane houses, Bernessaw, CC BY-SA 4.0<br>Alley on Huangjiaque Rd., Weixi Zeng, CC BY-SA 3.0<br>Mug of Coffee on a Wooden Table, freestocks.org, CC0</p>
+</sc-if>
+</div>
+</div>
+</sc-if>
+</div>
