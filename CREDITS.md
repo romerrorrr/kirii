@@ -52,3 +52,31 @@ From Wikimedia Commons, used while the app has no real content. They were croppe
 Fonts in `fonts/`: Gelasio, DM Mono and Shippori Mincho (only the characters Kiri uses), under the SIL Open Font License; each licence is next to its files.
 
 The logo, the icon, the companions and the camera films are drawn by code made for Kiri.
+
+## Field photography (Today, Species, Explore and samples)
+
+See [in-app credits](credits.html). Resized to WebP; dial prints and monochrome drawer specimens derived from the same originals retain the listed licences.
+
+- `assets/q_chair.webp`: [Empty chair behind a window](https://commons.wikimedia.org/wiki/File:Empty_chair_..._Cadair_wag%2C_Pontypridd%2C_south_Wales_%2827864602595%29.jpg), Jeremy Segrott, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `assets/q_face.webp`: [Face in rusty machinery](https://commons.wikimedia.org/wiki/File:Pareidolia.jpg), Thom Quine, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- `assets/q_window.webp`: [Window and plant shadows](https://commons.wikimedia.org/wiki/File:Floor_with_shadow_of_window_and_plant%2C_Linneanum%2C_Uppsala%2C_Sweden_julesvernex2.jpg), Jules Verne Times Two / julesvernex2.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `assets/q_leaf.webp`: [Fern fronds](https://commons.wikimedia.org/wiki/File:Fern_plant_in_a_pot.jpg), Just2blabber, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- `assets/q_thread.webp`: [Spider web with dew](https://commons.wikimedia.org/wiki/File:Spider_web_with_dew.JPG), TGoeller, [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+- `assets/q_glass.webp`: [Iridescent soap bubble](https://commons.wikimedia.org/wiki/File:Partially_frozen_soap_bubble_with_iridescence.jpg), Paul VanDerWerf, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `assets/q_rain.webp`: [Wet wooden lane in Kyoto](https://commons.wikimedia.org/wiki/File:Rainy_street%2C_Kyoto_%2816683855348%29.jpg), Tom Maisey, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/).
+- `assets/q_lamp.webp`: [Street lamps in fog](https://commons.wikimedia.org/wiki/File:Street_lamps_in_a_foggy_night%2C_Alameda_Dom_Afonso_Henriques%2C_Lisbon%2C_Portugal_julesvernex2.jpg), Jules Verne Times Two / julesvernex2.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `assets/q_chaircover.webp`: [Bentwood chair](https://commons.wikimedia.org/wiki/File:Michael_Thonet_14.jpg), Holger.Ellgaard, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
+- `assets/q_chaircover2.webp`: [Cross-legged chair](https://commons.wikimedia.org/wiki/File:Chris_X.jpg), Cgh web, [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+- `assets/q_cupcover.webp`: [Tea cup and saucer](https://commons.wikimedia.org/wiki/File:Cup_of_tea_isolated_on_white_background_-_Petr_Kratochvil_%28cropped%29.jpg), Petr Kratochvil, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- `assets/q_knob.webp`: [Weathered brass door knocker](https://commons.wikimedia.org/wiki/File:Old_Brass_Door_Knocker.jpg), Scrypted, [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+- `assets/q_tablecover.webp`: [Table in window light](https://www.pexels.com/photo/8956156/), Irina Bekhtereva, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_windowcover.webp`: [Weathered shutters](https://www.pexels.com/photo/14684921/), Lorena Silaj, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_umbrella.webp`: [Umbrellas in a Japanese street](https://www.pexels.com/photo/31001261/), Julias Torten und Törtchen, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_cafe.webp`: [Coffee cup and camera](https://www.pexels.com/photo/18132523/), Esra Afşar, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_cafe2.webp`: [Table and wooden chairs](https://www.pexels.com/photo/10428139/), Fatih Erden, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_window2.webp`: [Window in a dim room](https://www.pexels.com/photo/6441182/), Piotr Arnoldes, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_stairs.webp`: [Concrete stairs and sunlight](https://www.pexels.com/photo/17203617/), David Kwewum, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_wind.webp`: [Laundry on a line](https://www.pexels.com/photo/12649386/), Zeynep Sude Emek, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_wire.webp`: [Overhead wires in Tokyo](https://www.pexels.com/photo/27595759/), Mauricio Ortiz, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_letter.webp`: [Weathered lettering](https://www.pexels.com/photo/6931431/), Mathias Reding, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_door.webp`: [Old wooden doorway](https://www.pexels.com/photo/photo-of-an-old-door-9473530/), Ayşegül Aytören, [Pexels License](https://www.pexels.com/license/).

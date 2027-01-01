@@ -7,9 +7,10 @@
 //   chair       the drawing printed on the leaf (see scene() in today.js)
 //   =word       for a leaf made of one big word
 //   @photo      for a leaf made with a photograph
+//   !type       for an invitation better left unillustrated
 export const BANK = `
 -p chair | Find something that looks like it is waiting.
--p door @porton | Stand where the light ends.
+-p door @q_window2 | Stand where the light ends.
 -s glass =hush | Record a sound you usually ignore.
 -p chair | Find a seat nobody would choose.
 -p chair | Photograph two chairs as if they were arguing.
@@ -392,20 +393,20 @@ ap road | Walk the same street at a later hour than usual.
 an paper | Write a short letter to last summer.
 ap moon | Find the harvest moon, or something the same colour.
 ap chair | Photograph an outdoor chair at the end of its season.
--p letter @fong | Read the street by its signs. Keep one.
--p mirror @noh | Find a face in something that has none.
--p rain @gion | Tell the weather by what people carry.
--p wind @flauta | Find someone making music for nobody.
--p thread @okiku | Find something ordinary that looks haunted.
--p leaf @alga | Find a plant that draws itself.
--p moon @leon | Find a calm that could be dangerous.
--p lamp @noche | Take one picture tonight by street light only.
--p stone @perro | Find something small enough to hide in a fist.
--p window @ilsted | Follow the light across one floor.
--p glass @frasco | Find a colour that changes when you move.
--p door @mihrab | Find a pattern somebody made by hand.
--p road @atget | Photograph a street as if it will be gone tomorrow.
--p chair @silla | Find the most dramatic chair in the neighbourhood.
--p fog @sesshu | Photograph something with almost nothing in it.
--p sun @redon | Find an eye that is not an eye.
+-p letter @q_letter | Read the street by its signs. Keep one.
+-p mirror @q_face | Find a face in something that has none.
+-p rain @q_umbrella | Tell the weather by what people carry.
+-p wind !type | Find someone making music for nobody.
+-p thread @q_thread | Find something ordinary that looks haunted.
+-p leaf @q_leaf | Find a plant that draws itself.
+-p moon !type | Find a calm that could be dangerous.
+-p lamp @q_lamp | Take one picture tonight by street light only.
+-p stone !type | Find something small enough to hide in a fist.
+-p window @q_window | Follow the light across one floor.
+-p glass @q_glass | Find a colour that changes when you move.
+-p door @q_knob | Find a pattern somebody made by hand.
+-p road @q_rain | Photograph a street as if it will be gone tomorrow.
+-p chair @q_chaircover2 | Find the most dramatic chair in the neighbourhood.
+-p fog | Photograph something with almost nothing in it.
+-p sun !type | Find an eye that is not an eye.
 `;

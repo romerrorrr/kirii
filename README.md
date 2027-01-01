@@ -56,7 +56,7 @@ Cada día trae tres hojas. Se eligen dentro del teléfono, sin internet ni IA, s
 - lo que ya guardaste: si juntas varias puertas, a veces te pregunta por ellas; si llevas días sin grabar un sonido, te pide uno,
 - lo que ya salió, para no repetir.
 
-Las imágenes son 25 obras antiguas de dominio público (Hokusai, Hiroshige, Sesshū, Lai Fong, Atget…) y 43 grabados hechos de puntos y líneas: 30 salen de esas obras y 13 están dibujados con código. Cada tema de la lista tiene los suyos, en `goes()` de `src/today.js`.
+Las nuevas hojas usan fotografías de detalles cotidianos, seleccionadas por tema en `goes()` de `src/today.js` y acreditadas en `credits.html`. Si no hay una imagen pertinente, la hoja usa tipografía o un grabado relacionado. Los archivos originales se conservan para que las hojas ya guardadas sigan abriendo.
 
 Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes queda unido a la hoja. Las hojas que conservas están en Archive, en Leaves.
 

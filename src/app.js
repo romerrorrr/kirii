@@ -75,11 +75,11 @@ export class App extends Companions {
     const IT = {
       mimbre: { tm: '14:10', t: 'Chairs waiting', p: 'Belgium', d: '01.01.2027', n: 'The weave is coming loose at the top, as if someone kept picking at it.', img: 'assets/mimbre.webp', f: [['Material', 'Woven cane, metal'], ['Form', 'Armchair'], ['Colour', 'Straw, black']], m: [[246, 124, 60, 34, 'loose ends'], [144, 352, 196, 384, 'thin legs']] },
       rojas: { tm: '16:25', t: 'A seat in the park', p: 'Toronto', d: '01.01.2027', n: 'Two of them, facing the same way.', img: 'assets/rojas.webp', f: [['Material', 'Painted wood'], ['Form', 'Adirondack'], ['Colour', 'Red']], m: [[214, 130, 40, 48, 'fanned slats'], [120, 236, 30, 360, 'wide arm']] },
-      mesa: { tm: '17:42', t: 'Room for a conversation', p: 'No place recorded', d: '31.12.2026', n: 'The space between the table and the window.', img: 'assets/mesa.webp', f: [['Form', 'Café tables and chairs'], ['Colour', 'Dark brown']], m: [[196, 128, 60, 40, 'empty at noon?']] },
+      mesa: { tm: '17:42', t: 'Room for a conversation', p: 'No place recorded', d: '31.12.2026', n: 'The chairs turn towards the light.', img: 'assets/q_cafe2.webp', f: [['Form', 'Café table and wooden chairs'], ['Light', 'Window light']], m: [] },
       terraza: { tm: '14:02', t: 'Round table, open air', p: 'Belgium', d: '01.01.2027', n: 'Same terrace as the woven chairs.', img: 'assets/terraza.webp', f: [['Form', 'Round'], ['Setting', 'Terrace']], m: [[116, 120, 40, 40, 'an ashtray']] },
       porton: { tm: '18:20', t: 'An alley, folded in time', p: 'Shanghai', d: '30.12.2026', n: 'Ordinary passages can carry so much history.', img: 'assets/porton.webp', f: [['Form', 'Barred gate'], ['Setting', 'Alley']], m: [[262, 200, 120, 60, 'left open']] },
       lilong: { tm: '11:36', t: 'An opening between houses', p: 'Shanghai', d: '30.12.2026', n: 'A quiet moment between buildings.', img: 'assets/lilong.webp', f: [['Material', 'Brick'], ['Setting', 'Lane']], m: [[250, 150, 110, 44, 'red brick']] },
-      taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'A small, familiar ritual.', img: 'assets/taza.webp', f: [['Colour', 'Black, blue rim'], ['Surface', 'Wood']], m: [[200, 130, 226, 60, 'blue rim']] }
+      taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'The cup is empty. The camera is ready.', img: 'assets/q_cafe.webp', f: [['Colour', 'White ceramic'], ['Surface', 'Wood']], m: [] }
     };
     s.finds.forEach((f) => { IT[f.id] = { t: f.title || { photo: 'Untitled', frame: 'A video', sound: 'A sound', note: 'A note' }[f.kind], tm: f.tm, p: f.p, d: f.d || TD, seed: f.seed, sec: f.sec, n: f.text || '', img: f.img, kind: f.kind, track: f.track, src: f.src, reel: f.reel, video: f.video, z: f.z, f: [['Kept', (!f.d || f.d === TD ? 'Today' : brief(f.d)) + ', ' + f.tm]].concat(f.film && f.film !== 'Clear' ? [['Film', f.film]] : []).concat(f.walk ? [['Found on', f.walk]] : []).concat(f.ask ? [['Today asked', f.ask]] : []), m: [] }; });
     const MEM = { Chairs: ['mimbre', 'rojas', 'mesa'], Tables: ['mesa', 'terraza'], Doorways: ['porton', 'lilong'], Windows: ['lilong'], Cups: ['taza'] };
@@ -119,7 +119,7 @@ export class App extends Companions {
 
     // Explore
     const WHO = [['The Architect', 'Materials, and how they meet.'], ['The Filmmaker', 'Light, movement, where a frame begins.'], ['The Collector', 'Variations. The odd one out.'], ['The Designer', 'Shapes that solve something.'], ['The Archaeologist', 'Traces of whoever was here before.'], ['The Naturalist', 'Plants, patterns, small lives.'], ['The Wanderer', 'Whatever you were not looking for.']];
-    const VIEW = ['assets/v1.png', 'assets/v2.png', 'assets/v3.png', 'assets/v4.png', 'assets/v5.png', 'assets/v6.png', 'assets/v7.png'];
+    const VIEW = Array.from({ length: 7 }, (_, i) => 'assets/q_view' + (i + 1) + '.png');
     const ST = 360 / 7, pos = -s.a / ST, wi = ((Math.round(pos) % 7) + 7) % 7;
     const TIMES = ['5 min', '15 min', '30 min', '1 hour', 'Open'];
     const rx = s.rx === null ? -s.time * 100 : s.rx;
@@ -152,13 +152,13 @@ export class App extends Companions {
 
     // Species
     const box = { Chairs: [24, 177, 342, 206], Tables: [24, 384, 170.5, 187], Doorways: [195.5, 384, 170.5, 187], Windows: [24, 572, 170.5, 187], Cups: [195.5, 572, 170.5, 187] };
-    const gray = 'filter:grayscale(1) contrast(.94) brightness(1.3);mix-blend-mode:multiply;';
+    const gray = 'filter:grayscale(1) contrast(.94) brightness(1.3);mix-blend-mode:multiply;', specimen = 'filter:grayscale(1) contrast(1.03);mix-blend-mode:multiply;';
     const ART = {
-      Chairs: [['assets/st_mimbre.webp', 'position:absolute;left:30px;top:6px;width:108px;height:150px;object-fit:contain;' + gray], ['assets/st_rojas.webp', 'position:absolute;left:150px;top:30px;width:186px;height:124px;object-fit:contain;' + gray]],
-      Tables: [['assets/terraza.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:20% 0;' + gray]],
-      Doorways: [['assets/porton.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 40%;' + gray]],
-      Windows: [['assets/lilong.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:80% 20%;' + gray]],
-      Cups: [['assets/st_taza.webp', 'position:absolute;left:34px;top:12px;width:106px;height:106px;object-fit:contain;' + gray]]
+      Chairs: [['assets/q_species_chaircover.webp', 'position:absolute;left:26px;top:4px;width:135px;height:151px;object-fit:contain;' + specimen], ['assets/q_species_chaircover2.webp', 'position:absolute;left:180px;top:10px;width:135px;height:143px;object-fit:contain;' + specimen]],
+      Tables: [['assets/q_cafe2.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 60%;' + gray]],
+      Doorways: [['assets/q_door.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 46%;' + gray]],
+      Windows: [['assets/q_windowcover.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 56%;' + gray]],
+      Cups: [['assets/q_species_cupcover.webp', 'position:absolute;left:15px;top:8px;width:140px;height:122px;object-fit:contain;' + specimen]]
     };
     const openCol = (c) => () => { if (s.opening) return; self.mind.drawer = c; self.petEvent('drawer', box[c][0] + box[c][2] / 2); set({ opening: c, col: c, dense: false }); clearTimeout(self.to); self.to = setTimeout(go('col'), self.calm && self.calm.matches ? 0 : 520); };
     const list = MEM[s.col], dense = s.dense;
@@ -184,7 +184,7 @@ export class App extends Companions {
       ['Species', 'species', 'M4 4H24V13H4ZM4 15H24V24H4Z', 'M4 4H24V12H4ZM2 15H26V26H2Z', 'M11 8.5H17M11 19.5H17', 'M11 8H17M11 20.5H17', 1.4]
     ];
     // Capture
-    const SC = [['assets/rojas.webp', 'two red garden chairs'], ['assets/mimbre.webp', 'a woven café chair'], ['assets/terraza.webp', 'a round table outdoors'], ['assets/lilong.webp', 'a lane between brick houses']];
+    const SC = [['assets/q_chair.webp', 'a chair behind a window'], ['assets/q_stairs.webp', 'sunlight on a staircase'], ['assets/q_cafe.webp', 'a cup and camera by a window'], ['assets/q_rain.webp', 'a wet wooden lane']];
     const MODE = ['Photo', 'Video', 'Sound', 'Note'], VL = this.canCine() ? 30000 : 6000, ask = s.ask && s.ask.D === dk.D ? s.ask : null, photoish = s.mode < 2, on = this.eyeOn(), LONG = live ? 30000 : 12000, src = s.own || SC[s.sc][0], rec = s.rec, FILM = ['Clear', 'Pixel', 'Ascii', 'Cloud', 'Ink', 'Thread', 'Fog', 'Riso', 'Contour', 'Stitch', 'Glass', 'Melt'], FT = 360 / FILM.length; this.srcNow = on ? 'eye' : src;
     const cropped = (cx, cy, z) => 'object-position:' + cx * 100 + '% ' + cy * 100 + '%;transform-origin:' + cx * 100 + '% ' + cy * 100 + '%;transform:scale(' + (z || 1.5) + ');';
     const clockNow = () => { const d = new Date(); return pad(d.getHours()).slice(-2) + ':' + pad(d.getMinutes()).slice(-2); };
@@ -331,7 +331,7 @@ export class App extends Companions {
         return { name: c, count: MEM[c].length, aria: 'Open ' + c, open: openCol(c), in: MEM[c].slice(-3).map((id) => ({ img: IT[id].img })),
           box: 'position:absolute;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;z-index:' + (op ? 5 : 1),
           front: 'position:absolute;inset:0;background:#F1EFE6;overflow:hidden;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #CFCBBD' + (op ? ',0 18px 22px rgba(23,24,21,.45)' : '') + ';transition:transform .46s cubic-bezier(.25,.8,.25,1),box-shadow .3s;transform:' + (op ? 'translateY(86px) scale(1.035)' : 'none'),
-          art: (s.samples ? ART[c] : MEM[c].slice(-1).map((id) => [IT[id].img, 'position:absolute;left:0;top:0;width:100%;height:' + (big ? 158 : 135) + 'px;object-fit:cover;' + gray])).map((a) => ({ img: a[0], style: a[1] })),
+          art: (s.samples || !MEM[c].length ? ART[c] : MEM[c].slice(-1).map((id) => [IT[id].img, 'position:absolute;left:0;top:0;width:100%;height:' + (big ? 158 : 135) + 'px;object-fit:cover;' + gray])).map((a) => ({ img: a[0], style: a[1] })),
           label: 'position:absolute;left:' + (big ? 82 : 9) + 'px;bottom:8px;width:' + (big ? 178 : 152) + 'px;height:38px;box-sizing:border-box;padding:0 10px;display:flex;align-items:center;justify-content:space-between;background:#FBFAF4;border:1px solid #171815;box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D' };
       }),
       col: s.col, colCount: pad(list.length) + (list.length === 1 ? ' specimen' : ' specimens'), toSpecies: go('species'), toCol: go('col'),
