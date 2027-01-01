@@ -46,6 +46,25 @@
 <p style="position: absolute; left: 20px; top: 30px; font: 400 13px/1.5 var(--mono)">{{ f.dw }}<br>{{ f.ds }}<br>{{ f.dy }}</p>
 <sc-if value="{{ f.nojp }}" hint-placeholder-val="{{ false }}"><p style="position: absolute; left: 26px; top: 128px; writing-mode: vertical-rl; font: 400 13px/1 var(--mono)">{{ f.why }}</p></sc-if>
 <p style="position: absolute; left: {{ f.jx }}; top: 128px; font: 500 30px/1 var(--jp); letter-spacing: .5em; writing-mode: vertical-rl">{{ f.jp }}</p>
+<p style="position: absolute; left: 94px; top: 128px; writing-mode: vertical-rl; font: 400 12px/1 var(--mono)">{{ f.cr }}</p>
+<h1 style="{{ f.h }}">{{ f.t }}</h1>
+</div>
+</sc-if>
+<sc-if value="{{ f.plate }}" hint-placeholder-val="{{ false }}">
+<div style="{{ f.bg }}">
+<img src="{{ f.img }}" alt="" draggable="false" style="{{ f.im }}">
+<p style="{{ f.tag }}">{{ f.dw }}, {{ f.ds }}<br>{{ f.why }}</p>
+<p style="{{ f.ttl }}">{{ f.jp }}</p>
+<p style="{{ f.cap }}">{{ f.cr }}</p>
+<h1 style="{{ f.h }}">{{ f.t }}</h1>
+</div>
+</sc-if>
+<sc-if value="{{ f.object }}" hint-placeholder-val="{{ false }}">
+<div style="{{ f.bg }}">
+<p style="{{ f.num }}">{{ f.dn }}</p>
+<img src="{{ f.img }}" alt="" draggable="false" style="{{ f.im }}">
+<p style="{{ f.tag }}">{{ f.dw }}<br>{{ f.dm }}<br>{{ f.dy }}</p>
+<p style="{{ f.cap }}">{{ f.cr }}</p>
 <h1 style="{{ f.h }}">{{ f.t }}</h1>
 </div>
 </sc-if>
@@ -450,6 +469,25 @@
 <p style="position: absolute; left: 20px; top: 30px; font: 400 13px/1.5 var(--mono)">{{ f.dw }}<br>{{ f.ds }}<br>{{ f.dy }}</p>
 <sc-if value="{{ f.nojp }}" hint-placeholder-val="{{ false }}"><p style="position: absolute; left: 26px; top: 128px; writing-mode: vertical-rl; font: 400 13px/1 var(--mono)">{{ f.why }}</p></sc-if>
 <p style="position: absolute; left: {{ f.jx }}; top: 128px; font: 500 30px/1 var(--jp); letter-spacing: .5em; writing-mode: vertical-rl">{{ f.jp }}</p>
+<p style="position: absolute; left: 94px; top: 128px; writing-mode: vertical-rl; font: 400 12px/1 var(--mono)">{{ f.cr }}</p>
+<h1 style="{{ f.h }}">{{ f.t }}</h1>
+</div>
+</sc-if>
+<sc-if value="{{ f.plate }}" hint-placeholder-val="{{ false }}">
+<div style="{{ f.bg }}">
+<img src="{{ f.img }}" alt="" draggable="false" style="{{ f.im }}">
+<p style="{{ f.tag }}">{{ f.dw }}, {{ f.ds }}<br>{{ f.why }}</p>
+<p style="{{ f.ttl }}">{{ f.jp }}</p>
+<p style="{{ f.cap }}">{{ f.cr }}</p>
+<h1 style="{{ f.h }}">{{ f.t }}</h1>
+</div>
+</sc-if>
+<sc-if value="{{ f.object }}" hint-placeholder-val="{{ false }}">
+<div style="{{ f.bg }}">
+<p style="{{ f.num }}">{{ f.dn }}</p>
+<img src="{{ f.img }}" alt="" draggable="false" style="{{ f.im }}">
+<p style="{{ f.tag }}">{{ f.dw }}<br>{{ f.dm }}<br>{{ f.dy }}</p>
+<p style="{{ f.cap }}">{{ f.cr }}</p>
 <h1 style="{{ f.h }}">{{ f.t }}</h1>
 </div>
 </sc-if>

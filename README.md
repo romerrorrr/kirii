@@ -35,7 +35,7 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/styles.css`, `src/shell.css` | Estilos, tipografías y entrada |
 | `src/app.js` | Estado, navegación y gestos |
 | `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
-| `src/invitations.js` | Las 384 invitaciones, una por línea; se editan a mano |
+| `src/invitations.js` | Las 400 invitaciones, una por línea; se editan a mano |
 | `src/camera.js` | La cámara y sus doce filtros |
 | `src/device.js` | Cámara y micrófono reales, copias |
 | `src/keep.js` | Lo que se guarda en el celular |
@@ -55,6 +55,8 @@ Cada día trae tres hojas. Se eligen dentro del teléfono, sin internet ni IA, s
 - si es fin de semana,
 - lo que ya guardaste: si juntas varias puertas, a veces te pregunta por ellas; si llevas días sin grabar un sonido, te pide uno,
 - lo que ya salió, para no repetir.
+
+Las imágenes son 25 obras antiguas de dominio público (Hokusai, Hiroshige, Sesshū, Lai Fong, Atget…) y 43 grabados hechos de puntos y líneas: 30 salen de esas obras y 13 están dibujados con código. Cada tema de la lista tiene los suyos, en `goes()` de `src/today.js`.
 
 Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes queda unido a la hoja. Las hojas que conservas están en Archive, en Leaves.
 

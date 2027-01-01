@@ -13,10 +13,10 @@ export const BANK = `
 -s glass =hush | Record a sound you usually ignore.
 -p chair | Find a seat nobody would choose.
 -p chair | Photograph two chairs as if they were arguing.
--p chair @rojas | Find two things facing the same way.
+-p chair | Find two things facing the same way.
 -p chair | Sit somewhere you have never sat. Keep the view.
 -n chair | Write down who you think sat here last.
--p chair @mimbre | Look for something that is coming undone.
+-p chair | Look for something that is coming undone.
 -p chair | Find a chair doing another job.
 -f chair =still | Three seconds of something that refuses to move.
 -p chair | Find furniture that was left outside on purpose.
@@ -30,7 +30,7 @@ export const BANK = `
 -p window | Find a window that is trying to be a painting.
 -p window | Photograph what the window is hiding.
 -p window | Find a curtain with something to say.
--p window @lilong | Look up until you find an open window.
+-p window | Look up until you find an open window.
 -p window | Find your reflection without looking for a mirror.
 -n window | Describe the view from here to someone who will never see it.
 -p window | Find a window that has been closed for years.
@@ -38,14 +38,14 @@ export const BANK = `
 -p window | Photograph the light a window leaves on the floor.
 -p window | Find a shop window after closing time.
 -p window | Look for a plant living behind glass.
--p cup @taza | Photograph your first cup before you drink it.
+-p cup | Photograph your first cup before you drink it.
 -p cup | Keep the ring your cup leaves behind.
 -p cup | Find a cup with a history of falls.
 -s cup =clink | Record a table being set.
 -n cup | Write the last thing you tasted in one line.
 -p cup | Find the oldest thing in your kitchen.
 -p cup | Photograph an empty plate as if it were a landscape.
--p cup @mesa | Find a table that remembers a conversation.
+-p cup | Find a table that remembers a conversation.
 -p cup | Look for steam. It will not wait for you.
 -p cup | Find a container being used for the wrong thing.
 -p cup | Photograph breakfast from directly above.
@@ -53,7 +53,7 @@ export const BANK = `
 -p door | Photograph a door left slightly open.
 -p door | Find a handle that has lost its colour.
 -s door =creak | Record a door with a voice.
--p door @porton | Find a passage you have always walked past.
+-p door | Find a passage you have always walked past.
 -p door | Find a doorbell with a story.
 -n door | Invent the person who lives behind the next door you see.
 -p door | Look for a house number somebody made by hand.
@@ -248,7 +248,7 @@ export const BANK = `
 -p roof | Find a chimney, a tank or a dish, and give it dignity.
 -n roof | Write down what this street was before.
 -p roof | Find the best kept façade on the worst street.
--p roof @lilong | Find a lane that feels like a room.
+-p roof | Find a lane that feels like a room.
 -p moon | Find a perfect circle that nobody drew.
 -p moon | Look for the moon before it is dark.
 -p moon | Photograph something round next to something square.
@@ -262,7 +262,7 @@ export const BANK = `
 -p glass | Find a drop that has not fallen yet.
 -p glass | Look for a bubble, a marble or a lens.
 -n glass | Name the colour of this water.
--p glass @terraza | Find an object left on a table by someone in a hurry.
+-p glass | Find an object left on a table by someone in a hurry.
 -p glass | Photograph fingerprints.
 -p glass | Find a transparent thing with something to hide.
 -p shoe | Photograph where you are standing.
@@ -392,4 +392,20 @@ ap road | Walk the same street at a later hour than usual.
 an paper | Write a short letter to last summer.
 ap moon | Find the harvest moon, or something the same colour.
 ap chair | Photograph an outdoor chair at the end of its season.
+-p letter @fong | Read the street by its signs. Keep one.
+-p mirror @noh | Find a face in something that has none.
+-p rain @gion | Tell the weather by what people carry.
+-p wind @flauta | Find someone making music for nobody.
+-p thread @okiku | Find something ordinary that looks haunted.
+-p leaf @alga | Find a plant that draws itself.
+-p moon @leon | Find a calm that could be dangerous.
+-p lamp @noche | Take one picture tonight by street light only.
+-p stone @perro | Find something small enough to hide in a fist.
+-p window @ilsted | Follow the light across one floor.
+-p glass @frasco | Find a colour that changes when you move.
+-p door @mihrab | Find a pattern somebody made by hand.
+-p road @atget | Photograph a street as if it will be gone tomorrow.
+-p chair @silla | Find the most dramatic chair in the neighbourhood.
+-p fog @sesshu | Photograph something with almost nothing in it.
+-p sun @redon | Find an eye that is not an eye.
 `;
