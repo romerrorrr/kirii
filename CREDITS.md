@@ -10,3 +10,7 @@ Sample photos from Wikimedia Commons, used while the app has no real content. Th
 - [Alley on Huangjiaque Rd.](<https://commons.wikimedia.org/wiki/File:黄家阙路上弄堂口_alley_on_Huangjiaque_Rd._-_panoramio.jpg>), Weixi Zeng, CC BY-SA 3.0
 
 `vendor/preact.mjs` is [Preact](https://preactjs.com), MIT licence, see `vendor/preact.LICENSE`.
+
+Fonts in `fonts/`: Gelasio, DM Mono and Shippori Mincho (only the characters Kiri uses), under the SIL Open Font License; each licence is next to its files.
+
+The 霧 mark, the icon, the companions and the camera films are drawn by code made for Kiri.

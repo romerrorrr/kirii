@@ -1,7 +1,7 @@
-import { Camera } from './camera.js';
+import { Device } from './device.js';
 
 // Luna, Sumi and Momo: drawing, movement and personality
-export class Companions extends Camera {
+export class Companions extends Device {
   /* The alien: drawn cell by cell, so every pose comes from the same body */
   petInit() {
     this.pt = { x: 90, h: 0, sink: 0, sq: 0, rot: 0, sit: 0, walk: 0, ph: 0, lx: 0, ly: 0, tx: 0, ty: 0, lid: 0, mood: '', al: 0, ar: 0, wave: 0, ant: 0, av: 0, free: null, lastx: 90, turn: 0, nod: 0, tilt: 0, melt: 0, spin: 0, cyc: 0, prop: '' };
@@ -20,7 +20,7 @@ export class Companions extends Camera {
   who() { return this.kind || this.state.kind; }
   petSpot() {
     const s = this.state; if (s.echo) return undefined; if (this.view() === 'archive') return s.q !== null ? undefined : { time: { a: 206, b: 356, y: this.arcY || 370 }, walks: { a: 130, b: 340, y: 186 }, map: { a: 50, b: 340, y: 186 }, pages: { a: 96, b: 300, y: 186, calm: 1 } }[s.tab];
-    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 52, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 236, b: 330, y: 140 }, species: { a: 50, b: 340, y: 176 }, col: { a: 60, b: 330, y: 772, low: 1 } }[this.view()];
+    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 52, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 236, b: 330, y: 140 }, species: { a: 50, b: 340, y: 176 }, col: { a: 60, b: 330, y: (this.VH || 844) - 72, low: 1 } }[this.view()];
   }
   petStep(d) {
     const p = this.pt, s = this.petSpot(); this.clock += d; if (!this.kind) this.petSide(d); if (!s || !this.petEl) return;
