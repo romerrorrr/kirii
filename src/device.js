@@ -13,7 +13,7 @@ export class Device extends Camera {
       this.eye = st; this.eyeEl = this.vid; this.vid.srcObject = st; st.getVideoTracks()[0].onended = () => this.eyeShut(); this.vid.onplaying = () => { if (this.eye) this.setState({ cam: 'on', cx: .5, cy: .5 }); }; await this.vid.play();
     } catch (e) { this.eyeBusy = false; if (e && e.name === 'AbortError') return; this.eyeShut(); this.setState({ cam: 'no' }); }
   }
-  eyeShut() { if (this.eye) this.eye.getTracks().forEach((t) => t.stop()); this.eye = null; if (this.vid) this.vid.srcObject = null; if (this.state.cam === 'on') this.setState({ cam: null }); }
+  eyeShut() { if (this.cine) { clearInterval(this.ri); this.dropRec(); this.setState({ rec: null }); } if (this.eye) this.eye.getTracks().forEach((t) => t.stop()); this.eye = null; if (this.vid) this.vid.srcObject = null; if (this.state.cam === 'on') this.setState({ cam: null }); }
   eyeWanted() { return this.live && this.view() === 'capture' && this.state.mode < 2 && !this.state.own && document.visibilityState === 'visible'; }
   eyeOn() { return !!(this.eye && this.state.cam === 'on' && this.vid && this.vid.videoWidth); }
   // sound: the level of the room draws the pen line, the recorder keeps the real thing
@@ -25,6 +25,29 @@ export class Device extends Camera {
       r.start(500); return true;
     } catch (e) { this.ear = null; this.setState({ mic: 'no' }); return false; }
   }
+  // video: what the window shows, film included, recorded with the sound of the room
+  canCine() { return this.eyeOn() && !!window.MediaRecorder && !!HTMLCanvasElement.prototype.captureStream; }
+  async cineOpen() {
+    let mic = null; try { mic = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: true } }); } catch (e) { /* a silent video is still a video */ }
+    try {
+      const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 688; c.height = 660;
+      const draw = () => {
+        const s = this.state; if (s.film && this.vc) { g.imageSmoothingEnabled = ![1, 4, 11].includes(s.film); g.drawImage(this.vc, 0, 0, 688, 660); return; }
+        const im = this.vid; if (!im || !im.videoWidth) return; const W = 344, H = 330, z = this.near(), w = im.videoWidth, h = im.videoHeight, k = Math.max(W / w, H / h); g.save(); if (s.front) { g.translate(688, 0); g.scale(-1, 1); } g.drawImage(im, (s.cx * W * (1 - 1 / z) - (W - w * k) * s.cx) / k, (s.cy * H * (1 - 1 / z) - (H - h * k) * s.cy) / k, W / z / k, H / z / k, 0, 0, 688, 660); g.restore();
+      };
+      draw(); const st = c.captureStream(30); if (mic) mic.getAudioTracks().forEach((t) => st.addTrack(t));
+      const type = ['video/mp4;codecs=avc1.42E01E,mp4a.40.2', 'video/mp4', 'video/webm;codecs=vp9,opus', 'video/webm'].find((t) => MediaRecorder.isTypeSupported(t)), r = new MediaRecorder(st, { ...(type ? { mimeType: type } : {}), videoBitsPerSecond: 2400000 }), parts = []; r.ondataavailable = (e) => { if (e.data.size) parts.push(e.data); };
+      this.cine = { draw, end: () => new Promise((ok) => { const fin = () => { st.getTracks().forEach((t) => t.stop()); if (!parts.length) return ok(null); const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => ok(null); f.readAsDataURL(new Blob(parts, { type: (r.mimeType || type || 'video/mp4').split(';')[0] })); }; r.onstop = fin; if (r.state === 'inactive') fin(); else r.stop(); }) };
+      r.start(500); return true;
+    } catch (e) { if (mic) mic.getTracks().forEach((t) => t.stop()); this.cine = null; return false; }
+  }
+  // phones only play video from a real file address, so each kept one gets its own while it is open
+  reelUrl(u) {
+    if (!u) return null; const K = this.reels || (this.reels = new Map()); if (K.has(u)) return K.get(u);
+    const b = atob(u.slice(u.indexOf(',') + 1)), n = new Uint8Array(b.length); for (let i = 0; i < n.length; i++) n[i] = b.charCodeAt(i); const o = URL.createObjectURL(new Blob([n], { type: u.slice(5, u.indexOf(';')) }));
+    if (K.size > 3) { const k = K.keys().next().value; URL.revokeObjectURL(K.get(k)); K.delete(k); } K.set(u, o); return o;
+  }
+  dropRec() { if (this.cine) { this.cine.end(); this.cine = null; } if (this.ear) { this.ear.end(); this.ear = null; } }
   // pictures from the library come in at a size the phone can keep
   shrink(file, done) { const u = URL.createObjectURL(file), im = new Image(); im.onload = () => { const k = Math.min(1, 1800 / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas'); c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); URL.revokeObjectURL(u); done(c.toDataURL('image/jpeg', .9)); }; im.onerror = () => URL.revokeObjectURL(u); im.src = u; }
   // everything lives in this phone, in a small database of its own

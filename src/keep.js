@@ -1,5 +1,5 @@
 // What Kiri keeps, in this phone's own database. Nothing is sent anywhere.
-const KEYS = ['leaf', 'kept', 'saved', 'time', 'city', 'kind', 'pet', 'film', 'gr', 'zm', 'walks', 'walk', 'samples', 'notes'];
+const KEYS = ['deck', 'seen', 'pages', 'saved', 'time', 'city', 'kind', 'pet', 'film', 'gr', 'zm', 'walks', 'walk', 'samples', 'notes'];
 let db;
 const open = () => db || (db = new Promise((ok, no) => {
   const r = indexedDB.open('kiri', 1);

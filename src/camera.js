@@ -1,7 +1,7 @@
-import { DCLogic } from './runtime.js';
+import { Day } from './today.js';
 
 // Capture: the camera, its twelve live films and the shutter sound
-export class Camera extends DCLogic {
+export class Camera extends Day {
   // ---- the camera -------------------------------------------------------
   camLoad(src) {
     if (this.ci && this.ci.src === src) return; const c = this.ci = { src, im: null }, LOW = { 'assets/mimbre.webp': 'assets/lo_mimbre.webp', 'assets/terraza.webp': 'assets/lo_terraza.webp', 'assets/lilong.webp': 'assets/lo_lilong.webp', 'assets/rojas.webp': 'assets/lo_rojas.webp' };
@@ -93,7 +93,7 @@ export class Camera extends DCLogic {
     g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(s, 0, 0, W, H); return true;
   }
   camStep() {
-    if (this.view() !== 'capture') { this.ck = this.tk = null; if (this.eye) this.eyeShut(); return; }
+    if (this.cine) this.cine.draw(); if (this.view() !== 'capture') { this.ck = this.tk = null; if (this.eye) this.eyeShut(); return; }
     if (this.eyeWanted()) this.eyeOpen(); else if (this.eye) this.eyeShut(); const on = this.eyeOn();
     const s = this.state, now = performance.now(), key = [this.srcNow, s.cx, s.cy, s.zm, s.gr].join('|').slice(-900); if (!on) { this.camLoad(this.srcNow === 'eye' ? 'assets/rojas.webp' : this.srcNow); if (!this.ci.im) return; }
     // a live picture is redrawn as often as this phone can afford

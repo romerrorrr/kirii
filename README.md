@@ -34,6 +34,8 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/template.html` | Las pantallas |
 | `src/styles.css`, `src/shell.css` | Estilos, tipografías y entrada |
 | `src/app.js` | Estado, navegación y gestos |
+| `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
+| `src/invitations.js` | Las 384 invitaciones, una por línea; se editan a mano |
 | `src/camera.js` | La cámara y sus doce filtros |
 | `src/device.js` | Cámara y micrófono reales, copias |
 | `src/keep.js` | Lo que se guarda en el celular |
@@ -45,8 +47,18 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 
 `sw.js` guarda una lista de archivos con una versión (`V`). Si cambias un archivo a mano, cambia también esa versión para que los celulares reciban lo nuevo.
 
+## Cómo elige Today
+
+Cada día trae tres hojas. Se eligen dentro del teléfono, sin internet ni IA, según:
+
+- la fecha y la estación del lugar donde está el teléfono (cerca del ecuador no usa estaciones),
+- si es fin de semana,
+- lo que ya guardaste: si juntas varias puertas, a veces te pregunta por ellas; si llevas días sin grabar un sonido, te pide uno,
+- lo que ya salió, para no repetir.
+
+Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes queda unido a la hoja. Las hojas que conservas están en Archive, en Leaves.
+
 ## Qué falta
 
-- De dónde salen las invitaciones de Today: hoy son tres hojas que se turnan.
 - Explore tiene lugares de muestra; aún no busca lugares reales ni usa tu ubicación.
 - Crear tus propias colecciones en Species.
