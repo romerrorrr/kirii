@@ -9,7 +9,7 @@ body { position: fixed; inset: 0; -webkit-touch-callout: none; }
 @media (min-width: 600px) { body { background: #DAD6C8; } }
 /* the name appears as if the fog were lifting */
 #mist { position: fixed; inset: 0; z-index: 9; display: grid; place-items: center; background: #EFEDE4; pointer-events: none; transition: opacity .35s ease .3s; }
-#mist img { width: 168px; animation: lift .55s ease-out both; }
+#mist img { width: 210px; animation: lift .55s ease-out both; }
 #mist.off { opacity: 0; }
 @keyframes lift { from { opacity: 0; filter: blur(22px); transform: scale(1.06); } }
 @media (prefers-reduced-motion: reduce) { #mist img { animation: none; } }

@@ -1,4 +1,4 @@
-# Kiri 霧
+# Kiri
 
 Un compañero de bolsillo para mirar mejor lo cotidiano: una hoja de calendario con una observación al día, caminatas cortas, una cámara y un archivo de las cosas que encuentras.
 
@@ -42,7 +42,7 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/companions.js` | Luna, Sumi y Momo |
 | `src/runtime.js` | Une la plantilla con el estado, sobre Preact |
 | `sw.js` | Permite abrirla sin internet |
-| `icons/` | El ícono y el logo 霧 (`kiri.svg`) |
+| `icons/` | El ícono y el logo (`kiri.webp`) |
 | `assets/`, `fonts/` | Muestras y tipografías, ver [CREDITS.md](CREDITS.md) |
 
 `sw.js` guarda una lista de archivos con una versión (`V`). Si cambias un archivo a mano, cambia también esa versión para que los celulares reciban lo nuevo.

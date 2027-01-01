@@ -13,4 +13,4 @@ Sample photos from Wikimedia Commons, used while the app has no real content. Th
 
 Fonts in `fonts/`: Gelasio, DM Mono and Shippori Mincho (only the characters Kiri uses), under the SIL Open Font License; each licence is next to its files.
 
-The 霧 mark, the icon, the companions and the camera films are drawn by code made for Kiri.
+The logo, the icon, the companions and the camera films are drawn by code made for Kiri.
