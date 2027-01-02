@@ -88,5 +88,9 @@ export const FIELD = {
   "q_letter": [
     "assets/q_letter.webp",
     "Mathias Reding"
-  ]
+  ],
+  "q_facegrain": ["assets/q_facegrain.webp", "Tony Rees (Tony 1212)"],
+  "q_teacup": ["assets/q_teacup.webp", "Charlotte May"],
+  "q_platehand": ["assets/q_platehand.webp", "TIVASEE"],
+  "q_belllion": ["assets/q_belllion.webp", "Marc-Lautenbacher"]
 };

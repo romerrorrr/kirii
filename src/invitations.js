@@ -394,7 +394,7 @@ an paper | Write a short letter to last summer.
 ap moon | Find the harvest moon, or something the same colour.
 ap chair | Photograph an outdoor chair at the end of its season.
 -p letter @q_letter | Read the street by its signs. Keep one.
--p mirror @q_face | Find a face in something that has none.
+-p mirror @q_facegrain | Find a face in something that has none.
 -p rain @q_umbrella | Tell the weather by what people carry.
 -p wind !type | Find someone making music for nobody.
 -p thread @q_thread | Find something ordinary that looks haunted.
@@ -404,7 +404,7 @@ ap chair | Photograph an outdoor chair at the end of its season.
 -p stone !type | Find something small enough to hide in a fist.
 -p window @q_window | Follow the light across one floor.
 -p glass @q_glass | Find a colour that changes when you move.
--p door @q_knob | Find a pattern somebody made by hand.
+-p door @q_belllion | Find a pattern somebody made by hand.
 -p road @q_rain | Photograph a street as if it will be gone tomorrow.
 -p chair @q_chaircover2 | Find the most dramatic chair in the neighbourhood.
 -p fog | Photograph something with almost nothing in it.

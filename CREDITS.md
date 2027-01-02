@@ -80,3 +80,12 @@ See [in-app credits](credits.html). Resized to WebP; dial prints and monochrome 
 - `assets/q_wire.webp`: [Overhead wires in Tokyo](https://www.pexels.com/photo/27595759/), Mauricio Ortiz, [Pexels License](https://www.pexels.com/license/).
 - `assets/q_letter.webp`: [Weathered lettering](https://www.pexels.com/photo/6931431/), Mathias Reding, [Pexels License](https://www.pexels.com/license/).
 - `assets/q_door.webp`: [Old wooden doorway](https://www.pexels.com/photo/photo-of-an-old-door-9473530/), Ayşegül Aytören, [Pexels License](https://www.pexels.com/license/).
+
+## Revised calendar photographs (January 2027)
+
+The four earlier versions remain available for archived leaves. The new images are cropped to the calendar’s portrait format and resized to WebP. CC BY-SA versions retain that licence.
+
+- `assets/q_facegrain.webp`: [Apparent face in wood grain](https://commons.wikimedia.org/wiki/File:Pareidolia_example_-_apparent_face_in_wood_grain.jpg), Tony Rees (Tony 1212), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- `assets/q_teacup.webp`: [Glazed teacups on a woven mat](https://www.pexels.com/photo/ceramic-cups-of-tea-on-straw-mat-5946685/), Charlotte May, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_platehand.webp`: [Hand holding a floral ceramic plate](https://www.pexels.com/photo/hand-holding-floral-ceramic-plate-on-wooden-table-30259454/), TIVASEE, [Pexels License](https://www.pexels.com/license/).
+- `assets/q_belllion.webp`: [Lion-head bell button in Venice](https://commons.wikimedia.org/wiki/File:Bell_button_beside_an_entrance_door_in_Venice,_Italy.jpg), Marc-Lautenbacher, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

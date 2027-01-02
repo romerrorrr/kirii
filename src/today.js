@@ -11,7 +11,7 @@ export class Day extends DCLogic {
   old() { return this.OL || (this.OL = { alga: ['assets/k_alga.webp', 'Anna Atkins, cyanotype'], anfora: ['assets/k_anfora.webp', 'Ixion Painter, 330 BC'], atget: ['assets/k_atget.webp', 'Atget, Paris'], colcha: ['assets/k_colcha.webp', 'Quilt, New York'], dague: ['assets/k_dague.webp', 'Daguerreotype, c. 1855'], flauta: ['assets/k_flauta.webp', 'Yoshitoshi, c. 1883'], fong: ['assets/k_fong.webp', 'Lai Fong, c. 1880'], frasco: ['assets/k_frasco.webp', 'Tiffany, glass'], gion: ['assets/k_gion.webp', 'Hiroshige, c. 1834'], hammer: ['assets/k_hammer.webp', 'Hammershøi, 1907'], ilsted: ['assets/k_ilsted.webp', 'Ilsted, 1920'], lalique: ['assets/k_lalique.webp', 'Lalique, glass'], leon: ['assets/k_leon.webp', 'Rousseau, 1897'], mihrab: ['assets/k_mihrab.webp', 'Mihrab, Isfahan'], monte: ['assets/k_monte.webp', 'Zhang Ning'], niebla: ['assets/k_niebla.webp', 'Li Shizhuo, 18th c.'], noche: ['assets/k_noche.webp', 'Stieglitz, 1898'], noh: ['assets/k_noh.webp', 'Noh mask, 16th c.'], okiku: ['assets/k_okiku.webp', 'Hokusai, 1831'], perro: ['assets/k_perro.webp', 'Netsuke, Japan'], redon: ['assets/k_redon.webp', 'Redon, 1879'], rostro: ['assets/k_rostro.webp', 'Julia M. Cameron'], sesshu: ['assets/k_sesshu.webp', 'Sesshu, splashed ink'], silla: ['assets/k_silla.webp', 'Hunzinger, c. 1869'], witte: ['assets/k_witte.webp', 'De Witte, interior'] }); }
   // which of them belong to each subject: prints | pictures
   goes(m, g, l, D, off) {
-    const M = {"chair":"|q_chair q_cafe2","stairs":"|q_stairs","window":"|q_window q_windowcover q_window2","cup":"chawan|q_cafe q_cupcover q_tablecover","door":"moongate keyhole|q_knob q_door","lamp":"chochin|q_lamp","rain":"wagasa|q_umbrella q_rain","wave":"seigaiha|","bottle":"frasco|","fog":"|q_lamp","wire":"|q_wire","road":"|q_rain q_wire","shade":"|q_window q_stairs","knob":"keyhole|q_knob","letter":"|q_letter","clock":"watch|","bird":"tsuru|","stone":"|","thread":"|q_thread","fruit":"kaki|","wind":"sensu|q_wind","paper":"|","mirror":"|q_windowcover","roof":"|q_rain q_wire","moon":"|","glass":"frasco|q_glass q_windowcover","shoe":"|","snow":"|","flower":"|","leaf":"|q_leaf","sun":"|q_window q_stairs"}, A = this.art(), q = (M[m] || '|').split('|'), P = (g === 2 && l !== 'word' ? 'cassette radio' : q[0]).split(' ').filter(Boolean), turn = (x) => { const y = x.filter((k) => k && !off.includes(k)); return y.length ? y[(D + this.name(m).length + m.charCodeAt(0)) % y.length] : null; };
+    const M = {"chair":"|q_chair q_cafe2","stairs":"|q_stairs","window":"|q_window q_windowcover q_window2","cup":"chawan|q_platehand q_teacup q_tablecover","door":"moongate keyhole|q_belllion q_door","lamp":"chochin|q_lamp","rain":"wagasa|q_umbrella q_rain","wave":"seigaiha|","bottle":"frasco|","fog":"|q_lamp","wire":"|q_wire","road":"|q_rain q_wire","shade":"|q_window q_stairs","knob":"keyhole|q_belllion","letter":"|q_letter","clock":"watch|","bird":"tsuru|","stone":"|","thread":"|q_thread","fruit":"kaki|","wind":"sensu|q_wind","paper":"|","mirror":"|q_windowcover","roof":"|q_rain q_wire","moon":"|","glass":"frasco|q_glass q_windowcover","shoe":"|","snow":"|","flower":"|","leaf":"|q_leaf","sun":"|q_window q_stairs"}, A = this.art(), q = (M[m] || '|').split('|'), P = (g === 2 && l !== 'word' ? 'cassette radio' : q[0]).split(' ').filter(Boolean), turn = (x) => { const y = x.filter((k) => k && !off.includes(k)); return y.length ? y[(D + this.name(m).length + m.charCodeAt(0)) % y.length] : null; };
     const o = turn(P.filter((k) => A[k][3] === 'o')), p = turn(P.filter((k) => A[k][3] === 'p')), k = turn(q[1].split(' '));
     const T = { photo: [[k, 'photo'], [p, 'plate'], [o, 'object']], plate: [[k, 'photo'], [p, 'plate'], [o, 'object']], object: [[o, 'object'], [k, 'photo'], [p, 'plate']], date: [[p || o, 'date'], [k, 'photo']], lines: [[o, 'lines']] }[l]; return (T && T.find((x) => x[0])) || [null, { photo: 'print', plate: 'print', object: 'bare' }[l] || l];
   }
@@ -84,13 +84,13 @@ export class Day extends DCLogic {
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 4) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 5) return s.deck;
     // A visual revision is not a new day: keep the prompts, IDs, order and progress.
     // Previously kept archive leaves remain their original prints.
-    if (s.deck && s.deck.D === D && [2,3].includes(s.deck.v)) {
+    if (s.deck && s.deck.D === D && [2,3,4].includes(s.deck.v)) {
       if (this.revisedFrom === s.deck) return this.revisedDeck;
       const used = [], bank = new Map(this.bank().map((o) => [o.t, o]));
-      const L = s.deck.v === 3 ? s.deck.L : s.deck.L.map((x) => {
+      const L = s.deck.v >= 3 ? s.deck.L : s.deck.L.map((x) => {
         if (x.D !== D || x.of || x.ph === '*' || FIELD[x.ph]) { used.push(x.ph || x.a); return x; }
         const o = bank.get(x.t);
         if (o && o.visual === 'type') return { ...x, l: 'type', ph: null, a: null };
@@ -101,13 +101,15 @@ export class Day extends DCLogic {
         used.push(key);
         return { ...x, l, ph: l === 'photo' ? key : null, a: l === 'photo' ? null : key };
       });
+      const replacements = { q_face: 'q_facegrain', q_cupcover: 'q_teacup', q_cafe: 'q_platehand', q_knob: 'q_belllion' };
+      const updated = L.map((x) => x.D === D && !x.of && replacements[x.ph] ? { ...x, ph: replacements[x.ph] } : x);
       this.revisedFrom = s.deck;
-      return this.revisedDeck = { ...s.deck, v: 4, L: s.deck.n === 0 ? this.visualOpening(L, D) : L };
+      return this.revisedDeck = { ...s.deck, v: 5, L: s.deck.n === 0 ? this.visualOpening(updated, D) : updated };
     }
     if (this.made && this.made.D === D) return this.made;
     const L = this.pickDay(d, s.finds, s.seen || {});
-    if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
-    return this.made = { D, v: 4, n: 0, L };
+    if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_facegrain' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
+    return this.made = { D, v: 5, n: 0, L };
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {
