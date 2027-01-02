@@ -1,0 +1,299 @@
+mad-muralla-islamica|es:Muralla musulmana de Madrid
+mad-plaza-mayor-stamps|es:Plaza Mayor de Madrid
+mad-maravillas|es:Gimnasio del Colegio Maravillas
+bar-santa-caterina|ca:Mercat de Santa Caterina|en:Santa Caterina Market
+bar-casa-bloc|ca:Casa Bloc
+bar-rovira|ca:Turó de la Rovira|es:Turó de la Rovira
+bar-encants|ca:Mercat dels Encants|ca:Fira de Bellcaire
+bar-panots|ca:Panot|es:Panot
+bar-gaudi-hex|es:Casa Milà|ca:Paviment hexagonal Gaudí
+bar-falques|ca:Bancs-fanals del passeig de Gràcia|ca:Pere Falqués i Urpí
+bar-consell|ca:Carrer del Consell de Cent|ca:Carrer del Consell de Cent (Barcelona)
+bar-felip-neri|ca:Plaça de Sant Felip Neri|es:Plaza de San Felipe Neri (Barcelona)
+bar-via-sepulcral|ca:Plaça de la Vila de Madrid|ca:Via sepulcral romana
+bar-costa-llobera|ca:Jardins de Mossèn Costa i Llobera|es:Jardines de Mossèn Costa i Llobera
+bar-ciutadella-herons|en:Grey heron|ca:Parc de la Ciutadella
+bar-botanic-bcn|ca:Jardí Botànic de Barcelona
+bar-gracia|ca:Plaça de la Vila de Gràcia|ca:Vila de Gràcia
+bar-aiguafreda|ca:Carrer d'Aiguafreda|ca:Horta (Barcelona)
+lis-maat|en:Museum of Art, Architecture and Technology|pt:Museu de Arte, Arquitetura e Tecnologia
+lis-sagrado-coracao|pt:Igreja do Sagrado Coração de Jesus (Lisboa)
+lis-senhora-monte|pt:Miradouro da Senhora do Monte
+lis-cais-colunas|pt:Cais das Colunas
+lis-feira-ladra|pt:Feira da Ladra
+lis-viuva-lamego|pt:Fábrica Viúva Lamego|pt:Fábrica de Cerâmica Viúva Lamego
+lis-conserveira|pt:Conserveira de Lisboa|en:Canned fish
+lis-rossio|en:Rossio|pt:Praça de D. Pedro IV
+lis-bicos|en:Casa dos Bicos|pt:Casa dos Bicos
+lis-carmo|en:Carmo Convent (Lisbon)|pt:Convento do Carmo (Lisboa)
+lis-roman-theatre|pt:Teatro Romano de Lisboa|en:Roman Theatre (Lisbon)
+lis-estufa-fria|pt:Estufa Fria|en:Estufa Fria
+lis-amoreiras|pt:Jardim das Amoreiras|pt:Jardim Marcelino Mesquita
+lis-vila-berta|pt:Vila Berta
+lis-estrela-ouro|pt:Bairro Estrela d'Ouro|pt:Vila Estrela d'Ouro
+lon-isokon|en:Isokon Flats
+lon-foot-tunnel|en:Greenwich foot tunnel
+lon-trinity-buoy|en:Trinity Buoy Wharf
+lon-bermondsey|en:Bermondsey Market|en:Bermondsey Square
+lon-k2|en:Red telephone box
+lon-water-gate|en:York House, Strand|en:York Watergate
+lon-noble-street|en:London Wall|en:Noble Street, London
+lon-camley|en:Camley Street Natural Park
+lon-pelicans|en:St James's Park|en:Great white pelican
+lon-parkland-walk|en:Parkland Walk
+lon-inner-temple|en:Inner Temple|en:Temple Church
+dub-busaras|en:Busáras
+dub-casino-marino|en:Casino at Marino
+dub-berkeley-library|en:Eavan Boland Library|en:Library of Trinity College Dublin
+dub-hapenny|en:Ha'penny Bridge
+dub-merrion-doors|en:Merrion Square|en:Georgian Dublin
+dub-coal-holes|en:Coal hole
+dub-georges-arcade|en:George's Street Arcade
+dub-why-go-bald|en:Why Go Bald|en:George's Street, Dublin
+dub-post-boxes|en:Irish post box|en:Post box|en:Pillar box
+dub-wood-quay|en:Wood Quay|en:Dublin Civic Offices
+dub-audoens-gate|en:St Audoen's Church, Dublin (Church of Ireland)|en:St. Audoen's Church, Dublin (Church of Ireland)|en:Walls and gates of Dublin
+dub-bull-island|en:Bull Island|en:Brent goose
+dub-phoenix-deer|en:Phoenix Park|en:European fallow deer
+dub-stoneybatter|en:Stoneybatter
+dub-kavanagh|en:Patrick Kavanagh
+bog-torres-parque|es:Torres del Parque|en:Torres del Parque
+bog-garcia-marquez|es:Centro Cultural Gabriel García Márquez
+bog-monserrate|es:Cerro de Monserrate|en:Monserrate
+bog-paloquemao|es:Plaza de mercado de Paloquemao|es:Paloquemao
+bog-samper-mendoza|es:Plaza de mercado Samper Mendoza|es:Samper Mendoza
+bog-ciclovia|en:Ciclovía|es:Ciclovía de Bogotá
+bog-park-way|es:Park Way (Bogotá)|es:Park Way|es:La Soledad (Bogotá)
+bog-cementerio-central|es:Cementerio Central de Bogotá
+bog-sabana|es:Estación de la Sabana
+bog-santa-maria-lago|es:Humedal Santa María del Lago
+bog-tropicario|es:Jardín Botánico de Bogotá|es:Jardín botánico José Celestino Mutis
+bog-chorro|es:Chorro de Quevedo
+bog-olave|es:La Candelaria (Bogotá)|es:Jorge Olave
+han-xiangshan|zh:中国美术学院|en:China Academy of Art|en:Wang Shu
+han-liangzhu-museum|zh:良渚博物院|en:Liangzhu Museum
+han-big-roof|zh:良渚文化艺术中心|zh:良渚文化村
+han-baoshi|zh:保俶塔|en:Baochu Pagoda
+han-craft-museums|zh:中国伞博物馆|zh:杭州工艺美术博物馆|en:Oil-paper umbrella
+han-design-museum|zh:中国国际设计博物馆
+han-silk-museum|en:China National Silk Museum|zh:中国丝绸博物馆
+han-deshou|zh:德寿宫
+han-liangzhu-city|en:Archaeological Ruins of Liangzhu City|zh:良渚古城遗址
+han-xixi|en:Xixi National Wetland Park|zh:西溪国家湿地公园
+han-lingfeng|zh:杭州植物园|en:Prunus mume
+han-nine-creeks|zh:九溪十八涧|zh:九溪烟树
+tok-yoyogi-gym|en:Yoyogi National Gymnasium
+tok-st-marys|en:St. Mary's Cathedral, Tokyo
+tok-hillside|ja:代官山ヒルサイドテラス|en:Hillside Terrace
+tok-yuyake|ja:夕やけだんだん|ja:谷中銀座
+tok-hijiribashi|ja:聖橋|ja:聖橋 (神田川)|ja:御茶ノ水駅
+tok-sakurabashi|ja:桜橋 (墨田区・台東区)|ja:桜橋 (東京都)|ja:隅田公園
+tok-oedo|ja:骨董市|ja:大江戸骨董市|en:Tokyo International Forum
+tok-kappabashi|en:Kappabashi-dori|ja:かっぱ橋道具街|ja:食品サンプル
+tok-jimbocho|ja:神田古書店街|en:Jinbōchō, Tokyo
+tok-clear-toilet|ja:THE TOKYO TOILET|en:The Tokyo Toilet
+tok-scramble|en:Shibuya Crossing|ja:渋谷駅前スクランブル交差点
+tok-mingeikan|ja:日本民藝館|en:Japanese Folk Crafts Museum
+tok-tenshudai|ja:江戸城|en:Edo Castle
+tok-manseibashi|ja:万世橋駅|en:Manseibashi Station
+tok-nihonbashi|ja:日本橋 (東京都中央区の橋)|en:Nihonbashi
+tok-shinobazu|ja:不忍池|en:Shinobazu Pond
+tok-meiji-forest|ja:明治神宮|en:Meiji Shrine
+tok-hyakkaen|ja:向島百花園|en:Mukōjima-Hyakkaen Garden
+tok-kagurazaka|ja:神楽坂|en:Kagurazaka
+tok-cat-street|ja:キャットストリート (渋谷区)|ja:渋谷川|ja:旧渋谷川遊歩道路
+tok-tram|en:Toden Arakawa Line|ja:都電荒川線
+f-winter-bamboo-shoots|en:Bamboo shoot|zh:笋
+f-shepherd-s-purse|en:Capsella bursa-pastoris
+f-spring-bamboo-shoots|ja:タケノコ|en:Bamboo shoot
+f-bamboo-shoots|ja:タケノコ
+f-the-first-longjing-tea|en:Longjing tea|zh:龙井茶
+f-loquats-from-tangqi|en:Loquat|zh:枇杷
+f-loquats|es:Eriobotrya japonica|en:Loquat
+f-yangmei-berries|en:Myrica rubra|zh:杨梅
+f-lotus-seed-pods|en:Lotus seed|en:Nelumbo nucifera
+f-water-caltrops|en:Water caltrop|en:Trapa bicornis
+f-osmanthus-flowers|en:Osmanthus fragrans
+f-hairy-crab|en:Chinese mitten crab
+f-lotus-root|ja:レンコン|en:Nelumbo nucifera
+f-salted-duck-hung-to-dry|en:Salted duck|en:Cured duck|en:Pressed duck (Chinese)|en:Nanjing salted duck
+f-oranges|en:Orange (fruit)|es:Naranja
+f-mandarins|en:Mandarin orange
+f-mandarins-with-their-leaves|en:Clementine|es:Clementina
+f-tangerines|en:Tangerine|pt:Tangerina
+f-strawberries|en:Strawberry
+f-asparagus|en:Asparagus|de:Spargel
+f-cherries|en:Cherry|es:Cereza
+f-apricots|en:Apricot|es:Albaricoque
+f-peaches|en:Peach|es:Melocotón
+f-figs|en:Fig|es:Higo
+f-grapes|en:Grape
+f-pomegranates|en:Pomegranate
+f-persimmons|en:Persimmon|en:Diospyros kaki
+f-calcots|en:Calçot|ca:Calçotada
+f-artichokes|en:Artichoke
+f-broad-beans|en:Vicia faba|es:Vicia faba
+f-chestnuts|en:Chestnut|es:Castaña
+f-sardines|en:Sardine|en:Sardines as food|pt:Sardinha
+f-plums|en:Plum
+f-quinces|en:Quince
+f-walnuts|en:Walnut
+f-parsnips|en:Parsnip
+f-purple-sprouting-broccoli|en:Broccoli
+f-rhubarb|en:Rhubarb
+f-morels|en:Morchella
+f-blackberries|en:Blackberry
+f-pumpkins|en:Pumpkin
+f-red-cabbage|en:Red cabbage
+f-leeks|en:Leek
+f-kale|en:Kale
+f-new-potatoes|en:Potato|en:New potato
+f-gooseberries|en:Gooseberry|en:Ribes uva-crispa
+f-blackcurrants|en:Blackcurrant
+f-apples|en:Apple
+f-brussels-sprouts|en:Brussels sprout
+f-nanohana|ja:菜の花|en:Rapeseed
+f-clams|ja:アサリ|en:Clam
+f-the-first-bonito|en:Skipjack tuna|ja:カツオ
+f-green-plums|en:Prunus mume|ja:ウメ
+f-edamame|en:Edamame
+f-nashi-pears|en:Pyrus pyrifolia
+f-yuzu|en:Yuzu
+d-laba|en:Laba congee|zh:腊八粥
+d-lunar-new-year|en:Chinese New Year|zh:春联
+d-lantern-festival|en:Lantern Festival|zh:花燈
+d-spring-equinox|en:Equinox|en:Sundial
+d-qingming|en:Qingtuan|en:Qingming Festival
+d-dragon-boat-festival|en:Zongzi|en:Dragon Boat Festival
+d-summer-solstice|en:Summer solstice|en:Midnight sun
+d-qixi|en:Milky Way|en:Qixi Festival
+d-mid-autumn|en:Mooncake|en:Mid-Autumn Festival
+d-autumn-equinox|en:Shadow|en:Autumn
+d-double-ninth|en:Chrysanthemum|en:Double Ninth Festival
+d-winter-solstice|en:Winter solstice|en:Winter
+d-three-kings|es:Cabalgata de Reyes Magos|es:Roscón de Reyes
+d-san-anton|es:Fiesta de San Antonio Abad|es:Antonio Abad|es:Fiestas de San Antón
+d-san-isidro|es:Fiestas de San Isidro Labrador|es:Dianthus caryophyllus
+d-la-paloma|es:Verbena de la Paloma|es:Fiestas de la Virgen de la Paloma|es:Mantón de Manila
+d-the-twelve-grapes|en:Twelve Grapes|es:Doce uvas
+d-sant-jordi|en:Saint George's Day in Catalonia|ca:Diada de Sant Jordi|es:Día de San Jorge (Cataluña)
+d-night-of-sant-joan|ca:Nit de Sant Joan|en:Bonfires of Saint John|es:Noche de San Juan
+d-la-merce|en:Castell|en:La Mercè
+d-castanyada|ca:Castanyada|ca:Panellet
+d-the-day-of-the-carnations|en:Carnation Revolution|en:Dianthus caryophyllus
+d-night-of-santo-antonio|pt:Festas de Lisboa|pt:Marchas Populares de Lisboa|pt:Alfama
+d-sao-martinho|pt:Dia de São Martinho|pt:Magusto
+d-the-last-night|en:Fireworks|en:New Year's Eve
+d-pancake-day|en:Pancake|en:Shrove Tuesday
+d-notting-hill-carnival|en:Notting Hill Carnival
+d-bonfire-night|en:Guy Fawkes Night|en:Sparkler
+d-st-brigid-s-day|en:Brigid's cross|en:Saint Brigid's Day
+d-st-patrick-s-day|en:Saint Patrick's Day|en:Shamrock
+d-bloomsday|en:Bloomsday
+d-samhain|en:Jack-o'-lantern|en:Samhain|en:Halloween
+d-the-city-s-birthday|es:La Candelaria (Bogotá)|es:Bogotá
+d-night-of-the-little-candles|es:Día de las Velitas|en:Little Candles Day
+d-nanakusa|ja:七草|en:Nanakusa-no-sekku
+d-setsubun|en:Setsubun|ja:節分
+d-hinamatsuri|en:Hinamatsuri
+d-hanamatsuri|ja:灌仏会|en:Buddha's Birthday
+d-children-s-day|en:Koinobori|ja:こいのぼり
+d-tanabata|en:Tanabata
+d-obon-begins|en:Tōrō nagashi|en:Obon|en:Bon Festival
+d-tsukimi|en:Tsukimi
+d-shichi-go-san|en:Shichi-Go-San
+d-omisoka|en:Toshikoshi soba|en:Ōmisoka
+d-new-year|en:Sunrise|en:First sunrise
+s-0|en:Ice|en:Meltwater
+s-1|en:Japanese bush warbler
+s-2|en:Ice fishing|en:Koi
+s-3|en:Soil|en:Rain
+s-4|en:Mist|ja:霞
+s-5|en:Bud|en:Seedling
+s-6|en:Beetle|en:Dung beetle
+s-7|ja:モモ|en:Peach
+s-8|en:Pieris rapae|en:Butterfly
+s-9|en:Eurasian tree sparrow|en:House sparrow
+s-10|en:Cherry blossom
+s-11|en:Lightning|en:Thunderstorm
+s-12|en:Barn swallow
+s-13|en:Wild goose|en:V formation|en:Greater white-fronted goose
+s-14|en:Rainbow
+s-15|en:Phragmites
+s-16|ja:苗代|ja:田植え|en:Paddy field
+s-17|en:Peony|en:Paeonia suffruticosa
+s-18|en:Japanese tree frog|en:Frog
+s-19|en:Earthworm
+s-20|en:Bamboo
+s-21|en:Bombyx mori
+s-22|en:Safflower
+s-23|en:Wheat
+s-24|en:Mantis|en:European mantis
+s-25|en:Firefly|ja:ホタル
+s-26|en:Umeboshi|ja:梅雨
+s-27|en:Prunella vulgaris
+s-28|en:Iris ensata|en:Iris laevigata
+s-29|en:Pinellia ternata
+s-30|en:Wind chime|en:Wind
+s-31|en:Nelumbo nucifera
+s-32|en:Hawk|en:Common buzzard
+s-33|en:Paulownia tomentosa
+s-34|en:Humidity|en:Haze
+s-35|en:Umbrella|en:Rain
+s-36|en:Capillary wave|en:Wind wave|en:Ripple
+s-37|en:Cicada|en:Tanna japonensis
+s-38|en:Fog
+s-39|en:Cotton
+s-40|en:Miscanthus sinensis|ja:ススキ
+s-41|en:Rice|en:Oryza sativa
+s-42|en:Dew
+s-43|en:Japanese wagtail|en:White wagtail
+s-44|en:Swallow|en:Bird migration
+s-45|en:Cumulonimbus cloud|en:Cloud
+s-46|en:Ant colony|en:Ant
+s-47|ja:稲刈り|ja:稲架|en:Rice production in Japan
+s-48|en:Flock (birds)|en:Greylag goose
+s-49|en:Chrysanthemum
+s-50|en:Cricket (insect)|en:Meloimorpha japonica
+s-51|en:Frost
+s-52|en:Drizzle|en:Drop (liquid)
+s-53|en:Momijigari|en:Acer palmatum|en:Parthenocissus tricuspidata
+s-54|en:Camellia sasanqua|en:Camellia japonica
+s-55|en:Needle ice|ja:霜柱
+s-56|en:Narcissus tazetta|en:Narcissus (plant)
+s-57|en:Overcast
+s-58|en:Autumn leaf color|en:Plant litter
+s-59|en:Citrus tachibana|en:Kumquat
+s-60|en:Snow|en:Shirakawa-gō
+s-61|en:Hibernation|en:Ussuri brown bear|en:Asian black bear
+s-62|en:Salmon run|en:Salmon
+s-63|en:Moss|en:Prunella vulgaris
+s-64|en:Antler|en:Sika deer
+s-65|en:Winter wheat
+s-66|en:Oenanthe javanica
+s-67|en:Spring (hydrology)
+s-68|en:Green pheasant|en:Common pheasant
+s-69|en:Petasites japonicus
+s-70|en:Icicle|en:Frazil ice
+s-71|en:Chicken|en:Egg
+free00|en:Flatiron Building
+free01|en:Colonnade|en:Column
+free02|en:Window|en:Room
+free10|en:Crepuscular rays|en:Window
+free11|en:Pedestrian crossing|en:Walking
+free12|en:Sunset|en:Roof
+free20|en:Letter box|en:Chair|en:Bell
+free21|en:Button
+free22|en:Key (lock)|en:Lock and key
+free30|en:Door handle|en:Door knocker
+free31|en:Vitreous enamel|en:Street sign|en:Enamel sign
+free32|en:Azulejo|en:Tessellation
+free40|en:Ghost sign
+free41|en:Paint|en:Peeling paint
+free42|en:Excavation (archaeology)|en:Sherd
+free50|en:Tree|en:Quercus robur
+free51|en:Ruderal species|en:Weed
+free52|en:Rock dove|en:Feral pigeon|en:House sparrow
+free60|en:Coin
+free61|en:Bicycle|en:Umbrella
+free62|en:Alley

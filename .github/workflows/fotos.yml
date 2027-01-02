@@ -10,6 +10,8 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
-      - run: python3 buscar.py lista.txt salida 5 70
+      - run: python3 -u articulos.py articulos.txt salida 5 | tee registro.txt
+      - if: always()
+        run: cp registro.txt salida/; bash subir.sh
         env:
           GH: ${{ github.token }}
