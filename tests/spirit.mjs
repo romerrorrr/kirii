@@ -1,5 +1,6 @@
 // Run it bundled: see README
 import assert from 'node:assert/strict';
+import { Vector4 } from 'three';
 import { espacio } from '../studio/src/espacio.js';
 import { pintar, vida } from '../studio/src/papel.js';
 const p = (x,y,z) => ({x,y,z});
@@ -16,7 +17,7 @@ assert(giro.pasa(p(.7,0,-1),p(.7,0,1)));
 const cuarto = espacio();
 cuarto.agregar(.62,.245,1.05,.3,.3,.49);
 cuarto.agregar(1.16,.724,.34,.92,2.05,.042,-.045);
-const arte = pintar({TONO:'',SOMBRA:'',uniformes:{}});
+const arte = pintar({TONO:'',SOMBRA:'',uniformes:{pies:{value:new Vector4()},planta:{value:new Vector4()}}});
 const e = vida(arte, { relieve:()=>0, tramo:cuarto.pasa, ocupado:[[.62,1.05,.24]], pasa:()=>true,
   alto:(x,y,z)=>Math.abs(x-.62)<.15 && Math.abs(z-1.05)<.15 && y>.49 ? .49 : 0,
   darumas:()=>[], camara:{position:p(0,1,3)}, solo:()=>false,

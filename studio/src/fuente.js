@@ -53,10 +53,21 @@ const TONO = `uniform sampler2D color;
   vec3 tono(vec3 x){ vec3 p = clamp((log2(max(x, 0.) + 1. / 1024.) + 10.) / 16., 0., 1.); float b = p.b * 31., i = min(floor(b), 30.); return mix(corte(p, i), corte(p, i + 1.), b - i); }`;
 const SOMBRA = `uniform sampler2D fija, viva; uniform mat4 aSol; uniform vec2 paso;
   float tapa(sampler2D m, vec3 s, float e){ float r = 0.; for (int i = -1; i < 2; i++) for (int j = -1; j < 2; j++) r += step(s.z - e, texture2D(m, s.xy + vec2(i, j) * paso * 1.3).r); return r / 9.; }`;
+/* La sombra de contacto del espíritu. Cae sobre lo que de verdad haya debajo (papel, libreta, orilla de la mesa), así que no se corta ni brinca de un plano a otro. */
+const PISADA = `uniform vec4 pies, planta; uniform vec3 focoP[3], lamP; uniform float fuerzaP[3], altoP;
+  float pisa(vec3 w, float cara){ vec3 d = w - pies.xyz; float h = max(-d.y, 0.); if (pies.w < .01 || h > .7 || d.y > .09) return 1.;
+    vec2 q = vec2(planta.z * d.x - planta.w * d.z, planta.w * d.x + planta.z * d.z) / planta.xy; q = abs(q); float l = mix(length(q), q.x + q.y, .55), a = h * 9.;
+    float nucleo = 1. - smoothstep(.8, 1.5 + a * .5, l), halo = 1. - smoothstep(.5, 2.9 + a, l);
+    float som = 1. - pies.w * cara * smoothstep(.09, .03, d.y) * (1. - (1. - nucleo * .8 * exp(-h * 22.)) * (1. - halo * .5 * exp(-h * 5.)));
+    // Y la que le hace cada lámpara, del lado contrario, como a las demás cosas de la mesa.
+    vec3 c = pies.xyz + vec3(0., altoP, 0.) - w, t = vec3(planta.x * .95, altoP * 1.05, planta.x * .8);
+    for (int i = 0; i < 3; i++) { vec3 L = focoP[i] - w; float l2 = dot(L, L); L /= sqrt(l2); float k = dot(c, L); if (k < 0. || L.y < .3) continue;
+      float e = length((c - L * k) / t); som *= 1. - pies.w * cara * lamP.r * min(.6, fuerzaP[i] / l2 * .34) * smoothstep(.3, .75, L.y) * (1. - smoothstep(.7, 1.35 + k * .8, e)); }
+    return som; }`;
 const PLANO = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 /* El cuarto: cada punto toma el color que tenía visto desde la entrada. */
 const V_CUARTO = 'uniform mat4 vista; varying vec4 q; varying vec3 w; varying vec2 v; void main(){ vec4 p = modelMatrix * vec4(position, 1.); w = p.xyz; v = uv; q = vista * p; gl_Position = projectionMatrix * viewMatrix * p; }';
-const F_CUARTO = `varying vec4 q; varying vec3 w; varying vec2 v; uniform sampler2D base, sol, mascara, mapa, tabla, tablaSol; uniform vec4 recorte; uniform vec3 tinte; uniform float escala, conSol; ${TONO} ${SOMBRA}
+const F_CUARTO = `varying vec4 q; varying vec3 w; varying vec2 v; uniform sampler2D base, sol, mascara, mapa, tabla, tablaSol; uniform vec4 recorte; uniform vec3 tinte; uniform float escala, conSol; ${TONO} ${SOMBRA} ${PISADA}
   void main(){
     vec2 u = (q.xy / q.w * .5 + .5 - recorte.xy) / recorte.zw;
     #ifdef MASCARA
@@ -75,6 +86,7 @@ const F_CUARTO = `varying vec4 q; varying vec3 w; varying vec2 v; uniform sample
     #ifdef MAPA
       x *= pow(texture2D(mapa, v).rgb, vec3(2.2)) * tinte * .94;
     #endif
+    x *= pisa(w, mix(.3, 1., smoothstep(.2, .8, abs(normalize(cross(dFdx(w), dFdy(w))).y))));
     gl_FragColor = vec4(tono(x), 1.);
   }`;
 /* Los darumas: pintura con laca, alumbrada por lo que se midió en ese lugar del cuarto. */
@@ -84,7 +96,7 @@ const V_DARUMA = `attribute vec4 rr, gg, bb; varying vec3 n, w; varying vec2 v; 
       m = m * instanceMatrix;
     #endif
     vec4 p = m * vec4(position, 1.); w = p.xyz; n = normalize(mat3(m) * normal); v = uv; r4 = rr; g4 = gg; b4 = bb; alto = position.y + ${CM.toFixed(2)}; gl_Position = projectionMatrix * viewMatrix * p; }`;
-const F_DARUMA = `varying vec3 n, w; varying vec2 v; varying vec4 r4, g4, b4; varying float alto; uniform sampler2D mapa, ambiente; uniform vec3 aLuz, kSol, kLam, focos[3]; uniform float fuerza[3], rango, conSol; ${TONO} ${SOMBRA}
+const F_DARUMA = `varying vec3 n, w; varying vec2 v; varying vec4 r4, g4, b4; varying float alto; uniform sampler2D mapa, ambiente; uniform vec3 aLuz, kSol, kLam, focos[3]; uniform float fuerza[3], rango, conSol; ${TONO} ${SOMBRA} ${PISADA}
   vec3 mira(vec3 d, float l){ vec3 c = textureLod(ambiente, vec2(atan(d.x, -d.z) / 6.28318 + .5, asin(clamp(d.y, -1., 1.)) / 3.14159 + .5), l).rgb; return c * c * rango; }
   void main(){
     vec3 N = normalize(n), V = normalize(cameraPosition - w), a = pow(texture2D(mapa, v).rgb, vec3(2.2));
@@ -97,7 +109,7 @@ const F_DARUMA = `varying vec3 n, w; varying vec2 v; varying vec4 r4, g4, b4; va
     vec3 laca = mira(R, 2.6), opaca = mira(R, 4.6), x = a * e / 3.14159 * mix(1., .45, oro);
     x += a * opaca * oro * .75 + laca * f * .5 * mix(1., .4, oro) + opaca * f * .4;
     if (s > 0.) { vec3 H = normalize(aLuz + V); float g = pow(max(0., dot(N, H)), 420.) * 6. + pow(max(0., dot(N, H)), 60.) * .22; x += kSol * g * s * .16 * max(0., dot(N, aLuz)); }
-    gl_FragColor = vec4(tono(x), 1.);
+    gl_FragColor = vec4(tono(x * pisa(w, 1.)), 1.);
   }`;
 const V_HONDO = `void main(){ mat4 m = modelMatrix;
     #ifdef USE_INSTANCING
@@ -140,7 +152,7 @@ export async function montar(caja, { alTocar, alPintar, alAcercar, alDesordenar,
   const aSol = new Matrix4().multiplyMatrices(camSol.projectionMatrix, camSol.matrixWorldInverse);
   const mapaHondo = l => { const r = new WebGLRenderTarget(l, l, { depthTexture: new DepthTexture(l, l, UnsignedIntType), minFilter: NearestFilter, magFilter: NearestFilter }); r.depthTexture.minFilter = r.depthTexture.magFilter = NearestFilter; return r; };
   const fija = mapaHondo(LADO), viva = mapaHondo(LADO), hondo = new ShaderMaterial({ vertexShader: V_HONDO, fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }', side: DoubleSide });
-  const comun = { color: { value: color }, fija: { value: fija.depthTexture }, viva: { value: viva.depthTexture }, aSol: { value: aSol }, paso: { value: new Vector2(1 / LADO, 1 / LADO) }, conSol: { value: 0 } };
+  const comun = { pies: { value: new Vector4(0, -9, 0, 0) }, planta: { value: new Vector4(.1, .07, 1, 0) }, altoP: { value: .15 }, focoP: { value: FOCOS.map(f => f[0]) }, fuerzaP: { value: FOCOS.map(f => f[1]) }, lamP: { value: new Vector3() }, color: { value: color }, fija: { value: fija.depthTexture }, viva: { value: viva.depthTexture }, aSol: { value: aSol }, paso: { value: new Vector2(1 / LADO, 1 / LADO) }, conSol: { value: 0 } };
 
   /* ---------- la luz de cada capa ---------- */
   const sumador = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({ vertexShader: PLANO, depthTest: false, depthWrite: false,
@@ -563,20 +575,22 @@ export async function montar(caja, { alTocar, alPintar, alAcercar, alDesordenar,
   escena.add(perfiles);
   /** Si pasó un rato, la luz se pone al día. */
   function luces() {
-    uDaruma.kSol.value.set(...COLOR_SOL.map((x, i) => x * luz.sol[i])); uDaruma.kLam.value.set(...luz.lampara);
+    uDaruma.kSol.value.set(...COLOR_SOL.map((x, i) => x * luz.sol[i])); uDaruma.kLam.value.set(...luz.lampara); { const l = luz.lampara[0], o = luz.cielo[1] * .6 + luz.sol[1] * .25; comun.lamP.value.setScalar(l / (l + o)); }
     const u = afuera.material.uniforms, n = deNoche(), s = luz.sol[0], tibio = acotar(1.15 - Math.abs(luz.cielo[0] - .8) * 1.9, 0, 1) * (s > .02 ? 1 : .3), [r, g, b] = luz.cielo;
     const k = 1 - .55 * n; u.alto.value.set(k * r * (.13 + .12 * tibio), k * g * (.31 + .02 * tibio), k * b * .74); u.bajo.value.set(r * (.6 + .7 * tibio) + n * .05, g * (.86 - .02 * tibio) + n * .034, b * (1.08 - .62 * tibio) + n * .032);
     u.n.value = n; u.lam.value.set(...luz.lampara); mPerfil.uniforms.cie.value.set(...luz.cielo); mPerfil.uniforms.lam.value.set(...luz.lampara);
   }
   luces(); await iluminarBarrio();
   // El espíritu de papel.
-  const arte = pintar({ TONO, SOMBRA, uniformes: uDaruma, mancha });
+  const arte = pintar({ TONO, SOMBRA, uniformes: uDaruma });
   escena.add(arte.todo); vivos.add(arte.eco);
   // Por dónde no pueden pasar, visto desde arriba (x, z): lo que hay en el piso, las patas de las mesas, la tarima y los muebles.
   const NO_PASA = [...OCUPA.piso.filter(o => o[2] !== .3 || o[0] < 0).map(([x, y, r]) => [x, -y, r]), ...[MESA_A, MESA_B].flatMap(([x, y, rz]) => [-1, 1].map(s => [x - Math.sin(rz) * s * .82, -(y + s * .82), .37, .04])), [.08, -1.632, .81, .57], [1.47, -2.25, .55, .2], [DERECHA - .2, -.535, .2, 1.5]];
   // Los sitios que le gustan (x, z, altura): el borde de la ventana, las mesas y el banco, la cabeza del daruma grande y la repisa, dónde esconderse y los papeles del piso.
   const mesa_ = (m, x, y) => { const [a, b] = enMesa(m, x, y); return [a, -b, .745]; };
-  const SITIOS_ = { ventana: [-.3, .2, .75, 1.3].map(z => [-2.61, z, .55]), mesa: [mesa_(MESA_A, .1, -.2), mesa_(MESA_A, .38, -.55), mesa_(MESA_A, .36, .55), mesa_(MESA_B, -.36, -.72), mesa_(MESA_B, -.1, .42), mesa_(MESA_B, .24, -.45), mesa_(MESA_B, -.06, .69), [.545, 1.05, .491]], vista: [[0, VIEJO.p.z + .06, VIEJO.p.y + VIEJO.h], [1.3, -2.17, 1.815]], escondite: [[.55, -1.98, .182], [-.55, -1.98, .182], [-.45, -.86, 0]], papeles: [[-.28, 1.12, 0], [.1, 1.28, 0], [-.42, .92, 0]] };
+  // El banco queda pegado a la mesa: ahí cabe más justo, para pararse en medio de la libreta y no en su orilla.
+  const BANCO_ = [.588, 1.05, .491], junto_ = p => p.y > .45 && p.y < .9 && Math.hypot(p.x - BANCO_[0], p.z - BANCO_[1]) < .2;
+  const SITIOS_ = { ventana: [-.3, .2, .75, 1.3].map(z => [-2.61, z, .55]), mesa: [mesa_(MESA_A, .1, -.2), mesa_(MESA_A, .38, -.55), mesa_(MESA_A, .36, .55), mesa_(MESA_B, -.36, -.72), mesa_(MESA_B, -.1, .42), mesa_(MESA_B, .24, -.45), mesa_(MESA_B, -.06, .69), BANCO_], vista: [[0, VIEJO.p.z + .06, VIEJO.p.y + VIEJO.h], [1.3, -2.17, 1.815]], escondite: [[.55, -1.98, .182], [-.55, -1.98, .182], [-.45, -.86, 0]], papeles: [[-.28, 1.12, 0], [.1, 1.28, 0], [-.42, .92, 0]] };
   // El relieve: los papeles, libretas y manteles finos que hay sobre cada plano. El espíritu se para encima, no adentro.
   const CELDA = .025, NIVELES = [0, .49, .55, .745], relieve_ = NIVELES.map(() => new Map());
   function medirRelieve() {
@@ -593,7 +607,7 @@ export async function montar(caja, { alTocar, alPintar, alAcercar, alDesordenar,
         }
       } }
   }
-  const relieve = (x, y, z) => { const k = NIVELES.findIndex(n => Math.abs(n - y) < .03); if (k < 0) return 0; let h = 0; const M = relieve_[k], r = Math.ceil(.085 / CELDA), u = Math.round(x / CELDA), v = Math.round(z / CELDA); for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (i * i + j * j <= r * r) h = Math.max(h, M.get((u + i) * 4096 + v + j) || 0); return h; };
+  const relieve = (x, y, z, ancho = .085) => { const k = NIVELES.findIndex(n => Math.abs(n - y) < .03); if (k < 0) return 0; let h = 0; const M = relieve_[k], r = Math.ceil(ancho / CELDA), u = Math.round(x / CELDA), v = Math.round(z / CELDA); for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (i * i + j * j <= r * r) h = Math.max(h, M.get((u + i) * 4096 + v + j) || 0); return h; };
   const rayo2 = (a, b) => { let k = null; mundo.raycastAll(desde.copy(a), hasta.copy(b), {}, x => { if (x.body === suelo && (!k || x.distance < k.distance)) k = { distance: x.distance, y: x.hitPointWorld.y }; }); return k; };
   // Un toquecito del espíritu mece al daruma, pero no lo cambia de sitio: al rato queda donde estaba.
   const mecidos = new Map();
@@ -609,7 +623,7 @@ export async function montar(caja, { alTocar, alPintar, alAcercar, alDesordenar,
       if (k === 1) { p.copy(m.p); d.b.quaternion.copy(m.q); d.b.velocity.setZero(); d.b.angularVelocity.setZero(); d.b.sleep(); d.puesto = false; mecidos.delete(d); acomodarTodos(false); }
     }
   }
-  const pA = new Vector3(), pB = new Vector3(), espiritu = vida(arte, { tramo: volumen.pasa, ocupado: NO_PASA, sitios: SITIOS_, camara, toque: toque_, cuerpo: peso,
+  const pA = new Vector3(), pB = new Vector3(), espiritu = vida(arte, { tramo: (a, b, r = .11, h) => volumen.pasa(a, b, junto_(b) || junto_(a) ? Math.min(r, .06) : r, h), ocupado: NO_PASA, sitios: SITIOS_, camara, toque: toque_, cuerpo: peso,
     // La punta de su cabeza y hacia dónde apunta.
     cima(d) { if (!todos.has(d.id)) return null; const p = d.b.position, k = (1 - CM) * d.h; d.b.quaternion.vmult(arriba, uu); return { x: p.x + uu.x * k, y: p.y + uu.y * k, z: p.z + uu.z * k, ux: uu.x, uy: uu.y, uz: uu.z }; },
     /** Lo va a correr un poquito: se acuerda de dónde lo dejaste tú, y ese es el lugar que se guarda. */

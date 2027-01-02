@@ -1,6 +1,6 @@
 /* El espíritu de papel que vive en el Taller: una hoja marfil por fuera y roja por dentro, doblada.
    `pintar` lo dibuja y `vida` decide qué hace. Todo sale de aquí: no usa archivos de Blender. */
-import { Vector3, Matrix4, Quaternion, Euler, Vector4, BufferGeometry, BufferAttribute, PlaneGeometry, Group, Mesh, ShaderMaterial, MeshBasicMaterial, DoubleSide, DynamicDrawUsage, CatmullRomCurve3 } from 'three';
+import { Vector3, Matrix4, Quaternion, Euler, Vector4, BufferGeometry, BufferAttribute, Group, Mesh, ShaderMaterial, DoubleSide, DynamicDrawUsage, CatmullRomCurve3 } from 'three';
 
 const V = (x, y, z) => new Vector3(x, y, z), TAU = Math.PI * 2, mezcla = (a, b, t) => a + (b - a) * t, acotar = (x, a, b) => Math.min(b, Math.max(a, x)), suave = t => t * t * (3 - 2 * t);
 const gira = (a, b) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
@@ -16,6 +16,7 @@ const PUNTAS = {
 };
 // La cabeza se mueve aparte, alrededor de la barbilla.
 const CABEZA = { cima: [0, .40, -.08], sienL: [-.215, .155, -.03], barba: [0, -.03, .085], nariz: [0, .20, .105], atras: [0, .10, -.20], puntaA: [-.045, .335, -.05], puntaB: [.05, .315, -.045], punta: [.10, .45, .05] };
+const BASE = ['baseL', 'baseR', 'proa', 'popa'];
 const MARFIL = [.80, .755, .655], ROJO = [.50, .035, .022];
 // [a, b, c, color por fuera, color por dentro, luz en cada punta]. `cara` marca dónde van los ojos.
 const PAR = [['cima', 'sienL', 'nariz', 0, [1, 1, 1], 1], ['sienL', 'barba', 'nariz', 0, [1, .88, 1], 1], ['cima', 'atras', 'sienL', 0], ['sienL', 'atras', 'barba', 0, [.9, .6, .6]],
@@ -26,7 +27,7 @@ const CARAS = [...PAR.flatMap(([a, b, c, k, l = [1, 1, 1], cara = 0]) => [[a, b,
 const NOMBRES = [...new Set(CARAS.flatMap(c => c.slice(0, 3)))];
 
 /* ---------- cómo se ve ---------- */
-export function pintar({ TONO, SOMBRA, uniformes, mancha }) {
+export function pintar({ TONO, SOMBRA, uniformes }) {
   const n = CARAS.length * 3, donde = Object.fromEntries(NOMBRES.map(k => [k, V(0, 0, 0)])), fija = {}, geo = new BufferGeometry();
   for (const k of NOMBRES) { const l = k.endsWith('R') ? k.slice(0, -1) + 'L' : k, p = PUNTAS[l]?.[0] || [CABEZA[l][0], CABEZA[l][1] + .5, CABEZA[l][2] + .05]; fija[k] = V(k === l ? p[0] : -p[0], p[1], p[2]); }
   const at = (nombre, l, k) => geo.setAttribute(nombre, new BufferAttribute(new Float32Array(l), k)), lados = { h: [], b: [], q: [], a: [], d: [] };
@@ -35,9 +36,9 @@ export function pintar({ TONO, SOMBRA, uniformes, mancha }) {
     P.forEach((p, i) => { lados.h.push(p.x, p.y, p.z); lados.a.push(...(k ? ROJO : MARFIL)); lados.d.push(...(k ? MARFIL : ROJO)); lados.q.push(luz[i], cara); lados.b.push(...[0, 1, 2].map(j => j === i ? S / P[(i + 1) % 3].distanceTo(P[(i + 2) % 3]) : 0)); });
   }
   const pos = new BufferAttribute(new Float32Array(n * 3), 3); pos.setUsage(DynamicDrawUsage); geo.setAttribute('position', pos); at('hoja', lados.h, 3); at('fuera', lados.a, 3); at('dentro', lados.d, 3); at('doblez', lados.b, 3); at('marca', lados.q, 2);
-  const u = { ...uniformes, vr: { value: new Vector4() }, vg: { value: new Vector4() }, vb: { value: new Vector4() }, mirada: { value: new Vector3() } };
+  const u = { ...uniformes, vr: { value: new Vector4() }, vg: { value: new Vector4() }, vb: { value: new Vector4() }, mirada: { value: new Vector3() }, apoyo: { value: 1 } };
   const figura = new Mesh(geo, new ShaderMaterial({ side: DoubleSide, uniforms: u, vertexShader: 'attribute vec3 hoja, fuera, dentro, doblez; attribute vec2 marca; varying vec3 w, h, a1, b1, d; varying vec2 m; void main(){ w = position; h = hoja; a1 = fuera; b1 = dentro; d = doblez; m = marca; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }',
-    fragmentShader: `varying vec3 w, h, a1, b1, d; varying vec2 m; uniform vec4 vr, vg, vb; uniform vec3 mirada, aLuz, kSol, kLam, focos[3]; uniform float fuerza[3], conSol; ${TONO} ${SOMBRA}
+    fragmentShader: `varying vec3 w, h, a1, b1, d; varying vec2 m; uniform vec4 vr, vg, vb; uniform float apoyo; uniform vec3 mirada, aLuz, kSol, kLam, focos[3]; uniform float fuerza[3], conSol; ${TONO} ${SOMBRA}
     float az(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); } float ru(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(mix(az(i), az(i + vec3(1,0,0)), f.x), mix(az(i + vec3(0,1,0)), az(i + vec3(1,1,0)), f.x), f.y), mix(mix(az(i + vec3(0,0,1)), az(i + vec3(1,0,1)), f.x), mix(az(i + vec3(0,1,1)), az(i + vec3(1,1,1)), f.x), f.y), f.z); }
     vec3 cielo(vec3 N){ vec4 q = vec4(1., N); return max(vec3(dot(vr, q), dot(vg, q), dot(vb, q)), 0.); }
     vec3 lamparas(vec3 N){ vec3 e = vec3(0.); for (int i = 0; i < 3; i++) { vec3 l = focos[i] - w; float l2 = dot(l, l); l /= sqrt(l2); e += kLam * vec3(1., .74, .5) * min(6., fuerza[i] / l2) * smoothstep(.3, .75, l.y) * max(0., (dot(N, l) + .12) / 1.12); } return e; }
@@ -49,7 +50,7 @@ export function pintar({ TONO, SOMBRA, uniformes, mancha }) {
       N = normalize(N + (vec3(ru(h * 40.), ru(h * 40. + 9.), ru(h * 40. + 17.)) - .5) * .10);
       float sol = 0.; if (conSol > 0.) { vec3 s = (aSol * vec4(w, 1.)).xyz * .5 + .5; sol = tapa(fija, s, .012) * mix(.25, 1., tapa(viva, s, .0045)); }
       // El papel es delgado: parte de la luz lo atraviesa y sale más cálida.
-      vec3 x = ((cielo(N) + lamparas(N) + kSol * sol * max(0., (dot(N, aLuz) + .12) / 1.12)) * m.x + (cielo(-N) + lamparas(-N) + kSol * sol * max(0., (dot(-N, aLuz) + .2) / 1.2)) * .22 * vec3(1., .86, .66)) * a;
+      vec3 x = ((cielo(N) + lamparas(N) + kSol * sol * max(0., (dot(N, aLuz) + .12) / 1.12)) * m.x + (cielo(-N) + lamparas(-N) + kSol * sol * max(0., (dot(-N, aLuz) + .2) / 1.2)) * .22 * vec3(1., .86, .66)) * a * mix(1., mix(.58, 1., smoothstep(-.02, .30, h.y)), apoyo);
       if (m.y > .5 && gl_FrontFacing) {
         vec2 p = vec2(abs(h.x - mirada.x) - .085, h.y - mirada.y - .665); float r = .030, aa = fwidth(h.y) + .0015, c = mirada.z;
         float abierto = smoothstep(r + aa, r - aa, length(p / vec2(.72, max(.12, 1. - c)))), arco = smoothstep(r * .20 + aa, r * .20 - aa, abs(p.y + r * .55 - p.x * p.x / r * .9)) * smoothstep(r * 1.05 + aa, r * 1.05 - aa, abs(p.x));
@@ -57,11 +58,10 @@ export function pintar({ TONO, SOMBRA, uniformes, mancha }) {
       }
       gl_FragColor = vec4(tono(x / 3.14159), 1.); }` })); figura.frustumCulled = false;
   const eco = new Mesh(geo, new ShaderMaterial({ side: DoubleSide, vertexShader: 'void main(){ gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.); }', fragmentShader: 'void main(){ gl_FragColor = vec4(1.); }' })); eco.frustumCulled = false;
-  const pisada = new Mesh(new PlaneGeometry(1, 1).rotateX(-Math.PI / 2), new MeshBasicMaterial({ map: mancha, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); pisada.renderOrder = 1;
-  const todo = new Group(); todo.add(figura, pisada); todo.visible = eco.visible = false;
+  const todo = new Group(); todo.add(figura); todo.visible = eco.visible = false;
   /** Pone cada cara donde están ahora sus puntas. */
   function doblar() { let i = 0; for (const c of CARAS) for (let j = 0; j < 3; j++) { const p = donde[c[j]]; pos.setXYZ(i++, p.x, p.y, p.z); } pos.needsUpdate = true; }
-  return { todo, eco, pisada, donde, doblar, luz: u, mirada: u.mirada.value };
+  return { todo, eco, pies: uniformes.pies.value, planta: uniformes.planta.value, alto: uniformes.altoP, donde, doblar, luz: u, mirada: u.mirada.value };
 }
 
 /* ---------- lo que hace ---------- */
@@ -94,7 +94,7 @@ export function vida(arte, sala, luzEn, { quieto = false, azar = Math.random } =
   // `quiere` es la postura a la que va; `esta`, la que tiene. Cada una llega como resorte: arranca suave y se pasa un poquito, como el papel.
   const POSE = { duerme: 0, vuela: 0, agacha: 0, inclina: 0, cae: 0, manoL: 0, manoR: 0, mx: 0, my: 0, ladea: 0 };
   const RESORTE = { duerme: [3.6, .82], vuela: [9, .8], agacha: [13, .62], inclina: [7.5, .72], cae: [8, .78], manoL: [14, .5], manoR: [14, .5], mx: [8.5, .85], my: [8.5, .85], ladea: [7, .62] };
-  const d = { R: .15, c: V(0, 0, 0), p: V(0, 0, 0), rumbo: 0, omega: 0, v: 0, meta: 0, fase: 0, anda: 0, alza: 0, va: 0, chata: 0, vchata: 0, plan: null, pausa: 4, mira: null, quiere: { ...POSE }, esta: { ...POSE }, va_: { ...POSE }, guia: null, brisa: 0, atento: 0, aletea: 0, pest: 0, parpadeo: 2, cierra: 0, rabo: V(0, 0, 0), vrabo: V(0, 0, 0), antes: V(0, 0, 0), cambia: 0, nuevo: true, hizo: '', suelo: 0, fis: null, sube: null, sobre: null, empuja: null, interes: null, decide: null, alerta: false, golpes: 0, monte: 0, centro: V(0, MEDIO, 0), gq: new Quaternion() };
+  const d = { R: .15, c: V(0, 0, 0), p: V(0, 0, 0), rumbo: 0, omega: 0, v: 0, meta: 0, fase: 0, anda: 0, alza: 0, va: 0, chata: 0, vchata: 0, plan: null, pausa: 4, mira: null, quiere: { ...POSE }, esta: { ...POSE }, va_: { ...POSE }, guia: null, brisa: 0, atento: 0, aletea: 0, pest: 0, parpadeo: 2, cierra: 0, rabo: V(0, 0, 0), vrabo: V(0, 0, 0), antes: V(0, 0, 0), cambia: 0, nuevo: true, hizo: '', suelo: 0, fis: null, sube: null, sobre: null, empuja: null, interes: null, decide: null, alerta: false, golpes: 0, monte: 0, aire: false, cae_: { baseL: 0, baseR: 0, proa: 0, popa: 0 }, baja: { baseL: 0, baseR: 0, proa: 0, popa: 0 }, centro: V(0, MEDIO, 0), gq: new Quaternion() };
   const C = sala.cuerpo, enPiso = () => d.p.y < .05, cabe = (x, z, y) => dar.every(o => Math.abs(o.y - y) > .34 || Math.hypot(o.x - x, o.z - z) > o.h * .43 + ANCHO);
   const plano = (x, z, y) => [[0, 0], [.07, 0], [-.07, 0], [0, .07], [0, -.07]].every(([a, b]) => Math.abs(sala.alto(x + a, y + .12, z + b) - y) < .03);
 
@@ -111,18 +111,18 @@ export function vida(arte, sala, luzEn, { quieto = false, azar = Math.random } =
   const brinco = (alto = 1.2) => { let k = 1; return () => { if (d.alza > .002 || d.va > 0) return false; if (k-- > 0) { d.va = alto; d.vchata += 3; return false; } return true; }; };
   /** Una curva por el aire hasta ese sitio que no choque con nada, o nada si no hay. */
   function vuelo(x, y, z) {
-    const a = d.p.clone(), b = V(x, y, z), alto = Math.max(a.y, b.y);
+    const a = d.p.clone(), b = V(x, y + sala.relieve(x, y, z), z); a.y += d.monte; const alto = Math.max(a.y, b.y);
     for (const h of [.35, .55, .8, 1.05, 1.3]) { const s = a.clone().lerp(b, .22).setY(alto + h), e = a.clone().lerp(b, .72).setY(mezcla(alto + h, b.y, .35)), c = new CatmullRomCurve3([a, s, e, b], false, 'catmullrom', .5), Q = c.getPoints(18).map(q => q.setY(q.y + .15)); if (Q.every((q, i) => !i || (sala.pasa(Q[i - 1], q) &&
         sala.tramo(c.getPoint((i-1)/18), c.getPoint(i/18), .11 + .15 * Math.sin(Math.PI*(i-1)/17)))) && Q.every((q, i) => i < 2 || i > 16 || dar.every(o => Math.hypot(o.x - q.x, o.y + o.h * .5 - q.y, o.z - q.z) > o.h * .5 + .13))) return c; }
     return null;
   }
   /** Se desdobla en avioncito: sube aleteando y baja planeando. */
   const volar = (x, y, z) => { let c = null, u = 0, l = 1; return dt => {
-    if (!c) { c = vuelo(x, y, z); if (!c) return 'no'; l = c.getLength(); d.vchata += 2; d.sobre = null; }
+    if (!c) { c = vuelo(x, y, z); if (!c) return 'no'; l = c.getLength(); d.vchata += 2; d.sobre = null; d.monte = 0; d.aire = true; }
     const vel = mezcla(.16, .62, suave(acotar(Math.sin(Math.PI * Math.min(1, u * 1.02)) * 1.6, 0, 1))); u = Math.min(1, u + vel * dt / l); d.p.copy(c.getPointAt(u)); const r = c.getTangentAt(Math.min(.97, Math.max(.02, u))), g = gira(d.rumbo, Math.atan2(r.x, r.z)), e = suave(acotar(Math.min(u * 6, (1 - u) * 5), 0, 1));
     if (Math.hypot(r.x, r.z) > .2 && u < .9) d.rumbo += acotar(g * 3, -2.4, 2.4) * dt;
     const frena = suave(acotar((u - .80) / .14, 0, 1)); Object.assign(d.quiere, { vuela: e * (1 - frena * .6), cae: mezcla(e * acotar(.75 - r.y * .9, .18, 1.25), -.22, frena), inclina: acotar(-g * .55, -.45, .45) * e * (1 - frena), manoL: frena * .7, manoR: frena * .7, agacha: 0 }); d.aletea = mezcla(d.aletea, Math.max(e * acotar(r.y * 1.8, .05, 1), frena * .35), 1 - Math.exp(-dt * 6));
-    if (u < 1) return false; d.p.y = y; d.aletea = 0; d.vchata -= 1.9; Object.assign(d.quiere, { vuela: 0, cae: 0, inclina: 0, manoL: 0, manoR: 0 }); return true; }; };
+    if (u < 1) return false; d.p.y = y; d.monte = sala.relieve(x, y, z); d.aire = false; d.aletea = 0; d.vchata -= 1.9; Object.assign(d.quiere, { vuela: 0, cae: 0, inclina: 0, manoL: 0, manoR: 0 }); return true; }; };
   /** Un pasito de lado, sin voltear. */
   const correrse = (dx, dz, s = .7) => { let j = 0; return dt => { const a = suave(Math.min(1, j / s)); j += dt; const b = suave(Math.min(1, j / s)); d.p.x += dx * (b - a); d.p.z += dz * (b - a); d.fase += dt * 2.2; d.anda = mezcla(d.anda, j < s ? .5 : 0, 1 - Math.exp(-dt * 10)); return j >= s; }; };
   const saludo = () => { let j = 0; return dt => { j += dt; d.quiere.manoR = j < 1.7 ? .75 + Math.sin(j * 9) * .25 : 0; return j > 2; }; };
@@ -352,7 +352,7 @@ export function vida(arte, sala, luzEn, { quieto = false, azar = Math.random } =
     d.cambia = 0; for (const k in E) {
       if (d.nuevo) { E[k] = Q[k]; d.va_[k] = 0; continue; } const [w, z] = RESORTE[k], h = dt / 3; for (let i = 0; i < 3; i++) { d.va_[k] += (w * w * (Q[k] - E[k]) - 2 * z * w * d.va_[k]) * h; E[k] += d.va_[k] * h; } d.cambia = Math.max(d.cambia, Math.abs(d.va_[k])); }
     // Lo que tenga debajo de los pies (papeles, una libreta) lo levanta ese tanto.
-    const monte = d.sobre || d.fis || E.vuela > .55 ? 0 : sala.relieve(d.p.x, d.p.y, d.p.z); d.monte = d.nuevo ? monte : d.monte + (monte - d.monte) * (1 - Math.exp(-dt * (monte > d.monte ? 22 : 9)));
+    if (d.aire && !d.quiere.vuela) d.aire = false; const monte = d.sobre || d.fis || d.aire ? 0 : sala.relieve(d.p.x, d.p.y, d.p.z); d.monte = d.nuevo ? monte : d.monte + (monte - d.monte) * (1 - Math.exp(-dt * (monte > d.monte ? 22 : 9)));
     const f = d.fase * Math.PI, an = d.anda, s = suave(acotar(E.duerme, 0, 1)), vu = acotar(E.vuela, 0, 1), ag = acotar(E.agacha, 0, 1) * (1 - s), resp = Math.sin(t * mezcla(1.9, 1.1, s)) * mezcla(.006, .02, s);
     // Al andar se apoya en una esquina y luego en la otra; el cuerpo sube lo justo para no hundirse.
     const roll = Math.sin(f) * .17 * an + E.inclina, alza = Math.abs(Math.sin(roll)) * .30 * (1 - vu), H = ALTO, ay = (1 - ag * .38) * (1 + d.chata + resp), ax = 1 + ag * .12 - d.chata * .4;
@@ -375,10 +375,15 @@ export function vida(arte, sala, luzEn, { quieto = false, azar = Math.random } =
     if (d.nuevo) { v.copy(A.cima); d.rabo.set(0, 0, 0); d.vrabo.set(0, 0, 0); } else if (dt > 0) { d.vrabo.addScaledVector(aux.copy(A.cima).sub(v).clampLength(0, .05), -14); v.copy(A.cima); } A.punta.add(d.rabo);
     // Nada del papel queda por debajo de donde está parado: si se inclina o se agacha, se apoya en su orilla.
     if (vu < .5) { const piso = (d.fis || d.sube ? Math.min(d.suelo, d.centro.y) : d.p.y + d.monte + d.alza) - (d.sobre ? .012 : 0) + .002; let bajo = Infinity; for (const n in A) if (A[n].y < bajo) bajo = A[n].y; const falta = (piso - bajo) * (1 - vu * 2); if (falta > 0) for (const n in A) A[n].y += falta; }
+    // Es papel: cada esquina de la base se acomoda a lo que tiene debajo, en vez de quedar en el aire cuando pisa la orilla de una hoja.
+    const firme = d.sobre || d.fis || d.sube || d.aire || d.alza ? 0 : (1 - vu) * (1 - an); for (const n of BASE) {
+      const q = A[n]; if (firme && (d.nuevo || cuadro % 4 === 0)) d.cae_[n] = Math.min(0, Math.max(-.035, sala.relieve(q.x, d.p.y, q.z, .03) - d.monte)); const v_ = firme * d.cae_[n]; d.baja[n] = d.nuevo ? v_ : d.baja[n] + (v_ - d.baja[n]) * (1 - Math.exp(-dt * 12)); q.y += d.baja[n]; }
     d.cierra = Math.max(d.pest ? Math.sin(Math.PI * d.pest / .17) : 0, suave(acotar(s * 1.3 - .2, 0, 1))); arte.mirada.set(acotar(E.mx, -1, 1) * .022, acotar(E.my, -.6, .6) * .02, d.cierra); arte.doblar();
     if (d.fis || d.sube) d.c.copy(d.centro); else d.c.set(d.p.x, d.p.y + d.alza + H * mezcla(.45, .2, s), d.p.z);
-    // Su sombra sobre lo que tenga debajo.
-    if (vu > .02 || d.fis || d.sube || d.nuevo || cuadro % 6 === 0) d.suelo = vu > .02 || d.alza || d.fis || d.sube ? sala.alto(d.p.x, d.c.y, d.p.z) : d.p.y + d.monte; const al = Math.max(0, d.p.y + d.alza - d.suelo), es = H * mezcla(1.0, 1.3, s) * acotar(1.1 - al * 1.3, .001, 1); const la = Math.sign(roll) * Math.min(1, Math.abs(roll) * 4) * .16 * H * (1 - vu); arte.pisada.position.set(d.p.x - Math.cos(d.rumbo) * la, d.suelo + .0035, d.p.z + Math.sin(d.rumbo) * la); arte.pisada.scale.set(es, 1, es);
+    // Dónde está su base y de qué tamaño es: con eso el cuarto pinta su sombra de contacto sobre lo que tenga debajo.
+    if (d.fis || d.sube) d.suelo = sala.alto(d.p.x, d.c.y, d.p.z);
+    const { baseL: l, baseR: r, proa, popa } = A; let pie = Infinity; for (const n in A) pie = Math.min(pie, A[n].y - (d.baja[n] || 0));
+    arte.pies.set((l.x + r.x + proa.x + popa.x) / 4, pie, (l.z + r.z + proa.z + popa.z) / 4, 1); arte.planta.set(Math.max(.04, l.distanceTo(r) * .5), Math.max(.04, proa.distanceTo(popa) * .55), Math.cos(d.rumbo), Math.sin(d.rumbo)); arte.luz.apoyo.value = d.fis || d.sube ? .3 : 1 - vu * .8; if (arte.alto) arte.alto.value = H * mezcla(.42, .16, s);
     if (d.nuevo || cuadro % 5 === 0) { const z = luzEn(d.c); arte.luz.vr.value.set(z[0], z[1], z[2], z[3]); arte.luz.vg.value.set(z[4], z[5], z[6], z[7]); arte.luz.vb.value.set(z[8], z[9], z[10], z[11]); } d.nuevo = false; cuadro++;
   }
   /** Avanza el tiempo. Devuelve si hay algo que dibujar: si nadie toca en un buen rato se duerme y ya no gasta. */
