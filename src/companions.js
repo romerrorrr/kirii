@@ -152,9 +152,12 @@ export class Companions extends Device {
     if (v === 'today') { if (today) L.push(today === 1 ? 'One find today already.' : today + ' finds today. Busy eyes.'); if (m.torn > 1) L.push(m.torn + ' pages gone. Restless?'); if (m.kept) L.push('You kept a page. I saw.'); L.push('I can wait too.', 'Is that chair taken?'); }
     if (v === 'dial') { L.push(['Knock on a wall. Listen.', 'Squint. It helps.', 'One is a thing. Two is a collection.', 'Somebody decided that shape.', 'Look down. Older things are down.', 'Something is growing there.', "Let's take the long way."][s.wi || 0]); if (s.time === 0) L.push('Five minutes is plenty.'); if (s.time > 2) L.push('I will pack a snack.'); }
     if (v === 'tickets') { const k = Object.values(s.saved).filter(Boolean).length; L.push(k ? (k === 1 ? 'I have your ticket.' : 'I have your ' + k + ' tickets.') : 'Window seat, please.'); }
-    if (v === 'species') { if (m.label && c[m.label]) L.push(m.label + ' has a new one.'); L.push(n[0] + ', ' + c[n[0]] + '. Is this serious?', n[n.length - 1] + ' has only one. Lonely.', 'Why do humans have so many kinds of chairs?'); if (m.drawer) L.push('What was in ' + m.drawer + '?'); }
+    if (v === 'species') { if (m.label && c[m.label]) L.push(m.label + ' has a new one.'); if (n.length && c[n[0]]) L.push(n[0] + ', ' + c[n[0]] + '. Is this serious?'); const lonely = n.find((k) => c[k] === 1); if (lonely) L.push(lonely + ' has only one. Lonely.'); L.push('Why do humans have so many kinds of things?'); if (m.drawer) L.push('What was in ' + m.drawer + '?'); }
     if (v === 'capture') L.push(['I will move. Go on.', 'Hold still. Or do not.', 'Shh.', 'Write it badly. It counts.'][s.mode]);
-    if (v === 'print') L.push(m.label && s.shot && s.shot.tags.length ? { Chairs: 'Another chair!', Tables: 'It has legs too.', Doorways: 'Where does it go?', Windows: 'I can see me.', Cups: 'I would sleep in it.' }[m.label] : 'Still warm.');
+    if (v === 'print') {
+      const phrases = { Chairs: 'Another chair!', Tables: 'It has legs too.', Doorways: 'Where does it go?', Windows: 'I can see me.', Cups: 'I would sleep in it.' };
+      L.push(m.label && s.shot && s.shot.tags.length ? (Object.hasOwn(phrases,m.label) ? phrases[m.label] : 'A new kind of thing.') : 'Still warm.');
+    }
     if (v === 'archive') { if (s.tab === 'time') L.push(today ? 'That one is new.' : 'Today is still empty.', 'I remember this one.'); if (s.tab === 'walks') L.push(s.walks.length ? 'My feet remember.' : 'We walked a lot.'); if (s.tab === 'map') L.push('You are far from that chair.'); if (s.tab === 'pages') L.push('Shh. Reading.'); }
     if (v === 'walk') L.push(s.walk && s.walk.off ? 'Break. Good.' : "Let's take the long way.", s.walk && s.walk.ids.length ? 'Show me the last one.' : 'Nothing yet. Good sign.');
     return L;

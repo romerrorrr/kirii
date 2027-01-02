@@ -1,6 +1,7 @@
 import { DCLogic } from './runtime.js';
 import { BANK } from './invitations.js';
 import { FIELD, VARIANTS, PHOTO_PLATES } from './field-images.js';
+import { familySubject, familyKey, labelsOf } from './species.js';
 
 // Today: which leaves each day brings, how they look, and the prints on them
 export class Day extends DCLogic {
@@ -71,17 +72,17 @@ export class Day extends DCLogic {
     const D = this.epoch(d), S = this.season(d), B = this.bank(), out = [], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], SN = { w: 'Winter', p: 'Spring', u: 'Summer', a: 'Autumn' };
     const OUT = ['door', 'rain', 'wire', 'road', 'shade', 'letter', 'bird', 'stone', 'wind', 'roof', 'stairs', 'moon', 'flower', 'leaf', 'sun', 'snow'], rest = d.getDay() === 0 || d.getDay() === 6;
     const own = finds.filter((f) => f.at), far = (k) => { const L = own.filter((f) => f.kind === k); return L.length ? D - this.epoch(new Date(Math.max(...L.map((f) => f.at)))) : 99; };
-    const TAG = {}; own.slice(-40).forEach((f) => f.tags.forEach((t) => { (TAG[t.n] = TAG[t.n] || []).push(f); }));
-    const top = Object.keys(TAG).filter((n) => TAG[n].length > 2).sort((a, b) => TAG[b].length - TAG[a].length), MO = { Chairs: 'chair', Tables: 'cup', Doorways: 'door', Windows: 'window', Cups: 'cup' };
+    const TAG = Object.create(null), NAMES = new Map(); own.slice(-40).forEach((f) => { for (const t of new Set(labelsOf(f).map((n) => { const key = familyKey(n), name = familySubject(n)?.[0] || NAMES.get(key) || n; NAMES.set(key,name); return name; }))) (TAG[t] = TAG[t] || []).push(f); });
+    const top = Object.keys(TAG).filter((n) => TAG[n].length > 2).sort((a, b) => TAG[b].length - TAG[a].length);
     const day = { '0-1': 'Photograph the first light of the year.', '1-29': 'This day is a loan. Keep something from it.', '11-31': 'Keep one thing from this year. Only one.', '5-21': 'Photograph the longest day at its very end.', '11-21': 'Find the light on the shortest day.' }[d.getMonth() + '-' + d.getDate()];
     const off = [], dress = (o, n, y) => this.dressLeaf(o, n, D, y, off, n === 0);
     for (let n = 0; n < 3; n++) {
       if (n === 0 && day) { out.push(dress({ g: 0, m: D % 2 ? 'sun' : 'window', t: day }, n, SN[S] || '')); continue; }
       // now and then the page looks back at what you keep
       if (n === (day ? 1 : 0) && top.length && D % 4 === 2) {
-        const c = top[D % Math.min(2, top.length)], k = TAG[c].length, lc = c.toLowerCase(), one = { Chairs: 'chair', Tables: 'table', Doorways: 'doorway', Windows: 'window', Cups: 'cup' }[c] || lc;
-        const Q = ['You have ' + k + ' ' + lc + '. Find the one that disagrees.', 'Another ' + one + ', but only if it surprises you.', 'You keep ' + lc + '. Today, turn your back to one.', 'Go back to your favourite ' + one + '. Something has changed.', 'Find a ' + one + ' older than all the ones you kept.'];
-        const pic = TAG[c].filter((f) => f.img); out.push(dress({ g: 0, m: MO[c] || 'chair', t: Q[Math.floor(D / 4) % 5], ph: pic.length ? '*' : null, of: pic.length ? pic[pic.length - 1].id : null }, n, 'From your archive')); continue;
+        const c = top[Math.floor(D / 4) % Math.min(2, top.length)], k = TAG[c].length, lc = c.toLowerCase(), subject = familySubject(c), one = subject?.[1];
+        const Q = one ? ['You have ' + k + ' ' + lc + '. Find the one that disagrees.', 'Another ' + one + ', but only if it surprises you.', 'You keep ' + lc + '. Today, turn your back to one.', 'Go back to your favourite ' + one + '. Something has changed.', 'Find a ' + one + ' older than all the ones you kept.'] : ['Look again at your collection of ' + lc + '. Find the exception.', 'Keep something for ' + lc + ' that does not quite belong.', 'Go back to a favourite from ' + lc + '. Something has changed.', 'Find a new detail to add to ' + lc + '.', 'Look for a different version of something you kept.'];
+        const pic = TAG[c].filter((f) => f.img); out.push(dress({ g: 0, m: subject?.[2] || 'chair', t: Q[Math.floor(D / 4) % 5], ph: pic.length ? '*' : null, of: pic.length ? pic[pic.length - 1].id : null }, n, 'From your archive')); continue;
       }
       const used = out.map((o) => o.t), ms = out.map((o) => o.m), gs = out.map((o) => o.g), quiet = own.length > 4 && far('sound') > 6, mute = own.length > 4 && far('note') > 9;
       const wants = n === 1 ? (quiet ? 2 : mute ? 3 : D % 2 ? 2 : 3) : -1, year = (D + n) % 3 === 1;
@@ -141,7 +142,7 @@ export class Day extends DCLogic {
   habit(IT, MEM) {
     const W = { Chairs: 'You keep stopping for chairs.', Tables: 'You keep coming back to tables.', Doorways: 'You are always near a doorway.', Windows: 'You look at windows more than through them.', Cups: 'You have a soft spot for cups.' };
     const c = MEM && Object.keys(MEM).sort((a, b) => MEM[b].length - MEM[a].length)[0], ids = c ? MEM[c].filter((id) => IT[id] && IT[id].img).slice(-3).reverse() : [];
-    return { hab: ids.length > 2, habT: W[c] || 'You keep coming back to ' + (c || '').toLowerCase() + '.', habC: c || '', habP: ids.length > 2 ? ids.map((id, i) => ({ img: IT[id].img, s: 'object-fit:cover;width:' + [150, 104, 78][i] + 'px;height:' + [124, 96, 70][i] + 'px' })) : [] };
+    return { hab: ids.length > 2, habT: (Object.hasOwn(W,c) ? W[c] : '') || 'You keep coming back to ' + (c || '').toLowerCase() + '.', habC: c || '', habP: ids.length > 2 ? ids.map((id, i) => ({ img: IT[id].img, s: 'object-fit:cover;width:' + [150, 104, 78][i] + 'px;height:' + [124, 96, 70][i] + 'px' })) : [] };
   }
   // the dot meter under Sound and Note: loudness, or how much paper is left
   dots() {

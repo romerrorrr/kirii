@@ -236,24 +236,24 @@
 <div class="sc in" onScroll="{{ onScroll }}" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
 <h1 style="position: absolute; left: 23px; top: 20px; font: 400 42px/.98 var(--serif); letter-spacing: -2px">A world<br>of things</h1>
 <p style="position: absolute; right: 23px; top: 29px; text-align: right; font: 400 13px/1.5 var(--mono); color: #55564E">{{ nFinds }}<br>{{ nDrawers }}</p>
-<div style="position: absolute; left: 23px; top: 176px; width: 344px; height: 584px; background: #171815"></div>
-<sc-for list="{{ drawers }}" as="d" hint-placeholder-count="5">
+<div style="{{ cabinetBg }}"></div>
+<sc-for list="{{ drawers }}" as="d" hint-placeholder-count="15">
 <div style="{{ d.box }}">
 <div style="position: absolute; inset: 0; display: flex; gap: 5px; padding: 8px; box-sizing: border-box; background: linear-gradient(#A9A596, #D5D1C3 70%)"><sc-for list="{{ d.in }}" as="p" hint-placeholder-count="2"><img src="{{ p.img }}" alt="" draggable="false" style="flex: 1 1 0; min-width: 0; height: 74px; object-fit: cover"></sc-for></div>
 <button type="button" onClick="{{ d.open }}" aria-label="{{ d.aria }}" style="{{ d.front }}">
 <sc-for list="{{ d.art }}" as="p" hint-placeholder-count="2"><img src="{{ p.img }}" alt="" draggable="false" style="{{ p.style }}"></sc-for>
-<span style="{{ d.label }}"><span style="font: 400 23px/1 var(--serif); letter-spacing: -.8px">{{ d.name }}</span><span style="font: 400 13px/1 var(--mono)">{{ d.count }}</span></span>
+<span style="{{ d.label }}"><span style="{{ d.labelTitle }}">{{ d.name }}</span><span style="font: 400 13px/1 var(--mono)">{{ d.count }}</span></span>
 </button>
 </div>
 </sc-for>
-<div style="position: absolute; left: 0; top: 770px; width: 1px; height: 20px"></div>
+<div style="{{ cabinetTail }}"></div>
 </div>
 </sc-if>
 
 <sc-if value="{{ vCol }}" hint-placeholder-val="{{ false }}">
 <div class="sc" style="position: absolute; left: 0; right: 0; top: 0; bottom: 72px; overflow-y: auto; overflow-x: hidden">
 <button type="button" onClick="{{ toSpecies }}" style="position: absolute; z-index: 3; left: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Close drawer</button>
-<h1 class="in" style="position: absolute; left: 20px; top: 50px; font: 400 76px/1 var(--serif); letter-spacing: -5px">{{ col }}</h1>
+<h1 class="in" style="{{ colTitle }}">{{ col }}</h1>
 <p style="position: absolute; left: 24px; top: 136px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ colCount }}</p>
 <div style="position: absolute; right: 23px; top: 124px; display: flex; gap: 16px"><button type="button" onClick="{{ toCat }}" aria-pressed="{{ isCat }}" style="{{ catStyle }}">Catalogue</button><button type="button" onClick="{{ toSheet }}" aria-pressed="{{ isSheet }}" style="{{ sheetStyle }}">Contact sheet</button></div>
 <div style="{{ sheetBg }}"><sc-for list="{{ blanks }}" as="b" hint-placeholder-count="9"><i style="{{ b.style }}"></i></sc-for></div>
@@ -385,9 +385,25 @@
 <div style="position: absolute; left: 60px; top: 96px; width: 270px; height: 259px; pointer-events: none"><sc-for list="{{ stuck }}" as="t" hint-placeholder-count="0"><button type="button" class="stk" onClick="{{ t.off }}" aria-label="{{ t.aria }}" style="{{ t.style }}">{{ t.n }}</button></sc-for></div>
 <sc-if value="{{ canTag }}" hint-placeholder-val="{{ true }}">
 <p style="position: absolute; left: 23px; top: 506px; width: 344px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ tagHint }}</p>
-<div style="position: absolute; left: 26px; top: 548px; width: 344px; display: flex; flex-wrap: wrap; gap: 13px 14px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.aria }}" onPointerDown="{{ c.down }}" onPointerMove="{{ c.move }}" onPointerUp="{{ c.up }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
+<div style="position: absolute; left: 26px; top: 548px; width: 344px; display: flex; flex-wrap: wrap; gap: 13px 14px"><sc-for list="{{ chips }}" as="c" hint-placeholder-count="5"><button type="button" aria-label="{{ c.aria }}" onPointerDown="{{ c.down }}" onPointerMove="{{ c.move }}" onPointerUp="{{ c.up }}" onPointerCancel="{{ c.cancel }}" onClick="{{ c.tap }}" style="{{ c.style }}">{{ c.n }}</button></sc-for></div>
+<button type="button" onClick="{{ openFamilies }}" aria-label="Choose or create a family" style="position:absolute;left:23px;right:23px;top:654px;height:42px;border-top:1px solid #CFCCBF;display:flex;align-items:center;justify-content:space-between;font:400 14px/1 var(--mono);color:#761D29"><span>All families / new label</span><span aria-hidden="true">＋</span></button>
 </sc-if>
 <button class="press" type="button" onClick="{{ keep }}" style="position: absolute; left: 23px; right: 23px; bottom: 16px; height: 54px; text-align: center; background: #761D29; color: #F6F4EC; font-size: 17px; font-weight: 500">Save</button>
+<sc-if value="{{ familyPicker }}" hint-placeholder-val="{{ false }}">
+<section role="dialog" aria-modal="true" aria-label="Choose a species family" style="position:absolute;inset:0;z-index:80;background:#EFEDE4;padding:24px 23px 18px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<div style="display:flex;align-items:center;justify-content:space-between"><h2 style="font:400 36px/1 var(--serif);letter-spacing:-1.5px">Choose a family.</h2><button type="button" onClick="{{ closeFamilies }}" aria-label="Close families" style="width:44px;height:44px;font:400 22px/1 var(--serif)">×</button></div>
+<p style="font:400 12px/1.4 var(--mono);color:#55564E">Find a label or name a new kind of thing.</p>
+<input type="text" value="{{ familyQuery }}" onChange="{{ typeFamily }}" onKeyDown="{{ familyKeyDown }}" maxlength="30" aria-label="Search or name a new family" placeholder="e.g. Door handles" autocomplete="off" style="width:100%;height:48px;flex:none;border:0;border-bottom:1.5px solid #171815;border-radius:0;padding:0 3px;background:transparent;font:italic 23px/1 var(--serif);outline-offset:2px;color:#171815">
+<sc-if value="{{ canCreateFamily }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ createFamily }}" style="display:flex;align-items:center;justify-content:space-between;min-height:48px;flex:none;text-align:left;background:#761D29;color:#F6F4EC;padding:8px 12px;font:400 18px/1.15 var(--serif)"><span>Create “{{ newFamily }}”</span><span aria-hidden="true">＋</span></button></sc-if>
+<div class="sc" style="flex:1 1 0;min-height:0;overflow-y:auto;border-top:1px solid #CFCBBD;overscroll-behavior:contain">
+<sc-for list="{{ familyOptions }}" as="f">
+<button type="button" aria-label="{{ f.aria }}" onClick="{{ f.choose }}" style="min-height:48px;width:100%;display:flex;gap:10px;align-items:center;justify-content:space-between;text-align:left;border-bottom:1px solid #CFCBBD;padding:8px 2px;color:#171815">
+<span style="font:400 24px/1.05 var(--serif);letter-spacing:-.7px;overflow-wrap:anywhere">{{ f.n }}</span><span style="flex:none;font:400 12px/1 var(--mono);color:#55564E"><sc-if value="{{ f.selected }}" hint-placeholder-val="{{ false }}">✓ &nbsp;</sc-if>{{ f.count }}</span></button>
+</sc-for>
+</div>
+<p style="font:400 11px/1.45 var(--mono);color:#55564E">A new drawer appears when you save its first find.</p>
+</section>
+</sc-if>
 </div>
 </sc-if>
 

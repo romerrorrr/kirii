@@ -1,10 +1,11 @@
 import { Companions } from './companions.js';
+import { FAMILIES, INITIAL_FAMILIES, cleanFamily, familyKey, familyName, speciesIndex, drawerBox, drawerBottom } from './species.js';
 
 // Screens, state and gestures
 export class App extends Companions {
   constructor(p) {
     super(p);
-    this.state = { v: null, deck: null, seen: {}, pages: [], ask: null, P: null, pull: 0, fall: 0, torn: -1, a: 0, blur: 0, turning: false, time: 2, rx: null, city: 'Shanghai', draft: '', sheet: null, tk: 0, saved: {}, col: 'Chairs', opening: null, dense: false, item: 'mimbre', notes: true, pet: true, say: null, kind: 'luna', ra: 0, film: 0, gr: 1, zm: 0, finds: [], walks: [], walk: null, mode: 0, sc: 0, cx: .5, cy: .5, own: null, shut: false, rec: null, loud: false, play: null, shot: null, lab: null, note: '', tab: 'time', q: null, echo: null, zo: 0, ed: 0, open: null, place: 'Shanghai', pg: 0, wi: 0, samples: true, cam: null, front: false, mic: null, warn: null, gone: false, H: 844 };
+    this.state = { v: null, deck: null, seen: {}, pages: [], ask: null, P: null, pull: 0, fall: 0, torn: -1, a: 0, blur: 0, turning: false, time: 2, rx: null, city: 'Shanghai', draft: '', sheet: null, tk: 0, saved: {}, col: 'Chairs', opening: null, dense: false, item: 'mimbre', notes: true, pet: true, say: null, kind: 'luna', ra: 0, film: 0, gr: 1, zm: 0, finds: [], walks: [], walk: null, mode: 0, sc: 0, cx: .5, cy: .5, own: null, shut: false, rec: null, loud: false, play: null, shot: null, lab: null, familyPicker: false, familyQuery: '', note: '', tab: 'time', q: null, echo: null, zo: 0, ed: 0, open: null, place: 'Shanghai', pg: 0, wi: 0, samples: true, cam: null, front: false, mic: null, warn: null, gone: false, H: 844 };
     this.live = !!p.live; if (this.live) { this.state.H = p.h || 844; Object.assign(this.state, p.saved || {}); this.state.samples = false; this.state.ra = -30 * this.state.film; this.away = (e) => { if (document.visibilityState !== 'visible') { this.eyeShut(); this.keepNow(); } else this.newDay(); }; }
     this.vidRef = (el) => { this.vid = el; if (!el && this.eye) this.eyeShut(); };
     const st = this.props.start;
@@ -69,7 +70,7 @@ export class App extends Companions {
     const fixed = ['dial', 'tickets', 'walk', 'capture', 'print', 'pets'].includes(v), fit = fixed ? Math.min(1, (s.H - 72) / 772) : 1, VH = this.VH = s.H / fit, bleed = (390 / fit - 390) / 2, less = Math.max(0, 844 - VH);
     const two = (n) => String(n).padStart(2, '0'), now = live ? new Date() : new Date(2027, 0, 2), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const stamp = (d) => two(d.getDate()) + '.' + two(d.getMonth() + 1) + '.' + d.getFullYear(), TD = stamp(now), day = (t) => { const a = t.split('.').map(Number); return new Date(a[2], a[1] - 1, a[0]); }, brief = (t) => { const d = day(t); return d.getDate() + ' ' + MON[d.getMonth()].slice(0, 3); };
-    const go = (to) => () => { clearTimeout(this.to); this.hush(); clearInterval(this.ri); this.dropRec(); set({ v: to, loud: false, sheet: null, opening: null, say: null, play: null, rec: null, echo: null, q: null, lab: null }); this.sy = 0; this.look = null; this.petNow = ''; Object.assign(this.pt, { sit: 0, sink: to === 'col' ? 90 : 0, h: 0, x: to === 'species' || to === 'print' ? 250 : to === 'tickets' || to === 'capture' ? 318 : to === 'walk' ? 190 : to === 'archive' ? 300 : 110, free: null }); if (!this.calm.matches) this.petLife(); else setTimeout(() => this.petDraw(), 60); };
+    const go = (to) => () => { clearTimeout(this.to); this.hush(); clearInterval(this.ri); this.dropRec(); set({ v: to, loud: false, sheet: null, opening: null, say: null, play: null, rec: null, echo: null, q: null, lab: null, familyPicker: false, familyQuery: '' }); this.sy = 0; this.look = null; this.petNow = ''; Object.assign(this.pt, { sit: 0, sink: to === 'col' ? 90 : 0, h: 0, x: to === 'species' || to === 'print' ? 250 : to === 'tickets' || to === 'capture' ? 318 : to === 'walk' ? 190 : to === 'archive' ? 300 : 110, free: null }); if (!this.calm.matches) this.petLife(); else setTimeout(() => this.petDraw(), 60); };
     const k = (e) => { const r = e.currentTarget.closest('[data-root]').getBoundingClientRect(); return { z: r.width / 390, l: r.left, t: r.top }; };
     const grab = (e) => { try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) { /* no capture */ } };
     const IT = {
@@ -82,9 +83,9 @@ export class App extends Companions {
       taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'The cup is empty. The camera is ready.', img: 'assets/r2_i11b.webp', f: [['Colour', 'White ceramic'], ['Surface', 'Wood']], m: [] }
     };
     s.finds.forEach((f) => { IT[f.id] = { t: f.title || { photo: 'Untitled', frame: 'A video', sound: 'A sound', note: 'A note' }[f.kind], tm: f.tm, p: f.p, d: f.d || TD, seed: f.seed, sec: f.sec, n: f.text || '', img: f.img, kind: f.kind, track: f.track, src: f.src, reel: f.reel, video: f.video, z: f.z, f: [['Kept', (!f.d || f.d === TD ? 'Today' : brief(f.d)) + ', ' + f.tm]].concat(f.film && f.film !== 'Clear' ? [['Film', f.film]] : []).concat(f.walk ? [['Found on', f.walk]] : []).concat(f.ask ? [['Today asked', f.ask]] : []), m: [] }; });
-    const MEM = { Chairs: ['mimbre', 'rojas', 'mesa'], Tables: ['mesa', 'terraza'], Doorways: ['porton', 'lilong'], Windows: ['lilong'], Cups: ['taza'] };
-    const SM = ['mimbre', 'rojas', 'mesa', 'terraza', 'porton', 'lilong', 'taza'], ok = (id) => s.samples || !SM.includes(id); if (!s.samples) Object.keys(MEM).forEach((c) => { MEM[c] = []; });
-    s.finds.forEach((f) => f.tags.forEach((t) => { if (!MEM[t.n].includes(f.id)) MEM[t.n].push(f.id); }));
+    const samples = { Chairs: ['mimbre', 'rojas', 'mesa'], Tables: ['mesa', 'terraza'], Doorways: ['porton', 'lilong'], Windows: ['lilong'], Cups: ['taza'] };
+    const SM = ['mimbre', 'rojas', 'mesa', 'terraza', 'porton', 'lilong', 'taza'], ok = (id) => s.samples || !SM.includes(id);
+    const MEM = speciesIndex(s.finds, s.samples ? samples : {}), families = Object.keys(MEM);
     this.counts = {}; Object.keys(MEM).forEach((c) => { this.counts[c] = MEM[c].length; });
     const line = 'text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px;';
 
@@ -161,9 +162,10 @@ export class App extends Companions {
     const tk = T[s.tk];
 
     // Species
-    const box = { Chairs: [24, 177, 342, 206], Tables: [24, 384, 170.5, 187], Doorways: [195.5, 384, 170.5, 187], Windows: [24, 572, 170.5, 187], Cups: [195.5, 572, 170.5, 187] };
+    const box = Object.fromEntries(families.map((c, i) => [c, drawerBox(i)])), cabinetEnd = drawerBottom(families.length);
     const gray = 'filter:grayscale(1) contrast(.94) brightness(1.3);mix-blend-mode:multiply;', specimen = 'filter:grayscale(1) contrast(1.03);mix-blend-mode:multiply;';
     const ART = {
+      ...Object.fromEntries(FAMILIES.filter((f) => f[3]).map(([name, , , photo]) => [name, [['assets/' + photo, 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;' + gray]]])),
       Chairs: [['assets/q_species_chaircover.webp', 'position:absolute;left:26px;top:4px;width:135px;height:151px;object-fit:contain;' + specimen], ['assets/q_species_chaircover2.webp', 'position:absolute;left:180px;top:10px;width:135px;height:143px;object-fit:contain;' + specimen]],
       Tables: [['assets/r2_i06e.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 60%;' + gray]],
       Doorways: [['assets/r2_i13d.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 46%;' + gray]],
@@ -171,7 +173,7 @@ export class App extends Companions {
       Cups: [['assets/r2_species_cup.webp', 'position:absolute;left:15px;top:8px;width:140px;height:122px;object-fit:contain;' + specimen]]
     };
     const openCol = (c) => () => { if (s.opening) return; self.mind.drawer = c; self.petEvent('drawer', box[c][0] + box[c][2] / 2); set({ opening: c, col: c, dense: false }); clearTimeout(self.to); self.to = setTimeout(go('col'), self.calm && self.calm.matches ? 0 : 520); };
-    const list = MEM[s.col], dense = s.dense;
+    const currentFamily = familyName(s.col, families) || families[0], list = MEM[currentFamily], dense = s.dense;
     const CAT = [[23, 176, 196, 246], [227, 220, 140, 176], [23, 520, 344, 236]];
     const lay = (j) => dense ? [23 + (j % 3) * 117, 204 + Math.floor(j / 3) * 160, 110, 132] : [CAT[j % 3][0], CAT[j % 3][1] + Math.floor(j / 3) * 674, CAT[j % 3][2], CAT[j % 3][3]];
     const ease = 'transition:left .32s cubic-bezier(.2,.8,.2,1),top .32s cubic-bezier(.2,.8,.2,1),width .32s cubic-bezier(.2,.8,.2,1),height .32s cubic-bezier(.2,.8,.2,1);';
@@ -212,8 +214,21 @@ export class App extends Companions {
     };
     const num = pad(Object.keys(IT).filter(ok).length + 1), sh = s.shot || { kind: 'photo', tags: [], title: '' };
     const arcLen = !rec ? 0 : rec.ms / (s.mode === 1 ? VL : LONG) * 276;
-    const tags = ['Chairs', 'Tables', 'Doorways', 'Windows', 'Cups'], chip = 'height:40px;box-sizing:border-box;padding:0 13px;display:inline-flex;align-items:center;background:#FBFAF4;border:1px solid #171815;box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D;font:400 20px/1 var(--serif);letter-spacing:-.6px;white-space:nowrap;';
-    const stick = (n, x, y) => { const t = this.state.shot.tags.filter((q) => q.n !== n); set({ lab: null, shot: { ...this.state.shot, tags: t.concat([{ n, x, y, r: (t.length % 2 ? 1 : -1) * (2 + t.length) }]) } }); this.petEvent('stick', n); };
+    const tags = INITIAL_FAMILIES.slice(0, 5), chip = 'height:40px;box-sizing:border-box;padding:0 13px;display:inline-flex;align-items:center;background:#FBFAF4;border:1px solid #171815;box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D;font:400 20px/1 var(--serif);letter-spacing:-.6px;white-space:nowrap;';
+    const stick = (name, x, y) => {
+      const shot = this.state.shot; if (!shot) return;
+      const raw = cleanFamily(name); if (!raw) return;
+      const n = familyName(raw, families.concat(shot.tags.map((q) => q.n))) || raw;
+      if (shot.tags.some((q) => familyKey(q.n) === familyKey(n))) return;
+      const t = shot.tags, half = Math.min(118, Math.max(40, n.length * 5 + 14));
+      const px = x === undefined ? (t.length % 2 ? 190 : 80) : x;
+      set({ lab: null, familyPicker: false, familyQuery: '', shot: { ...shot, tags: t.concat([{ n, x: Math.max(half, Math.min(270 - half, px)), y: Math.max(24, Math.min(235, y === undefined ? 44 + (Math.floor(t.length / 2) % 4) * 56 : y)), r: (t.length % 2 ? 1 : -1) * (2 + Math.min(4,t.length)) }]) } });
+      this.petEvent('stick', n);
+    };
+    const pickerFamilies = families.concat(sh.tags.map((q) => q.n).filter((n) => !familyName(n, families)));
+    const query = cleanFamily(s.familyQuery), exactFamily = familyName(query, pickerFamilies);
+    const newFamily = query && !exactFamily && Array.from(query).length <= 30 ? query.charAt(0).toLocaleUpperCase() + query.slice(1) : '';
+    const chooseFamily = (n) => { if (sh.tags.some((q) => familyKey(q.n) === familyKey(n))) set({ familyPicker: false, familyQuery: '' }); else stick(n); };
     const canTag = sh.kind === 'photo' || sh.kind === 'frame';
     const keep = () => { const w = s.walk, id = 'n' + (live ? Date.now().toString(36) : s.finds.length + 1); if (live && navigator.storage && navigator.storage.persist) navigator.storage.persist(); this.mind.shots++; const f = { ...sh, id, title: sh.title.trim(), d: TD, at: Date.now(), tm: clockNow(), p: w ? T[w.tk].name : s.city, walk: w ? 'Detour ' + T[w.tk].no : null, ...(ask ? { ask: ask.t } : {}) }; const mark = (L) => L.id === (ask && ask.id) ? { ...L, done: f.tm } : L, o = { ...(ask ? { ask: null, deck: { ...dk, L: dk.L.map(mark) }, pages: s.pages.map(mark) } : {}), finds: s.finds.concat([f]), shot: null }; if (w) o.walk = { ...w, ids: w.ids.concat([id]) }; set(o); if (w) { go('walk')(); setTimeout(() => this.petEvent('save'), 300); } else { set({ tab: 'time' }); go('archive')(); } };
 
@@ -266,12 +281,18 @@ export class App extends Companions {
 
       prPhoto: sh.kind === 'photo', prFrame: sh.kind === 'frame' && !sh.video, prVideo: !!sh.video, prVid: v === 'print' ? this.reelUrl(sh.video) : null, cineRef: this.cineRef, loudFlip: () => { const el = this.cineEl; if (el) { el.muted = s.loud; if (!s.loud) el.play().catch(() => {}); } set({ loud: !s.loud }); }, still: (e) => e.stopPropagation(), loudT: s.loud ? 'Sound on' : 'Sound off', forLeaf: !!ask, prSound: sh.kind === 'sound', prNote: sh.kind === 'note', prImg: sh.img, prRaw: 'display:block;width:270px;height:259px;object-fit:cover;' + (sh.img === sh.src ? cropped(sh.cx || .5, sh.cy || .4, sh.z) : ''), prSrc: sh.src, prFr: 'display:block;width:270px;height:259px;object-fit:cover;' + (this.frReel ? '' : cropped(sh.cx || .5, sh.cy || .5, sh.z)), frRef: this.frRef, prText: sh.text, prWave: this.wave(sh.seed || 2, sh.n || 0, 86, 246, 30, 14), prCap: num + '  ' + (sh.film && sh.film !== 'Clear' ? sh.film + ', ' : '') + (w ? 'Detour ' + T[w.tk].no : s.city) + ', ' + brief(TD) + (sh.kind === 'sound' || sh.video ? ', 0:' + pad(sh.sec).slice(-2) : ''),
       canTag, title: sh.title, typeTitle: (e) => set({ shot: { ...sh, title: e.target.value.slice(0, 40) } }), retake: go('capture'), keep,
-      tagHint: sh.tags.length ? 'Kept in ' + sh.tags.map((t) => t.n).join(' and ') + '. Tap a label to peel it off.' : 'Drag a label onto the thing.',
-      stuck: sh.tags.map((t) => ({ n: t.n, off: () => set({ shot: { ...sh, tags: sh.tags.filter((q) => q.n !== t.n) } }), aria: 'Remove ' + t.n, style: chip + 'pointer-events:auto;position:absolute;left:' + t.x + 'px;top:' + t.y + 'px;transform:translate(-50%,-50%) rotate(' + t.r + 'deg)' })),
+      tagHint: sh.tags.length ? sh.tags.length + (sh.tags.length === 1 ? ' label' : ' labels') + ' · tap a label to peel it off.' : 'Drag or tap a label to classify the thing.',
+      familyPicker: s.familyPicker, familyQuery: s.familyQuery || '', openFamilies: () => set({ familyPicker: true, familyQuery: '', lab: null }), closeFamilies: () => set({ familyPicker: false, familyQuery: '' }),
+      typeFamily: (e) => set({ familyQuery: Array.from(e.target.value).slice(0,30).join('') }),
+      familyKeyDown: (e) => { if (e.key === 'Escape') set({familyPicker:false,familyQuery:''}); if(e.key === 'Enter' && (exactFamily || newFamily)) { e.preventDefault(); chooseFamily(exactFamily || newFamily); } },
+      newFamily, canCreateFamily: !!newFamily, createFamily: () => { if (newFamily) chooseFamily(newFamily); },
+      familyOptions: pickerFamilies.filter((n) => !query || familyKey(n).includes(familyKey(query))).map((n) => ({ n, count: (MEM[n] || []).length, selected: sh.tags.some((q) => familyKey(q.n) === familyKey(n)), choose: () => chooseFamily(n), aria: 'Label as ' + n })),
+      stuck: sh.tags.map((t) => ({ n: t.n, off: () => set({ shot: { ...sh, tags: sh.tags.filter((q) => q.n !== t.n) } }), aria: 'Remove ' + t.n, style: chip + 'max-width:248px;overflow:hidden;text-overflow:ellipsis;font-size:' + (t.n.length > 16 ? 15 : 20) + 'px;pointer-events:auto;position:absolute;left:' + t.x + 'px;top:' + t.y + 'px;transform:translate(-50%,-50%) rotate(' + t.r + 'deg)' })),
       chips: tags.map((n, i) => { const on = sh.tags.some((t) => t.n === n), L = s.lab && s.lab.n === n ? s.lab : null; return { n, aria: 'Label as ' + n,
         down: (e) => { if (on) return; grab(e); this.lq = { x: e.clientX, y: e.clientY, z: k(e).z, far: false }; },
         move: (e) => { const q = this.lq; if (!q) return; const dx = (e.clientX - q.x) / q.z, dy = (e.clientY - q.y) / q.z; if (!q.far && Math.hypot(dx, dy) < 6) return; q.far = true; set({ lab: { n, dx, dy } }); },
-        up: (e) => { const q = this.lq; this.lq = null; if (!q) return; const r = k(e), x = (e.clientX - r.l) / r.z - 60, y = (e.clientY - r.t) / r.z - 96; if (!q.far) stick(n, 76 + (sh.tags.length % 2) * 110, 60 + sh.tags.length * 50); else if (x > -10 && x < 280 && y > -10 && y < 275) stick(n, Math.max(46, Math.min(224, x)), Math.max(24, Math.min(236, y))); else set({ lab: null }); },
+        tap: (e) => { if (e.detail === 0 && !on) stick(n); }, cancel: () => { this.lq = null; set({ lab: null }); },
+        up: (e) => { const q = this.lq; this.lq = null; if (!q) return; const r = k(e), x = (e.clientX - r.l) / r.z - 60, y = (e.clientY - r.t) / r.z - 96; if (!q.far) stick(n); else if (x > -10 && x < 280 && y > -10 && y < 275) stick(n, Math.max(46, Math.min(224, x)), Math.max(24, Math.min(236, y))); else set({ lab: null }); },
         style: chip + 'touch-action:none;cursor:grab;' + (L ? 'position:relative;z-index:30;transform:translate(' + L.dx + 'px,' + L.dy + 'px) rotate(-3deg);box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D,0 10px 14px rgba(23,24,21,.25);' : on ? 'opacity:.28;' : '') }; }),
 
       tabs: [['time', 'Timeline'], ['walks', 'Walks'], ['map', 'Map'], ['leaves', 'Leaves'], ['pages', 'Memories']].filter((t) => s.samples || t[0] === 'time' || t[0] === 'walks' || t[0] === 'leaves').map((t) => ({ t: t[1], on: s.tab === t[0] ? 'true' : 'false', go: () => { this.sy = 0; if (this.arcEl) this.arcEl.scrollTop = 0; this.mind.said.archive = 0; this.hush(); set({ tab: t[0], say: null, play: null, pg: 0 }); Object.assign(this.pt, { x: 300, sit: 0, sink: 0, h: 0 }); if (!this.calm.matches) setTimeout(() => this.petLife(), 30); }, style: tb(s.tab === t[0]) })),
@@ -336,31 +357,32 @@ export class App extends Companions {
       findDetour: go('tickets'), toDial: go('dial'), toTickets: go('tickets'), query: WHO[wi][0] + ', ' + TIMES[s.time].toLowerCase(), q30: TIMES[s.time],
       tickets: s.city === 'Shanghai' ? T : [], blank: s.city !== 'Shanghai', tk: { ...tk, three: tk.three.map((t, i) => ({ n: i + 1, t })) }, placePic: 'display:block;width:390px;height:400px;object-fit:cover',
 
-      nFinds: ((n) => n + (n === 1 ? ' find' : ' finds'))(Object.keys(IT).filter((x) => ok(x) && IT[x].img).length), nDrawers: '5 drawers',
-      drawers: Object.keys(MEM).map((c) => {
+      nFinds: ((n) => n + (n === 1 ? ' find' : ' finds'))(Object.keys(IT).filter((x) => ok(x) && IT[x].img).length), nDrawers: families.length + ' drawers', cabinetBg: 'position:absolute;left:23px;top:176px;width:344px;height:' + (cabinetEnd - 175) + 'px;background:#171815', cabinetTail: 'position:absolute;left:0;top:' + (cabinetEnd + 10) + 'px;width:1px;height:20px',
+      drawers: families.map((c) => {
         const b = box[c], big = c === 'Chairs', op = s.opening === c;
         return { name: c, count: MEM[c].length, aria: 'Open ' + c, open: openCol(c), in: MEM[c].slice(-3).map((id) => ({ img: IT[id].img })),
           box: 'position:absolute;left:' + b[0] + 'px;top:' + b[1] + 'px;width:' + b[2] + 'px;height:' + b[3] + 'px;z-index:' + (op ? 5 : 1),
           front: 'position:absolute;inset:0;background:#F1EFE6;overflow:hidden;box-shadow:inset 0 1px 0 #fff,inset 0 -2px 0 #CFCBBD' + (op ? ',0 18px 22px rgba(23,24,21,.45)' : '') + ';transition:transform .46s cubic-bezier(.25,.8,.25,1),box-shadow .3s;transform:' + (op ? 'translateY(86px) scale(1.035)' : 'none'),
-          art: (s.samples || !MEM[c].length ? ART[c] : MEM[c].slice(-1).map((id) => [IT[id].img, 'position:absolute;left:0;top:0;width:100%;height:' + (big ? 158 : 135) + 'px;object-fit:cover;' + gray])).map((a) => ({ img: a[0], style: a[1] })),
-          label: 'position:absolute;left:' + (big ? 82 : 9) + 'px;bottom:8px;width:' + (big ? 178 : 152) + 'px;height:38px;box-sizing:border-box;padding:0 10px;display:flex;align-items:center;justify-content:space-between;background:#FBFAF4;border:1px solid #171815;box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D' };
+          art: ((!MEM[c].length || s.samples) && Object.hasOwn(ART,c) ? ART[c] : MEM[c].slice(-1).map((id) => [IT[id].img, 'position:absolute;left:0;top:0;width:100%;height:' + (big ? 158 : 135) + 'px;object-fit:cover;' + gray])).map((a) => ({ img: a[0], style: a[1] })),
+          labelTitle: 'min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 ' + (c.length > 17 ? 15 : c.length > 12 ? 18 : 23) + 'px/1 var(--serif);letter-spacing:-.6px',
+          label: 'position:absolute;left:' + (big ? 82 : 9) + 'px;bottom:8px;width:' + (big ? 178 : 152) + 'px;height:38px;box-sizing:border-box;padding:0 10px;display:flex;gap:5px;align-items:center;justify-content:space-between;background:#FBFAF4;border:1px solid #171815;box-shadow:0 0 0 2px #F1EFE6,0 0 0 3px #A6A79D' };
       }),
-      col: s.col, colCount: pad(list.length) + (list.length === 1 ? ' specimen' : ' specimens'), toSpecies: go('species'), toCol: go('col'),
+      col: currentFamily, colTitle: 'position:absolute;left:20px;right:20px;top:50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:400 ' + Math.max(20,Math.min(76,Math.floor(360/(Math.max(4,currentFamily.length)*.54)))) + 'px/1.1 var(--serif);letter-spacing:-1.6px', colCount: pad(list.length) + (list.length === 1 ? ' specimen' : ' specimens'), toSpecies: go('species'), toCol: go('col'),
       toCat: () => set({ dense: false }), toSheet: () => set({ dense: true }), isCat: dense ? 'false' : 'true', isSheet: dense ? 'true' : 'false', catStyle: tab(!dense), sheetStyle: tab(dense),
-      sheetBg: 'position:absolute;left:0;top:178px;width:390px;height:682px;background:#171815;transition:opacity .25s;opacity:' + (dense ? 1 : 0),
+      sheetBg: 'position:absolute;left:0;top:178px;width:390px;height:' + Math.max(682, 45 + Math.ceil(list.length / 3) * 160) + 'px;background:#171815;transition:opacity .25s;opacity:' + (dense ? 1 : 0),
       items: list.map((id, j) => { const q = lay(j); return { t: IT[id].t, p: IT[id].p + ', ' + IT[id].d, no: no(id), fr: (j + 1) + 'A', img: IT[id].img, open: openItem(id),
         box: 'position:absolute;' + ease + 'left:' + q[0] + 'px;top:' + q[1] + 'px;width:' + q[2] + 'px;height:' + q[3] + 'px',
         pic: 'display:block;width:100%;height:100%;object-fit:cover',
         cap: 'position:absolute;left:0;top:100%;width:' + Math.max(q[2], 140) + 'px;padding-top:7px;transition:opacity .2s;opacity:' + (dense ? 0 : 1),
         edge: 'position:absolute;left:2px;top:100%;padding-top:4px;color:#C3CE79;font:400 12px/1 var(--mono);transition:opacity .2s;opacity:' + (dense ? 1 : 0) }; }),
-      blanks: Array.from({ length: 12 }, (x, j) => ({ style: 'position:absolute;box-sizing:border-box;left:' + (23 + (j % 3) * 117) + 'px;top:' + (26 + Math.floor(j / 3) * 160) + 'px;width:110px;height:132px;border:1px solid #44453E' })),
-      colNone: !list.length, colEnd: 'position:absolute;left:0;top:' + (dense ? 859 : [540, 540, 850][Math.max(0, list.length - 1) % 3] + Math.floor((list.length - 1) / 3) * 674) + 'px;width:1px;height:1px',
+      blanks: Array.from({ length: Math.max(12,Math.ceil(list.length/3)*3) }, (x, j) => ({ style: 'position:absolute;box-sizing:border-box;left:' + (23 + (j % 3) * 117) + 'px;top:' + (26 + Math.floor(j / 3) * 160) + 'px;width:110px;height:132px;border:1px solid #44453E' })),
+      colNone: !list.length, colEnd: 'position:absolute;left:0;top:' + (dense ? Math.max(859, 223 + Math.ceil(list.length / 3) * 160) : [540, 540, 850][Math.max(0, list.length - 1) % 3] + Math.floor(Math.max(0,list.length - 1) / 3) * 674) + 'px;width:1px;height:1px',
       it: { ...it, no: no(s.item), when: it.p + '  ' + it.d, f: it.f.map((x) => ({ k: x[0], v: x[1] })) },
       notesShown: s.notes, notesOn: s.notes ? 'true' : 'false', notesText: s.notes ? 'Hide notes' : 'Show notes', flipNotes: () => set({ notes: !s.notes }),
       marks: it.m.map((q) => { const dx = q[2] - q[0], dy = q[3] - q[1]; return { t: q[4], sq: 'position:absolute;box-sizing:border-box;left:' + (q[0] - 9) + 'px;top:' + (q[1] - 9) + 'px;width:18px;height:18px;border:1.5px solid #F6F4EC', line: 'position:absolute;left:' + q[0] + 'px;top:' + q[1] + 'px;width:' + Math.hypot(dx, dy) + 'px;height:1px;background:linear-gradient(90deg,transparent 11px,#F6F4EC 11px);transform-origin:0 50%;transform:rotate(' + Math.atan2(dy, dx) + 'rad)', tx: 'position:absolute;left:' + q[2] + 'px;top:' + q[3] + 'px;transform:translate(-50%,-50%);background:#F6F4EC;color:#171815;padding:5px 8px;font:400 13px/1.2 var(--mono);white-space:nowrap' }; }),
       hasRel: list.length > 1, rel: list.filter((x) => x !== s.item).map((id) => ({ img: IT[id].img, t: IT[id].t, open: openItem(id) })),
 
-      petOn: s.pet && !!spot, petSays: say && v !== 'dial' ? say.t : null, petText: s.pet ? 'Awake' : 'Away', petToggle: () => set({ pet: !s.pet }),
+      petOn: s.pet && !!spot && !s.familyPicker, petSays: say && v !== 'dial' ? say.t : null, petText: s.pet ? 'Awake' : 'Away', petToggle: () => set({ pet: !s.pet }),
       petLine: 'position:absolute;z-index:7;pointer-events:none;margin:0;font:italic 17px/1.15 var(--serif);' + LINE,
       petRef: this.petRef, petDown: (e) => this.petDown(e), petMove: (e) => this.petMove(e), petUp: () => this.petUp(),
       onScroll: (e) => { this.sy = e.currentTarget.scrollTop; this.petDraw(); },
