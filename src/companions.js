@@ -20,7 +20,7 @@ export class Companions extends Device {
   who() { return this.kind || this.state.kind; }
   petSpot() {
     const s = this.state; if (s.echo) return undefined; if (this.view() === 'archive') return s.q !== null ? undefined : { time: { a: 206, b: 356, y: this.arcY || 370 }, walks: { a: 130, b: 340, y: 186 }, map: { a: 50, b: 340, y: 186 }, pages: { a: 96, b: 300, y: 186, calm: 1 } }[s.tab];
-    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 52, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 236, b: 330, y: 140 }, species: { a: 50, b: 340, y: 176 }, col: { a: 60, b: 330, y: (this.VH || 844) - 72, low: 1 } }[this.view()];
+    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 52, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 292, b: 346, y: 140 }, species: { a: 50, b: 340, y: 176 }, col: { a: 60, b: 330, y: (this.VH || 844) - 72, low: 1 } }[this.view()];
   }
   petStep(d) {
     const p = this.pt, s = this.petSpot(); this.clock += d; if (!this.kind) this.petSide(d); if (!s || !this.petEl) return;

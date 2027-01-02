@@ -60,10 +60,18 @@ Las nuevas hojas usan fotografías de detalles cotidianos, seleccionadas por tem
 
 Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes queda unido a la hoja. Las hojas que conservas están en Archive, en Leaves.
 
+El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en Archive y toca *Edit*. Las etiquetas deciden en qué cajones de Species aparece.
+
 ## Qué falta
 
-- Explore tiene lugares de muestra; aún no busca lugares reales ni usa tu ubicación.
-- Crear tus propias colecciones en Species.
+- Probarla con calma en un iPhone real: cámara, micrófono, video y uso sin internet.
+- Explore para cualquier ciudad a partir de una frase. Hoy hay siete ciudades; en el resto ofrece caminatas libres.
+
+## Pruebas
+
+```
+for t in tests/*.mjs; do node $t; done
+```
 
 ### Explore — editorial city guides
 
