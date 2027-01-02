@@ -7,11 +7,9 @@ permissions:
 jobs:
   bajar:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
-      - run: python3 buscar.py lista.txt salida 5 | tee registro.txt; cp registro.txt salida
-      - run: |
-          cd salida && git init -q -b fotos-tmp-salida && git add -A
-          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Candidatas temporales"
-          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-tmp-salida
+      - run: python3 buscar.py lista.txt salida 5 70
+        env:
+          GH: ${{ github.token }}
