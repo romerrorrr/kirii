@@ -67,7 +67,7 @@ El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en
 ## Qué falta
 
 - Probarla con calma en un iPhone real: cámara, micrófono, video y uso sin internet.
-- Explore para cualquier ciudad a partir de una frase. Hoy hay siete ciudades; en el resto ofrece caminatas libres.
+- Explore para cualquier ciudad a partir de una frase. Hoy hay ocho ciudades; en el resto ofrece caminatas libres.
 
 ## Pruebas
 
@@ -77,7 +77,7 @@ for t in tests/*.mjs; do node $t; done
 
 ### Explore: siete perspectivas, siete programas distintos
 
-Explore tiene 153 lugares en siete ciudades (Hangzhou, Madrid, Barcelona, Lisboa, Londres, Dublín y Bogotá). Cada lugar pertenece a una sola perspectiva, así que girar el dial cambia los lugares y no solo el texto. Solo si eliges una zona pequeña se completa con guías generales:
+Explore tiene 174 lugares en ocho ciudades (Hangzhou, Madrid, Barcelona, Lisboa, Londres, Dublín, Bogotá y Tokio). Cada lugar pertenece a una sola perspectiva, así que girar el dial cambia los lugares y no solo el texto. Solo si eliges una zona pequeña se completa con guías generales:
 
 | Perspectiva | Qué da de cada lugar |
 | --- | --- |

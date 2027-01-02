@@ -6,9 +6,9 @@ import { App } from '../src/app.js';
 globalThis.document={createElement:()=>({getContext:()=>({measureText:t=>({width:t.length*14})}),toDataURL:()=> 'data:image/png;base64,AA'})};
 assert.equal(HANGZHOU.length,12);
 for(const p of HANGZHOU){assert.ok(fs.existsSync(p.img),p.id);assert.ok(p.source.startsWith('https://'));assert.ok(p.photoSource.startsWith('https://commons.wikimedia.org/'));assert.ok(p.photoLicense);assert.equal(p.clues.length,7);assert.ok(p.clues.every(x=>x.length===2));}
-assert.equal(ALL_PLACES.length,153); const GUIDES=ALL_PLACES.slice(0,42); assert.equal(CITIES.length,7);
-assert.equal(new Set(ALL_PLACES.map(p=>p.id)).size,153);
-assert.equal(new Set(ALL_PLACES.map(p=>p.no)).size,153);
+assert.equal(ALL_PLACES.length,174); const GUIDES=ALL_PLACES.slice(0,42); assert.equal(CITIES.length,8);
+assert.equal(new Set(ALL_PLACES.map(p=>p.id)).size,174);
+assert.equal(new Set(ALL_PLACES.map(p=>p.no)).size,174);
 for(const p of GUIDES){assert.ok(fs.existsSync(p.img),p.id);assert.ok(p.source.startsWith('https://'));assert.ok(p.photoSource.startsWith('https://commons.wikimedia.org/'));assert.ok(p.photoLicense&&p.licenseUrl.startsWith('https://'));assert.equal(p.clues.length,7);assert.ok(p.clues.every(c=>c.length===2));}
 // Every place belongs to one perspective, with its own facts and four clues short enough for a ticket.
 for(const p of ALL_PLACES){assert.ok(p.home>=0&&p.home<7,p.id);assert.equal(p.note.clues.length,4,p.id);assert.equal(p.note.facts.length,p.home===1?2:3,p.id);assert.ok(p.note.clues[0].length<=76&&p.note.clues.every(c=>c.length<=88),p.id);assert.ok(AREA_LABEL[p.area],p.id);}
@@ -31,12 +31,13 @@ for(const city of CITIES){
 }
 assert.ok(recommend({city:'Lisboa',wi:0,time:2}).some(p=>p.real&&p.city==='Lisbon'));
 assert.ok(recommend({city:'Dublín',wi:0,time:2}).some(p=>p.real&&p.city==='Dublin'));
+assert.ok(recommend({city:'Tokio',wi:0,time:2}).some(p=>p.real&&p.city==='Tokyo'));
 assert.ok(recommend({city:'Bogota',wi:0,time:2}).some(p=>p.real&&p.city==='Bogotá'));
 assert.ok(recommend({city:'Madrid',wi:0,time:2}).filter(p=>p.real).every(p=>p.mapUrl.startsWith('https://maps.apple.com/search?query=')));
 const first=recommend({city:'Madrid',wi:0,time:2})[0];
 const again=recommend({city:'Madrid',wi:0,time:2,history:Array.from({length:5},()=>({plan:first,endedAt:Date.now()}))});
 assert.notEqual(first.id,again[0].id,'recent repeats should rotate when other suitable places exist');
-console.log('Validated '+cases+' combinations across seven city guides.');
+console.log('Validated '+cases+' combinations across eight city guides.');
 assert.ok(recommend({city:'Seoul',wi:3,time:3}).every(p=>!p.real&&!p.mapUrl&&p.city==='Seoul'));
 assert.ok(recommend({city:'杭州',area:'canal',wi:0,time:2}).some(p=>p.real&&p.city==='Hangzhou'));
 assert.equal(areaForLocation({lat:30.3203,lon:120.135,accuracy:60}),'canal');
@@ -44,7 +45,7 @@ assert.equal(areaForLocation({lat:40,lon:116,accuracy:40}),null);
 assert.equal(areaForLocation({lat:30.32,lon:120.13,accuracy:3000}),null);
 // Light, markets and seasons follow the day and the clock of each city.
 const jan=Date.UTC(2027,0,2,12), near=(a,b)=>Math.abs(a.split(':')[0]*60+ +a.split(':')[1]-(b.split(':')[0]*60+ +b.split(':')[1]))<=2;
-assert.ok(near(light('Madrid',null,jan).set,'18:00'));assert.ok(near(light('London',null,jan).set,'16:04'));assert.ok(near(light('Hangzhou',null,jan).set,'17:10'));assert.ok(near(light('London',null,Date.UTC(2027,5,21,12)).set,'21:21'));
+assert.ok(near(light('Madrid',null,jan).set,'18:00'));assert.ok(near(light('London',null,jan).set,'16:04'));assert.ok(near(light('Tokyo',null,jan).set,'16:39'));assert.ok(near(light('Hangzhou',null,jan).set,'17:10'));assert.ok(near(light('London',null,Date.UTC(2027,5,21,12)).set,'21:21'));
 assert.deepEqual(cityDay('Hangzhou',Date.UTC(2027,0,2,20)),{day:0,month:1});assert.deepEqual(cityDay('Bogotá',Date.UTC(2027,0,3,3)),{day:6,month:1});
 const tagOf=(id,now)=>{const p=ALL_PLACES.find(x=>x.id===id);return today(planFor(p,p.home,2),now).tag;};
 assert.equal(tagOf('mad-rastro',jan),'Next: Sunday');assert.equal(tagOf('mad-rastro',jan+864e5),'Today, Sunday');assert.equal(tagOf('mad-quinta-molinos',jan),'Better in February');assert.match(tagOf('mad-debod',jan),/^Golden from 17:1/);
@@ -56,7 +57,7 @@ assert.notEqual(plan.task,planFor(HANGZHOU[0],0,1).task);
 let w=createWalk(plan,100000);assert.equal(elapsed(w,111000),11);w=pauseWalk(w,111000);assert.equal(elapsed(w,180000),11);w=pauseWalk(w,180000);assert.equal(elapsed(w,192000),23);const upgraded=upgradeWalk({tk:1,wi:2,t:90,ids:['mine'],off:true},200000);assert.equal(upgraded.plan.no,'019');assert.equal(elapsed(upgraded,900000),90);assert.deepEqual(upgraded.ids,['mine']);
 assert.equal(savedPlans({0:true,[plan.planId]:plan}).length,2);
 const app=new App({live:false,start:'dial'});app.ink=()=> 'data:image/png;base64,AA';app.state.samples=false;app.setState=(o)=>Object.assign(app.state,typeof o==='function'?o(app.state):o);app.petEvent=()=>{};app.petDraw=()=>{};app.petLife=()=>{};app.calm={matches:true};app.pt={};app.mind={shots:0,said:{}};app.ease=(duration,fn,done)=>{fn(1);if(done)done();};
-let v=app.renderVals();assert.equal(v.city,'Hangzhou');v.openCity();v=app.renderVals();assert.equal(v.areaOptions.length,7);assert.equal(v.cityOptions.length,7);v.cityOptions.find(opt=>opt.city==='Madrid').choose();v=app.renderVals();assert.equal(v.city,'Madrid');assert.ok(v.areaOptions.length>=3);assert.ok(v.tickets.some(t=>t.real&&t.city==='Madrid'));v.cityOptions.find(opt=>opt.city==='Hangzhou').choose();v=app.renderVals();v.areaOptions.find(a=>a.label.includes('Grand Canal')).choose();
+let v=app.renderVals();assert.equal(v.city,'Hangzhou');v.openCity();v=app.renderVals();assert.equal(v.areaOptions.length,7);assert.equal(v.cityOptions.length,8);v.cityOptions.find(opt=>opt.city==='Madrid').choose();v=app.renderVals();assert.equal(v.city,'Madrid');assert.ok(v.areaOptions.length>=3);assert.ok(v.tickets.some(t=>t.real&&t.city==='Madrid'));v.cityOptions.find(opt=>opt.city==='Hangzhou').choose();v=app.renderVals();v.areaOptions.find(a=>a.label.includes('Grand Canal')).choose();
 v=app.renderVals();assert.equal(app.state.area,'canal');v.nextLens();v=app.renderVals();assert.equal(v.who,'The Filmmaker');app.state.time=1;v=app.renderVals();v.findDetour();v=app.renderVals();assert.ok(v.tickets.length>=3);assert.ok(v.vTickets);
 const ticket=v.tickets.find(t=>t.real);ticket.save();v=app.renderVals();assert.ok(v.waiting.some(t=>t.no===ticket.no));v.tickets.find(t=>t.planId===ticket.planId).open();
 v=app.renderVals();assert.ok(v.vPlace);assert.equal(v.tk.name,ticket.name);assert.equal(v.tk.duration,'15 min');v.begin();v=app.renderVals();assert.ok(v.vWalk);assert.equal(app.state.walk.plan.planId,ticket.planId);assert.equal(v.wGoal,'Plan: 15 min');assert.ok(!app.state.saved[ticket.planId]);
@@ -70,4 +71,4 @@ const reopened=new App({live:true,start:'walk',saved:JSON.parse(JSON.stringify({
 app.state.v='walk';v=app.renderVals();v.finish();v=app.renderVals();assert.equal(app.state.walk,null);assert.equal(app.state.walks[0].plan.planId,ticket.planId);assert.equal(app.state.walks[0].ids[0],app.state.finds[0].id);assert.ok(v.aWalks);assert.ok(v.walks[0].ph[0].has);
 app.state.v='dial';app.state.city='Other city';v=app.renderVals();v.findDetour();v=app.renderVals();const free=v.tickets[0];assert.equal(free.real,false);free.open();v=app.renderVals();v.begin();v=app.renderVals();v.finish();v=app.renderVals();assert.ok(v.sFinishWalk);v.discardWalk();assert.equal(app.state.walk,null);assert.equal(app.state.walks.length,1);
 const cache=JSON.parse(fs.readFileSync('sw.js','utf8').match(/FILES = (\[.*?\]);/)[1]);assert.ok(GUIDES.every(p=>cache.includes(p.img)));assert.ok(['src/explore.js','src/explore-photos.js','src/explore-cities.js','src/explore-lenses.js','src/plates.js'].every(f=>cache.includes(f)));
-console.log('Explore: 153 places, each in one perspective; 42 licensed photographs, multi-city lens/time/area cases, geographic fallback, stable tickets, pause/resume/reload, capture linked to contact sheet and empty walk discard verified.');
+console.log('Explore: 174 places, each in one perspective; 42 licensed photographs, multi-city lens/time/area cases, geographic fallback, stable tickets, pause/resume/reload, capture linked to contact sheet and empty walk discard verified.');

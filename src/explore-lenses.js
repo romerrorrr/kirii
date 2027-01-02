@@ -11,7 +11,7 @@ export const LENS = [
  { facts: ['Season', 'Look', 'Listen'] },
  { facts: ['Start', 'Rule', 'Stop'] }
 ];
-export const ZONE = { Hangzhou: 'Asia/Shanghai', Madrid: 'Europe/Madrid', Barcelona: 'Europe/Madrid', Lisbon: 'Europe/Lisbon', London: 'Europe/London', Dublin: 'Europe/Dublin', 'Bogotá': 'America/Bogota' };
+export const ZONE = { Hangzhou: 'Asia/Shanghai', Madrid: 'Europe/Madrid', Barcelona: 'Europe/Madrid', Lisbon: 'Europe/Lisbon', London: 'Europe/London', Dublin: 'Europe/Dublin', 'Bogotá': 'America/Bogota', Tokyo: 'Asia/Tokyo' };
 const AREA = {
  'mad-centro': 'Centro · La Latina / Atocha', 'mad-rio': 'Madrid Río · Arganzuela', 'mad-north': 'North & east · Chamberí to San Blas', 'mad-south': 'South · Vallecas & Carabanchel',
  'bcn-centre': 'Sant Antoni / Raval / Poble-sec', 'bcn-poblenou': 'Poblenou / Sant Martí', 'bcn-old': 'Old town & Ciutadella', 'bcn-eixample': 'Eixample & Gràcia', 'bcn-montjuic': 'Montjuïc', 'bcn-hills': 'Carmel, Horta & Sant Andreu',
@@ -19,6 +19,7 @@ const AREA = {
  'lon-city': 'City of London', 'lon-kingscross': 'King’s Cross & canal', 'lon-west': 'Westminster & Soho', 'lon-north': 'North · Camden to Walthamstow', 'lon-east': 'Bermondsey, Greenwich & docks',
  'dub-north': 'North inner city', 'dub-south': 'South city centre', 'dub-bay': 'The bay & Phoenix Park',
  'bog-centro': 'Centro · Las Aguas & La Macarena', 'bog-teusaquillo': 'Teusaquillo · Simón Bolívar', 'bog-norte': 'Norte · Chicó & Usaquén', 'bog-west': 'Los Mártires to Engativá', 'bog-south': 'South · Ciudad Bolívar',
+ 'tok-shibuya': 'Shibuya, Harajuku & Komaba', 'tok-centre': 'Kanda, Ginza & the Palace', 'tok-east': 'East · Ueno to Mukojima', 'tok-west': 'Kagurazaka & Mejiro',
  canal: 'Grand Canal · Gongshu', old: 'Old City · Shangcheng', lake: 'West Lake · Xihu', hills: 'Western hills & Xixi', north: 'North · Liangzhu', river: 'South · Xiangshan'
 };
 const STREET = 'Public street. Keep to the pavement and leave doorways clear.';
@@ -377,6 +378,71 @@ Hangzhou: [
 [6,125,'nine-creeks','hills','Nine Creeks','九溪烟树','Streams across a path',30,60,[30.2105,120.1090],'https://www.cnsjw.cn/?p=20917','Public valley path of about 7 km. Wet stones; turn back before dark.',
  'From Longjing village to the river, with tea on both sides and streams that cross the path instead of passing under it.',
  ['Longjing village, downhill','Cross every stream on its stones, not its bridge','Where the valley meets the river'],['Cross the first stream by the stones.','Count the creeks. Do you get to nine?','Walk as slowly as the water beside you.','Find a tea row that follows the shape of the hill.'],['stream'],'Cross nine creeks']
+],
+Tokyo: [
+[0,421,'yoyogi-gym','tok-shibuya','Yoyogi Gymnasium','国立代々木競技場','Suspended roof',15,30,[35.6676,139.7003],wiki('en','Yoyogi_National_Gymnasium'),'Walk around the outside freely. Inside opens for events.',
+ 'Built for the 1964 Olympics in about eighteen months, with a roof that hangs like a bridge instead of standing like a house.',
+ ['1963–64','Kenzo Tange, with engineer Yoshikatsu Tsuboi','A steel roof hung from two masts'],['Find the two masts that everything hangs from.','Follow the edge of the roof until it touches the ground.','Find the place where the wall leans away from you.','Walk to the small arena. It has only one mast.'],['sweep'],'Opened 1964'],
+[0,422,'st-marys','tok-west','St Mary’s Cathedral','東京カテドラル聖マリア大聖堂','Steel cathedral',15,30,[35.7142,139.7266],wiki('en','St._Mary%27s_Cathedral,_Tokyo'),'A working church. Do not photograph inside, and stay out during services.',
+ 'Eight curved walls lean together. Seen from above, the gap they leave open is a cross.',
+ ['1963–64, renewed 2007','Kenzo Tange, with Yoshikatsu Tsuboi','Concrete shells under a skin of steel'],['Count the walls that reach the sky. There are eight.','Find the slit of glass that runs from the ground to the top.','Stand where the whole building is only one edge.','Look at the sky on the steel. It is never the same grey.'],['shells'],'Built 1963–64'],
+[0,423,'hillside','tok-shibuya','Hillside Terrace','代官山ヒルサイドテラス','A street by one architect',15,30,[35.6489,139.6993],'https://designart.jp/en/architecture/hillsideterrace','Courtyards and shops are open. The flats above are private.',
+ 'One architect came back to the same street seven times, and you can watch him change his mind.',
+ ['From 1969, in seven phases','Fumihiko Maki','White boxes, corner steps and trees kept in place'],['Put the buildings in order, oldest first.','Enter by a corner, not by a door.','Find the small mound with a shrine. It is far older than the street.','Look for a tree that the plan walked around.'],['terrace'],'1969, seven times'],
+[1,424,'yuyake','tok-east','Yuyake Dandan','夕やけだんだん','Sunset steps',15,15,[35.7276,139.7667],'https://www.timeout.com/tokyo/things-to-do/yuyake-dandan','Public steps. Leave room for the people who live here.',
+ 'The name means sunset steps. They look down over the gate of a market street, and the day ends at the bottom.',
+ ['From the top step, the gate in the middle, roofs on both sides','Hold still until a shopping bag crosses the light'],['Stand on the top step and find the gate.','Keep the wires in frame. They belong here.','Wait for somebody to climb towards you, dark against the light.','Turn around: film the faces on the steps.'],['steps']],
+[1,425,'hijiribashi','tok-centre','Hijiri Bridge','聖橋','Trains over a river',15,15,[35.6998,139.7657],'https://tokyocheapo.com/place/hijiri-bridge','Public bridge. Keep the pavement clear.',
+ 'A 1927 bridge with the best seat in the city: trains at different heights cross the same green river.',
+ ['From above, tracks as diagonals, river in the corner','One long take. Cut when two trains meet'],['Find the place where a train leaves one tunnel for another.','Wait until two trains share the frame.','Film the reflection, not the train.','Record ten seconds with your eyes closed.'],['trains']],
+[1,426,'sakurabashi','tok-east','Sakura Bridge','桜橋 隅田川','Footbridge in an X',15,30,[35.7178,139.8050],'https://www.locationbox.metro.tokyo.lg.jp/english/locatabi_eng/list/583/','Public footbridge, no cars.',
+ 'A bridge only for people, drawn like an X across the Sumida, with the tallest tower in the country behind it.',
+ ['The two arms of the X, the tower where they open','A walk towards you, no cuts, bank to bank'],['Stand where the two paths become one.','Put the tower exactly between the two arms.','Film a bicycle until it is only a dot.','Keep the first light on the water.'],['xbridge']],
+[2,427,'oedo','tok-centre','Oedo Antique Market','大江戸骨董市 東京国際フォーラム','Open-air antiques',15,60,[35.6767,139.7637],'https://tokyocheapo.com/events/oedo-antique-market/','About twice a month, 9:00 to 16:00. Dates move and rain cancels it: check the calendar first.',
+ 'Around 250 dealers under the trees, and nearly everything fits in one hand.',
+ ['Small cups, each from a broken set','Five cups that would make a good table','One repaired with gold, or with glue'],['Choose the smallest thing on each table.','Collect five cups that never met each other.','Find a repair somebody was proud of.','Ask what something was for. Write down the answer.'],['cup',12],'Twice a month'],
+[2,428,'kappabashi','tok-east','Kappabashi','かっぱ橋道具街','Kitchen street',15,60,[35.7140,139.7886],'https://kappabashi.or.jp/en/overview','Shops on a public street. Many close on Sundays.',
+ 'More than 170 shops along 800 metres sell everything a restaurant needs, including food made of plastic.',
+ ['Plastic food: every dish has a twin','One whole dinner, soup to dessert','The dish that looks better than the real one'],['Build a dinner from plastic food: one plate per window.','Find the same noodles made by two different hands.','Find a tool and guess what it is for.','Keep the strangest thing you can buy by the dozen.'],['sample',12],'170 shops'],
+[2,429,'jimbocho','tok-centre','Jimbocho','神田神保町古書店街','Second-hand books',15,60,[35.6959,139.7577],'https://www.nippon.com/en/japan-topics/b11002/jinbocho-through-the-years-the-story-of-tokyo%E2%80%99s-secondhand-book-district.html','Shops on a public street. Ask before photographing a page.',
+ 'About 130 second-hand bookshops, each with one obsession: maps, cinema, insects, mountains.',
+ ['Covers you would buy without reading','Seven covers in two colours or fewer','A book about something you never knew was a subject'],['Judge only by the covers. Choose seven.','Find the shop with the narrowest subject.','Find handwriting inside a book. Read one line.','Look for a map of somewhere you have been.'],['book',12],'130 bookshops'],
+[3,430,'clear-toilet','tok-shibuya','The clear toilet','代々木深町小公園 トイレ','Glass that hides you',15,15,[35.6698,139.6925],'https://www.dezeen.com/2020/08/17/shigeru-ban-transparent-toyko-toilet-shibuya/','A working public toilet in a small park. Never photograph it in use. The glass is sometimes left opaque.',
+ 'A public toilet you can see through, until you lock the door. Shigeru Ban designed it with two worries in mind.',
+ ['Is it clean? Is anybody inside?','Coloured glass that turns opaque when you lock it','2020, by Shigeru Ban'],['Answer both questions without touching the door.','Look at the colours the glass leaves on the ground.','Find what tells you which door is yours.','Think of another room that should work like this.'],['clear'],'Since 2020'],
+[3,431,'scramble','tok-shibuya','Shibuya Scramble','渋谷スクランブル交差点','A crossing with no sides',15,15,[35.6595,139.7005],wiki('en','Shibuya_Crossing'),'Cross only on green, and do not stop in the middle.',
+ 'Every car stops at once, so up to three thousand people can walk in any direction and hardly ever collide.',
+ ['Everybody wants a different corner','Stop all the cars. Let people draw the lines','1973'],['Watch one green light from above before you cross.','Draw the path of one person with your finger.','Find out who steps aside, and when.','Cross on the diagonal without touching anybody.'],['scramble'],'Since 1973'],
+[3,432,'mingeikan','tok-shibuya','Folk Crafts Museum','日本民藝館','Things without a signature',30,60,[35.6610,139.6790],wiki('en','Japanese_Folk_Crafts_Museum'),MUSEUM,
+ 'A house for bowls, cloth and baskets by people whose names nobody wrote down.',
+ ['Useful things were never called beautiful','A museum for makers without a name','1936, founded by Soetsu Yanagi'],['Find the object you could use tonight.','Look for a mistake that makes it better.','Draw one pot with a single line.','Look at the building the same way: door, step, handle.'],['pots'],'Since 1936'],
+[4,433,'tenshudai','tok-centre','The missing tower','江戸城天守台 皇居東御苑','Base of a lost keep',30,60,[35.6884,139.7537],'https://www.mlit.go.jp/tagengo-db/en/H30-00468.html','Free garden with fixed hours. Closed on some weekdays: check the palace calendar.',
+ 'The base was ready by 1658, a year after the fire. Then the city decided that it no longer needed a tower.',
+ ['The tallest castle tower in Japan, until the fire of 1657','Ten metres of stone with nothing on top','A base built for a tower that never came'],['Climb up and look for the tower. That is the point.','Find a stone that a fire could have marked.','See how the corner stones lock together.','Work out the size of the tower from its floor.'],['keep'],'Empty since 1657'],
+[4,434,'manseibashi','tok-centre','Manseibashi Station','マーチエキュート神田万世橋','Station without trains',15,30,[35.6972,139.7700],'https://fun-japan.jp/en/articles/11763','The arches are shops and cafes with opening hours. The old platform is upstairs.',
+ 'A grand station that lasted thirty-one years. The trains still pass, on both sides of the old platform, without stopping.',
+ ['A station, 1912 to 1943','Shops inside the brick arches','Two stairs, 1912 and 1935'],['Climb both stairs. Guess which one is older, then check.','Stand on the platform when a train goes by.','Find tiles that were never meant to be beautiful.','Look at the arches from the other side of the river.'],['viaduct'],'Closed in 1943'],
+[4,435,'nihonbashi','tok-centre','Nihonbashi','日本橋','Kilometre zero',15,30,[35.6841,139.7744],wiki('en','Nihonbashi'),STREET,
+ 'Every road in Japan is measured from this bridge, and since the sixties it has lived under a motorway.',
+ ['A wooden bridge of 1603, with a view of Mount Fuji','Stone, 1911, in the shade of an expressway','Scorch marks from 1945'],['Find the mark that every road is measured from.','Find a stone that the war left darker.','Look for the gap where Mount Fuji used to be.','Come back after 2041: the motorway should be underground.'],['underroad'],'Since 1603'],
+[5,436,'shinobazu','tok-east','Shinobazu Pond','不忍池','Lotus pond',15,30,[35.7122,139.7704],'https://www.gotokyo.org/en/spot/400/index.html',PARK,
+ 'One pond in three parts: one for boats, one for birds, and one that disappears under lotus leaves.',
+ ['Flowers in July and August, 7 to 9 in the morning. Ducks in winter','The dry stems: every one bends differently','Ducks under the dead leaves'],['Find the stem that draws the best letter.','Count the kinds of duck, not the ducks.','Look for a seed head. It is a shower for nobody.','Find a bird drying its wings.'],['lotus'],'',{months:[1,2,7,8,11,12]}],
+[5,437,'meiji-forest','tok-shibuya','Meiji Jingu forest','明治神宮の杜','A forest made by hand',15,60,[35.6764,139.6993],'https://www.meijijingu.or.jp/en/whattosee/forest','Open from sunrise to sunset. Stay on the paths and take nothing, not even a leaf.',
+ 'In 1920 it was planted by 110,000 volunteers, and designed so that nobody would ever have to look after it.',
+ ['All year. Maples in late autumn','234 kinds of tree, from every part of the country','The moment when the city stops'],['Stop where you can no longer hear the city.','Find a fallen tree that somebody left on purpose.','Look for three greens that are not the same green.','Watch where the swept leaves go.'],['grove'],'',{months:[1,2,3,4,5,6,7,8,9,10,11,12]}],
+[5,438,'hyakkaen','tok-east','Mukojima Hyakkaen','向島百花園','Garden of a hundred flowers',15,30,[35.7243,139.8156],'https://japanesegardens.jp/gardens/tokyo/mukojima-hyakka-en/','Small entrance fee. Check opening hours.',
+ 'An antique dealer and his poet friends made this garden around 1804. It began with 360 plum trees.',
+ ['Plum in February, the bush clover tunnel in September','Flowers chosen because a poem mentions them','Dry grass, when the wind turns'],['Find the first plum flower, or its bud.','Find a stone with a poem. Look at the plant beside it.','Walk the tunnel, even when it is only canes.','Find the tower of Tokyo behind the oldest thing you see.'],['tunnelhagi'],'',{months:[2,3,9]}],
+[6,439,'kagurazaka','tok-west','Hide-and-seek Alley','かくれんぼ横丁 神楽坂','Stone alleys',15,30,[35.7010,139.7400],'https://www.gltjp.com/en/directory/item/16318/',HOMES,
+ 'The name says it: take a side turning here and whoever is following you will lose you.',
+ ['The slope of Kagurazaka, any side street','At every fork, take the alley you cannot see the end of','When you come out where you went in'],['Take the turning you cannot see the end of.','Follow the stones, not the signs.','Stop if you hear a kitchen.','Lose the main street three times.'],['hideseek'],'Lose yourself'],
+[6,440,'cat-street','tok-shibuya','The river under Cat Street','キャットストリート 渋谷','Buried river',15,30,[35.6672,139.7046],'https://metropolisjapan.com/scratching-the-surface-a-history-of-cat-street/',STREET,
+ 'This street bends because it is a river. The water was covered before the 1964 Olympics and the shops came later.',
+ ['The Omotesando end','Go where water would go. Never uphill','When the river sees daylight, south of Shibuya station'],['Walk as if you were water.','Explain each bend: what was the river avoiding?','Feel which side of the street is lower.','Listen near a grating.'],['buried'],'Only downstream'],
+[6,441,'tram','tok-east','The last tram','都電荒川線 三ノ輪橋','Tram with no plan',30,60,[35.7321,139.7916],wiki('en','Toden_Arakawa_Line'),'Pay as you board. Mind the cars at the stops.',
+ 'The only survivor of a city full of trams: 30 stops in 12 kilometres, past back doors and washing lines.',
+ ['Minowabashi, the first stop','Get off when somebody does something kind','After two stops you could not have chosen'],['Get off when somebody does something kind.','Walk to the next stop along the rails.','Find a garden that only the tram can see.','Sit at the front. Keep one curve.'],['tram'],'Get off by chance']
 ]
 };
 

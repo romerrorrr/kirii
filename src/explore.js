@@ -72,7 +72,7 @@ const data = [
 export const HANGZHOU = data.map(([id,no,name,local,area,kind,min,ideal,weights,point,source,access,why,clues,extra],i)=>({
  id,no,name,local,area,kind,min,ideal,weights,point,source,access,why,clues,extra, ...EXPLORE_PHOTOS[id],city:'Hangzhou',c:color[i%3],real:true
 }));
-export const CITIES = ['Hangzhou','Madrid','Barcelona','Lisbon','London','Dublin','Bogotá'];
+export const CITIES = ['Hangzhou','Madrid','Barcelona','Lisbon','London','Dublin','Bogotá','Tokyo'];
 // The first 42 guides have a home perspective with its own facts, and general clues for the other six.
 const homed = p => { const h=HOME[p.id]; return h?{...p,home:h[0],note:{facts:h[1],clues:h[2],tag:h[3],...h[4]}}:p; };
 export const ALL_PLACES = HANGZHOU.concat(EXTRA_PLACES.map((p,i)=>({...p,c:color[i%3],real:true}))).map(homed).concat(LENS_PLACES);
@@ -108,7 +108,7 @@ function freePlans(city,wi){
 }
 const fold = x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
 export const normalizeCity = raw => {
- const t=String(raw||'').trim().slice(0,28), f=fold(t), alias={hangzhou:'Hangzhou','杭州':'Hangzhou','杭州市':'Hangzhou',madrid:'Madrid',barcelona:'Barcelona',lisboa:'Lisbon',lisbon:'Lisbon',londres:'London',london:'London',dublin:'Dublin',bogota:'Bogotá'};
+ const t=String(raw||'').trim().slice(0,28), f=fold(t), alias={hangzhou:'Hangzhou','杭州':'Hangzhou','杭州市':'Hangzhou',madrid:'Madrid',barcelona:'Barcelona',lisboa:'Lisbon',lisbon:'Lisbon',londres:'London',london:'London',dublin:'Dublin',bogota:'Bogotá',tokyo:'Tokyo',tokio:'Tokyo','東京':'Tokyo','东京':'Tokyo'};
  return Object.hasOwn(alias,f)?alias[f]:t||'Hangzhou';
 };
 export const areaLabel = (area,city='Hangzhou') => cityAreas(city).find(([id])=>id===area)?.[1] || 'All '+city;
