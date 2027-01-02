@@ -41,6 +41,10 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/photos.js` | Qué fotos hay y de quién son |
 | `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
 | `src/invitations.js` | Las 400 invitaciones, una por línea; se editan a mano |
+| `src/local.js` | La temporada de cada ciudad con su propio calendario: 24 términos solares en Hangzhou, 72 temporadas en Tokio, mes a mes en las demás |
+| `src/weeks.js` | La lámina de la semana: qué fue, cómo se compone y cómo se imprime |
+| `src/atlas.js` | El mapa dibujado de tus hallazgos y el nombre de sus colores |
+| `src/shelf.js` | Lo que el archivo devuelve: semanas, copias, búsqueda y mapa |
 | `src/almanac.js` | Qué clase de día es: sol, luna, las 72 microtemporadas, mercados y lo que está en su mejor momento |
 | `src/seasons.js` | Lo que pasa ahora: qué hay en el mercado, fechas que vienen, estrellas fugaces y eclipses, tu sombra, el color de estos diez días, la palabra de la estación y el día bueno para empezar |
 | `src/guide.js` | Los seis tipos de cada cajón de Species y para qué sirve cada filtro |
@@ -79,6 +83,9 @@ El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en
 - **Today** dibuja el día de la ciudad elegida: salida y puesta del sol, hora dorada, luna, mercados de hoy, lo que está en temporada y la microtemporada (una de las 72 del almanaque japonés, unos cinco días cada una). Algunos días la tercera hoja sale de ahí. También dice qué fecha viene, qué se ve en el cielo, qué está bueno en el mercado, el color de estos diez días y qué tan larga es tu sombra.
 - **Capture** dice qué luz hay en este minuto y qué filtro le va; al tocar el nombre de un filtro cuenta para qué sirve y propone un ejercicio. Desde el color de estos días, en Today, se abre buscando ese color. En Sound dice qué se puede oír a esta hora, y en Note trae la palabra de la estación.
 - **Species** es una guía de campo: seis tipos por cajón para encontrar, qué tiene que ver ese cajón con el día de hoy y dos lugares de tu ciudad donde buscar.
+- **Today, los domingos**, trae la lámina de la semana. Se puede guardar, mandar o imprimir de otra forma. Todas quedan en Archive, en Patterns.
+- **Today avisa** cuando hay doce cosas nuevas sin copia, o tres que llevan dos semanas. En Settings se ve la última copia.
+- **Archive → Search** busca por palabra, color, ciudad y tipo. **Archive → Map** pone cada hallazgo donde estaba su caminata, o en su lugar exacto si activas *Remember where things were*. La ubicación solo vive en el teléfono y en las copias que tú guardes.
 - **Archive → Patterns** lee tus hallazgos juntos: a qué hora miras, los colores de tus días, qué repites y qué falta. Empieza con cinco hallazgos.
 - **Studio** es el taller que nació en Illumi. Los hallazgos con foto se cuelgan solos en la pared, cada caminata terminada y cada hoja respondida deja un daruma pequeño, y cada proyecto es un daruma grande con su mesa: se le pinta un ojo al empezar y el otro al terminar. *Tidy up* devuelve a su sitio los darumas que moviste. En la mesa caben hallazgos, palabras, dibujos, enlaces, fotos, videos y sonidos. El cuarto pesa unos 9 MB y solo se descarga la primera vez que se abre.
 
