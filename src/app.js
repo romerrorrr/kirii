@@ -75,11 +75,11 @@ export class App extends Companions {
     const IT = {
       mimbre: { tm: '14:10', t: 'Chairs waiting', p: 'Belgium', d: '01.01.2027', n: 'The weave is coming loose at the top, as if someone kept picking at it.', img: 'assets/mimbre.webp', f: [['Material', 'Woven cane, metal'], ['Form', 'Armchair'], ['Colour', 'Straw, black']], m: [[246, 124, 60, 34, 'loose ends'], [144, 352, 196, 384, 'thin legs']] },
       rojas: { tm: '16:25', t: 'A seat in the park', p: 'Toronto', d: '01.01.2027', n: 'Two of them, facing the same way.', img: 'assets/rojas.webp', f: [['Material', 'Painted wood'], ['Form', 'Adirondack'], ['Colour', 'Red']], m: [[214, 130, 40, 48, 'fanned slats'], [120, 236, 30, 360, 'wide arm']] },
-      mesa: { tm: '17:42', t: 'Room for a conversation', p: 'No place recorded', d: '31.12.2026', n: 'The chairs turn towards the light.', img: 'assets/q_cafe2.webp', f: [['Form', 'Café table and wooden chairs'], ['Light', 'Window light']], m: [] },
+      mesa: { tm: '17:42', t: 'Room for a conversation', p: 'No place recorded', d: '31.12.2026', n: 'The chairs turn towards the light.', img: 'assets/r2_i06e.webp', f: [['Form', 'Café table and wooden chairs'], ['Light', 'Window light']], m: [] },
       terraza: { tm: '14:02', t: 'Round table, open air', p: 'Belgium', d: '01.01.2027', n: 'Same terrace as the woven chairs.', img: 'assets/terraza.webp', f: [['Form', 'Round'], ['Setting', 'Terrace']], m: [[116, 120, 40, 40, 'an ashtray']] },
       porton: { tm: '18:20', t: 'An alley, folded in time', p: 'Shanghai', d: '30.12.2026', n: 'Ordinary passages can carry so much history.', img: 'assets/porton.webp', f: [['Form', 'Barred gate'], ['Setting', 'Alley']], m: [[262, 200, 120, 60, 'left open']] },
       lilong: { tm: '11:36', t: 'An opening between houses', p: 'Shanghai', d: '30.12.2026', n: 'A quiet moment between buildings.', img: 'assets/lilong.webp', f: [['Material', 'Brick'], ['Setting', 'Lane']], m: [[250, 150, 110, 44, 'red brick']] },
-      taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'The cup is empty. The camera is ready.', img: 'assets/q_cafe.webp', f: [['Colour', 'White ceramic'], ['Surface', 'Wood']], m: [] }
+      taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'The cup is empty. The camera is ready.', img: 'assets/r2_i11b.webp', f: [['Colour', 'White ceramic'], ['Surface', 'Wood']], m: [] }
     };
     s.finds.forEach((f) => { IT[f.id] = { t: f.title || { photo: 'Untitled', frame: 'A video', sound: 'A sound', note: 'A note' }[f.kind], tm: f.tm, p: f.p, d: f.d || TD, seed: f.seed, sec: f.sec, n: f.text || '', img: f.img, kind: f.kind, track: f.track, src: f.src, reel: f.reel, video: f.video, z: f.z, f: [['Kept', (!f.d || f.d === TD ? 'Today' : brief(f.d)) + ', ' + f.tm]].concat(f.film && f.film !== 'Clear' ? [['Film', f.film]] : []).concat(f.walk ? [['Found on', f.walk]] : []).concat(f.ask ? [['Today asked', f.ask]] : []), m: [] }; });
     const MEM = { Chairs: ['mimbre', 'rojas', 'mesa'], Tables: ['mesa', 'terraza'], Doorways: ['porton', 'lilong'], Windows: ['lilong'], Cups: ['taza'] };
@@ -165,10 +165,10 @@ export class App extends Companions {
     const gray = 'filter:grayscale(1) contrast(.94) brightness(1.3);mix-blend-mode:multiply;', specimen = 'filter:grayscale(1) contrast(1.03);mix-blend-mode:multiply;';
     const ART = {
       Chairs: [['assets/q_species_chaircover.webp', 'position:absolute;left:26px;top:4px;width:135px;height:151px;object-fit:contain;' + specimen], ['assets/q_species_chaircover2.webp', 'position:absolute;left:180px;top:10px;width:135px;height:143px;object-fit:contain;' + specimen]],
-      Tables: [['assets/q_cafe2.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 60%;' + gray]],
-      Doorways: [['assets/q_door.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 46%;' + gray]],
-      Windows: [['assets/q_windowcover.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 56%;' + gray]],
-      Cups: [['assets/q_species_cupcover.webp', 'position:absolute;left:15px;top:8px;width:140px;height:122px;object-fit:contain;' + specimen]]
+      Tables: [['assets/r2_i06e.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 60%;' + gray]],
+      Doorways: [['assets/r2_i13d.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 46%;' + gray]],
+      Windows: [['assets/r2_i05b.webp', 'position:absolute;left:0;top:0;width:100%;height:135px;object-fit:cover;object-position:50% 56%;' + gray]],
+      Cups: [['assets/r2_species_cup.webp', 'position:absolute;left:15px;top:8px;width:140px;height:122px;object-fit:contain;' + specimen]]
     };
     const openCol = (c) => () => { if (s.opening) return; self.mind.drawer = c; self.petEvent('drawer', box[c][0] + box[c][2] / 2); set({ opening: c, col: c, dense: false }); clearTimeout(self.to); self.to = setTimeout(go('col'), self.calm && self.calm.matches ? 0 : 520); };
     const list = MEM[s.col], dense = s.dense;
@@ -194,7 +194,7 @@ export class App extends Companions {
       ['Species', 'species', 'M4 4H24V13H4ZM4 15H24V24H4Z', 'M4 4H24V12H4ZM2 15H26V26H2Z', 'M11 8.5H17M11 19.5H17', 'M11 8H17M11 20.5H17', 1.4]
     ];
     // Capture
-    const SC = [['assets/q_chair.webp', 'a chair behind a window'], ['assets/q_stairs.webp', 'sunlight on a staircase'], ['assets/q_cafe.webp', 'a cup and camera by a window'], ['assets/q_rain.webp', 'a wet wooden lane']];
+    const SC = [['assets/r2_i07e.webp', 'two chairs in a quiet room'], ['assets/r2_i08b.webp', 'sunlight on a staircase'], ['assets/r2_i11b.webp', 'a hand holding a patterned plate'], ['assets/r2_i19b.webp', 'a reflection in a puddle']];
     const MODE = ['Photo', 'Video', 'Sound', 'Note'], VL = this.canCine() ? 30000 : 6000, ask = s.ask && s.ask.D === dk.D ? s.ask : null, photoish = s.mode < 2, on = this.eyeOn(), LONG = live ? 30000 : 12000, src = s.own || SC[s.sc][0], rec = s.rec, FILM = ['Clear', 'Pixel', 'Ascii', 'Cloud', 'Ink', 'Thread', 'Fog', 'Riso', 'Contour', 'Stitch', 'Glass', 'Melt'], FT = 360 / FILM.length; this.srcNow = on ? 'eye' : src;
     const cropped = (cx, cy, z) => 'object-position:' + cx * 100 + '% ' + cy * 100 + '%;transform-origin:' + cx * 100 + '% ' + cy * 100 + '%;transform:scale(' + (z || 1.5) + ');';
     const clockNow = () => { const d = new Date(); return pad(d.getHours()).slice(-2) + ':' + pad(d.getMinutes()).slice(-2); };

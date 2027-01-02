@@ -1,19 +1,36 @@
 import { DCLogic } from './runtime.js';
 import { BANK } from './invitations.js';
-import { FIELD } from './field-images.js';
+import { FIELD, VARIANTS, PHOTO_PLATES } from './field-images.js';
 
 // Today: which leaves each day brings, how they look, and the prints on them
 export class Day extends DCLogic {
   bank() { return this.BK || (this.BK = (BANK).trim().split('\n').filter((l) => l && l[0] !== '#').map((l) => { const i = l.indexOf(' | '), a = l.slice(0, i).split(' '), x = (c) => { const q = a.find((v) => v[0] === c); return q ? q.slice(1) : null; }; return { s: a[0][0], g: 'pfsn'.indexOf(a[0][1]), m: a[1], w: x('='), ph: x('@'), visual: x('!'), t: l.slice(i + 3) }; })); }
   // prints made of dots: [image, width, height, o = cut out or p = whole plate, what it is]
-  art() { return this.AR || (this.AR = { noh: ['assets/d_noh.png', 470, 700, 'o', 'Noh mask, 16th c.'], perro: ['assets/d_perro.png', 553, 560, 'o', 'Netsuke, Japan'], silla: ['assets/d_silla.png', 482, 760, 'o', 'Hunzinger, c. 1869'], anfora: ['assets/d_anfora.png', 280, 800, 'o', 'Ixion Painter, 330 BC'], oro: ['assets/d_oro.png', 464, 700, 'o', 'Egypt, 1st c. BC'], inro: ['assets/d_inro.png', 244, 820, 'o', 'Zeshin, inro'], bicho: ['assets/d_bicho.png', 551, 600, 'o', 'Coclé, insect bell'], barca: ['assets/d_barca.png', 637, 600, 'o', 'Enamel inkstand'], wagasa: ['assets/d_wagasa.png', 660, 660, 'o', ''], chochin: ['assets/d_chochin.png', 440, 760, 'o', ''], sensu: ['assets/d_sensu.png', 688, 430, 'o', ''], kaki: ['assets/d_kaki.png', 640, 620, 'o', ''], chawan: ['assets/d_chawan.png', 640, 620, 'o', ''], tsuru: ['assets/d_tsuru.png', 688, 620, 'o', ''], koi: ['assets/d_koi.png', 688, 640, 'o', ''], watch: ['assets/d_watch.png', 560, 760, 'o', ''], radio: ['assets/d_radio.png', 688, 520, 'o', ''], cassette: ['assets/d_cassette.png', 688, 440, 'o', ''], keyhole: ['assets/d_keyhole.png', 420, 760, 'o', ''], okiku: ['assets/d_okiku.png', 688, 720, 'p', 'Hokusai, 1831'], gion: ['assets/d_gion.png', 688, 520, 'p', 'Hiroshige, c. 1834'], flauta: ['assets/d_flauta.png', 688, 620, 'p', 'Yoshitoshi, c. 1883'], fong: ['assets/d_fong.png', 688, 760, 'p', 'Lai Fong, c. 1880'], goya: ['assets/d_goya.png', 688, 470, 'p', 'Goya, c. 1816'], alga: ['assets/d_alga.png', 688, 680, 'p', 'Anna Atkins, cyanotype'], noche: ['assets/d_noche.png', 688, 520, 'p', 'Stieglitz, 1898'], cubo: ['assets/d_cubo.png', 688, 460, 'p', 'Muybridge, motion'], ilsted: ['assets/d_ilsted.png', 688, 660, 'p', 'Ilsted, 1920'], destello: ['assets/d_destello.png', 688, 720, 'p', 'Redon, 1896'], redon: ['assets/d_redon.png', 688, 640, 'p', 'Redon, 1879'], atget: ['assets/d_atget.png', 688, 760, 'p', 'Atget, Paris'], colcha: ['assets/d_colcha.png', 688, 600, 'p', 'Quilt, New York'], mihrab: ['assets/d_mihrab.png', 688, 800, 'p', 'Mihrab, Isfahan'], niebla: ['assets/d_niebla.png', 688, 720, 'p', 'Li Shizhuo, 18th c.'], tinta: ['assets/d_tinta.png', 688, 560, 'p', 'Sesshu, splashed ink'], monte: ['assets/d_monte.png', 688, 780, 'p', 'Zhang Ning'], pez: ['assets/d_pez.png', 688, 420, 'p', 'Bada Shanren, 17th c.'], calaveras: ['assets/d_calaveras.png', 688, 300, 'p', 'Posada, c. 1900'], rostro: ['assets/d_rostro.png', 688, 740, 'p', 'Julia M. Cameron'], leon: ['assets/d_leon.png', 688, 470, 'p', 'Rousseau, 1897'], frasco: ['assets/d_frasco.png', 688, 800, 'p', 'Tiffany, glass'], seigaiha: ['assets/d_seigaiha.png', 688, 620, 'p', ''], moongate: ['assets/d_moongate.png', 688, 720, 'p', ''] }); }
+  art() { return this.AR || (this.AR = { ...PHOTO_PLATES, noh: ['assets/d_noh.png', 470, 700, 'o', 'Noh mask, 16th c.'], perro: ['assets/d_perro.png', 553, 560, 'o', 'Netsuke, Japan'], silla: ['assets/d_silla.png', 482, 760, 'o', 'Hunzinger, c. 1869'], anfora: ['assets/d_anfora.png', 280, 800, 'o', 'Ixion Painter, 330 BC'], oro: ['assets/d_oro.png', 464, 700, 'o', 'Egypt, 1st c. BC'], inro: ['assets/d_inro.png', 244, 820, 'o', 'Zeshin, inro'], bicho: ['assets/d_bicho.png', 551, 600, 'o', 'Coclé, insect bell'], barca: ['assets/d_barca.png', 637, 600, 'o', 'Enamel inkstand'], wagasa: ['assets/d_wagasa.png', 660, 660, 'o', ''], chochin: ['assets/d_chochin.png', 440, 760, 'o', ''], sensu: ['assets/d_sensu.png', 688, 430, 'o', ''], kaki: ['assets/d_kaki.png', 640, 620, 'o', ''], chawan: ['assets/d_chawan.png', 640, 620, 'o', ''], tsuru: ['assets/d_tsuru.png', 688, 620, 'o', ''], koi: ['assets/d_koi.png', 688, 640, 'o', ''], watch: ['assets/d_watch.png', 560, 760, 'o', ''], radio: ['assets/d_radio.png', 688, 520, 'o', ''], cassette: ['assets/d_cassette.png', 688, 440, 'o', ''], keyhole: ['assets/d_keyhole.png', 420, 760, 'o', ''], okiku: ['assets/d_okiku.png', 688, 720, 'p', 'Hokusai, 1831'], gion: ['assets/d_gion.png', 688, 520, 'p', 'Hiroshige, c. 1834'], flauta: ['assets/d_flauta.png', 688, 620, 'p', 'Yoshitoshi, c. 1883'], fong: ['assets/d_fong.png', 688, 760, 'p', 'Lai Fong, c. 1880'], goya: ['assets/d_goya.png', 688, 470, 'p', 'Goya, c. 1816'], alga: ['assets/d_alga.png', 688, 680, 'p', 'Anna Atkins, cyanotype'], noche: ['assets/d_noche.png', 688, 520, 'p', 'Stieglitz, 1898'], cubo: ['assets/d_cubo.png', 688, 460, 'p', 'Muybridge, motion'], ilsted: ['assets/d_ilsted.png', 688, 660, 'p', 'Ilsted, 1920'], destello: ['assets/d_destello.png', 688, 720, 'p', 'Redon, 1896'], redon: ['assets/d_redon.png', 688, 640, 'p', 'Redon, 1879'], atget: ['assets/d_atget.png', 688, 760, 'p', 'Atget, Paris'], colcha: ['assets/d_colcha.png', 688, 600, 'p', 'Quilt, New York'], mihrab: ['assets/d_mihrab.png', 688, 800, 'p', 'Mihrab, Isfahan'], niebla: ['assets/d_niebla.png', 688, 720, 'p', 'Li Shizhuo, 18th c.'], tinta: ['assets/d_tinta.png', 688, 560, 'p', 'Sesshu, splashed ink'], monte: ['assets/d_monte.png', 688, 780, 'p', 'Zhang Ning'], pez: ['assets/d_pez.png', 688, 420, 'p', 'Bada Shanren, 17th c.'], calaveras: ['assets/d_calaveras.png', 688, 300, 'p', 'Posada, c. 1900'], rostro: ['assets/d_rostro.png', 688, 740, 'p', 'Julia M. Cameron'], leon: ['assets/d_leon.png', 688, 470, 'p', 'Rousseau, 1897'], frasco: ['assets/d_frasco.png', 688, 800, 'p', 'Tiffany, glass'], seigaiha: ['assets/d_seigaiha.png', 688, 620, 'p', ''], moongate: ['assets/d_moongate.png', 688, 720, 'p', ''] }); }
   // old pictures in the public domain, as they are
   old() { return this.OL || (this.OL = { alga: ['assets/k_alga.webp', 'Anna Atkins, cyanotype'], anfora: ['assets/k_anfora.webp', 'Ixion Painter, 330 BC'], atget: ['assets/k_atget.webp', 'Atget, Paris'], colcha: ['assets/k_colcha.webp', 'Quilt, New York'], dague: ['assets/k_dague.webp', 'Daguerreotype, c. 1855'], flauta: ['assets/k_flauta.webp', 'Yoshitoshi, c. 1883'], fong: ['assets/k_fong.webp', 'Lai Fong, c. 1880'], frasco: ['assets/k_frasco.webp', 'Tiffany, glass'], gion: ['assets/k_gion.webp', 'Hiroshige, c. 1834'], hammer: ['assets/k_hammer.webp', 'Hammershøi, 1907'], ilsted: ['assets/k_ilsted.webp', 'Ilsted, 1920'], lalique: ['assets/k_lalique.webp', 'Lalique, glass'], leon: ['assets/k_leon.webp', 'Rousseau, 1897'], mihrab: ['assets/k_mihrab.webp', 'Mihrab, Isfahan'], monte: ['assets/k_monte.webp', 'Zhang Ning'], niebla: ['assets/k_niebla.webp', 'Li Shizhuo, 18th c.'], noche: ['assets/k_noche.webp', 'Stieglitz, 1898'], noh: ['assets/k_noh.webp', 'Noh mask, 16th c.'], okiku: ['assets/k_okiku.webp', 'Hokusai, 1831'], perro: ['assets/k_perro.webp', 'Netsuke, Japan'], redon: ['assets/k_redon.webp', 'Redon, 1879'], rostro: ['assets/k_rostro.webp', 'Julia M. Cameron'], sesshu: ['assets/k_sesshu.webp', 'Sesshu, splashed ink'], silla: ['assets/k_silla.webp', 'Hunzinger, c. 1869'], witte: ['assets/k_witte.webp', 'De Witte, interior'] }); }
+  // Rotation is stable for the whole day; the concrete photo key is stored on each leaf.
+  variant(key, D, off = [], salt = '') {
+    if (!key || !VARIANTS[key]) return key;
+    const all = VARIANTS[key], at = ((D + parseInt(this.name(key + salt), 36)) % all.length + all.length) % all.length;
+    for (let i = 0; i < all.length; i++) { const k = all[(at + i) % all.length]; if (!off.includes(k)) return k; }
+    return all[at];
+  }
+  visualVariant(key, l, D, off = [], salt = '') {
+    const k = this.variant(key, D, off, salt);
+    // The new choices for printed objects are real photographs, not synthetic prints.
+    // Preserve the wide frame when the chosen photograph is landscape.
+    if (PHOTO_PLATES[k] && k !== key) {
+      const a = PHOTO_PLATES[k];
+      return [k, l === 'lines' ? 'lines' : a[1] > a[2] ? 'plate' : 'photo'];
+    }
+    return [k, l];
+  }
   // which of them belong to each subject: prints | pictures
   goes(m, g, l, D, off) {
-    const M = {"chair":"|q_chair q_cafe2","stairs":"|q_stairs","window":"|q_window q_windowcover q_window2","cup":"chawan|q_cafe q_cupcover q_tablecover","door":"moongate keyhole|q_knob q_door","lamp":"chochin|q_lamp","rain":"wagasa|q_umbrella q_rain","wave":"seigaiha|","bottle":"frasco|","fog":"|q_lamp","wire":"|q_wire","road":"|q_rain q_wire","shade":"|q_window q_stairs","knob":"keyhole|q_knob","letter":"|q_letter","clock":"watch|","bird":"tsuru|","stone":"|","thread":"|q_thread","fruit":"kaki|","wind":"sensu|q_wind","paper":"|","mirror":"|q_windowcover","roof":"|q_rain q_wire","moon":"|","glass":"frasco|q_glass q_windowcover","shoe":"|","snow":"|","flower":"|","leaf":"|q_leaf","sun":"|q_window q_stairs"}, A = this.art(), q = (M[m] || '|').split('|'), P = (g === 2 && l !== 'word' ? 'cassette radio' : q[0]).split(' ').filter(Boolean), turn = (x) => { const y = x.filter((k) => k && !off.includes(k)); return y.length ? y[(D + this.name(m).length + m.charCodeAt(0)) % y.length] : null; };
+    const M = {"chair":"|q_chair q_cafe2","stairs":"|q_stairs","window":"|q_window q_windowcover q_window2","cup":"chawan|q_cafe q_cupcover q_tablecover","door":"moongate keyhole|q_knob q_door","lamp":"chochin|q_lamp","rain":"wagasa|q_umbrella q_rain","wave":"seigaiha|","bottle":"frasco|","fog":"|q_lamp","wire":"|q_wire","road":"|q_rain q_wire","shade":"|q_window q_stairs","knob":"keyhole|q_knob","letter":"|q_letter","clock":"watch|","bird":"tsuru|","stone":"|","thread":"|q_thread","fruit":"kaki|","wind":"sensu|q_wind","paper":"|","mirror":"|q_windowcover","roof":"|q_rain q_wire","moon":"|","glass":"frasco|q_glass q_windowcover","shoe":"|","snow":"|","flower":"|","leaf":"|q_leaf","sun":"|q_window q_stairs"}, A = this.art(), q = (M[m] || '|').split('|'), P = (g === 2 && l !== 'word' ? 'cassette radio' : q[0]).split(' ').filter(Boolean), turn = (x) => { const y = x.filter((k) => k && !off.includes(this.variant(k, D, off, m))); return y.length ? y[(D + this.name(m).length + m.charCodeAt(0)) % y.length] : null; };
     const o = turn(P.filter((k) => A[k][3] === 'o')), p = turn(P.filter((k) => A[k][3] === 'p')), k = turn(q[1].split(' '));
-    const T = { photo: [[k, 'photo'], [p, 'plate'], [o, 'object']], plate: [[k, 'photo'], [p, 'plate'], [o, 'object']], object: [[o, 'object'], [k, 'photo'], [p, 'plate']], date: [[p || o, 'date'], [k, 'photo']], lines: [[o, 'lines']] }[l]; return (T && T.find((x) => x[0])) || [null, { photo: 'print', plate: 'print', object: 'bare' }[l] || l];
+    const T = { photo: [[k, 'photo'], [p, 'plate'], [o, 'object']], plate: [[k, 'photo'], [p, 'plate'], [o, 'object']], object: [[o, 'object'], [k, 'photo'], [p, 'plate']], date: [[p || o, 'date'], [k, 'photo']], lines: [[o, 'lines']] }[l]; const selected = T && T.find((x) => x[0]); return selected ? this.visualVariant(selected[0], selected[1], D, off, m) : [null, { photo: 'print', plate: 'print', object: 'bare' }[l] || l];
   }
   // the same day always gives the same numbers
   dice(a, b) { let h = (a | 0) * 374761393 + (b | 0) * 668265263 | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }
@@ -29,7 +46,7 @@ export class Day extends DCLogic {
   // Shared layout selection for the live calendar and the review catalogue.
   dressLeaf(o, n, D, y, off = [], opening = false) {
     const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'object', 'numeral', 'plate'];
-    const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (opening) { l = o.ph ? 'photo' : ['photo','object','plate','date','numeral'][Math.abs(D) % 5]; } if (!opening && o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D };
+    const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (opening) { l = o.ph ? 'photo' : ['photo','object','plate','date','numeral'][Math.abs(D) % 5]; } if (!opening && o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } else if (ph !== '*') { ph = this.variant(ph, D, off, o.t); } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D };
   }
   // Only the first leaf of the full stack is its graphic cover; never change the prompt.
   visualOpening(L, D) {
@@ -84,13 +101,13 @@ export class Day extends DCLogic {
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 4) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 5) return s.deck;
     // A visual revision is not a new day: keep the prompts, IDs, order and progress.
     // Previously kept archive leaves remain their original prints.
-    if (s.deck && s.deck.D === D && [2,3].includes(s.deck.v)) {
+    if (s.deck && s.deck.D === D && [2,3,4].includes(s.deck.v)) {
       if (this.revisedFrom === s.deck) return this.revisedDeck;
       const used = [], bank = new Map(this.bank().map((o) => [o.t, o]));
-      const L = s.deck.v === 3 ? s.deck.L : s.deck.L.map((x) => {
+      const L = s.deck.v >= 3 ? s.deck.L : s.deck.L.map((x) => {
         if (x.D !== D || x.of || x.ph === '*' || FIELD[x.ph]) { used.push(x.ph || x.a); return x; }
         const o = bank.get(x.t);
         if (o && o.visual === 'type') return { ...x, l: 'type', ph: null, a: null };
@@ -101,13 +118,24 @@ export class Day extends DCLogic {
         used.push(key);
         return { ...x, l, ph: l === 'photo' ? key : null, a: l === 'photo' ? null : key };
       });
+      const kept = new Set((s.pages || []).map((p) => p.id)), off = [];
+      const refreshed = L.map((x) => {
+        if (x.D !== D || x.done || x.of || x.ph === '*' || kept.has(x.id)) { off.push(x.ph || x.a); return x; }
+        const key = x.ph || x.a;
+        if (!VARIANTS[key]) { off.push(key); return x; }
+        const [k, l] = this.visualVariant(key, x.l, D, off, x.t);
+        off.push(k);
+        if (k === key && l === x.l) return x;
+        return { ...x, l, ph: l === 'photo' ? k : null, a: l === 'photo' ? null : k };
+      });
       this.revisedFrom = s.deck;
-      return this.revisedDeck = { ...s.deck, v: 4, L: s.deck.n === 0 ? this.visualOpening(L, D) : L };
+      return this.revisedDeck = { ...s.deck, v: 5, L: s.deck.n === 0 ? this.visualOpening(refreshed, D) : refreshed };
     }
     if (this.made && this.made.D === D) return this.made;
     const L = this.pickDay(d, s.finds, s.seen || {});
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
-    return this.made = { D, v: 4, n: 0, L };
+    if (!this.live) for (let i=0, off=[]; i<L.length; i++) { const x=L[i], key=x.ph||x.a; if (VARIANTS[key]) { const [k,l]=this.visualVariant(key,x.l,D,off,x.t); L[i]={...x,l,ph:l==='photo'?k:null,a:l==='photo'?null:k}; } off.push(L[i].ph||L[i].a); }
+    return this.made = { D, v: 5, n: 0, L };
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {
