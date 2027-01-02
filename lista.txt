@@ -303,3 +303,24 @@ s-68|green pheasant Japan|common pheasant
 s-69|Petasites japonicus bud|ふきのとう
 s-70|frozen stream ice|ice on river stones
 s-71|hen eggs nest|hens farm
+free00|street corner building old city|flatiron building corner street
+free01|building columns shadow portico|arcade columns perspective
+free02|empty room window light|old room interior window
+free10|sunlight through window dark room|light beam street silhouette
+free11|feet walking street low angle|shoes pedestrians crossing
+free12|sunset rooftops silhouette|city sunset windows
+free20|old chairs row|letter boxes row
+free21|buttons collection|colourful buttons
+free22|old keys collection|antique keys
+free30|old door handle brass|door knob antique
+free31|old enamel street sign|worn sign wall
+free32|azulejo pattern tile wall|geometric tile pattern floor
+free40|ghost sign wall|painted advertisement faded brick
+free41|peeling paint door|layers peeling paint wall
+free42|archaeological excavation shards|pottery sherds
+free50|single tree street|lone tree bark
+free51|plant growing crack pavement|weed growing wall crack
+free52|pigeons window ledge|sparrow on roof
+free60|old coins hand|coins pile macro
+free61|red umbrella street|red bicycle wall
+free62|narrow alley stone|cobblestone lane old town
