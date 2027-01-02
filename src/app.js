@@ -1,15 +1,17 @@
 import { Companions } from './companions.js';
+import { WHO, TIMES, MINUTES, CITIES, cityAreas, hasCity, areaLabel, normalizeCity, locationMatch, recommend, savedPlans, legacyPlan, elapsed, upgradeWalk, createWalk, pauseWalk } from './explore.js';
 import { FAMILIES, INITIAL_FAMILIES, cleanFamily, familyKey, familyName, speciesIndex, drawerBox, drawerBottom } from './species.js';
 
 // Screens, state and gestures
 export class App extends Companions {
   constructor(p) {
     super(p);
-    this.state = { v: null, deck: null, seen: {}, pages: [], ask: null, P: null, pull: 0, fall: 0, torn: -1, a: 0, blur: 0, turning: false, time: 2, rx: null, city: 'Shanghai', draft: '', sheet: null, tk: 0, saved: {}, col: 'Chairs', opening: null, dense: false, item: 'mimbre', notes: true, pet: true, say: null, kind: 'luna', ra: 0, film: 0, gr: 1, zm: 0, finds: [], walks: [], walk: null, mode: 0, sc: 0, cx: .5, cy: .5, own: null, shut: false, rec: null, loud: false, play: null, shot: null, lab: null, familyPicker: false, familyQuery: '', note: '', tab: 'time', q: null, echo: null, zo: 0, ed: 0, open: null, place: 'Shanghai', pg: 0, wi: 0, samples: true, cam: null, front: false, mic: null, warn: null, gone: false, H: 844 };
-    this.live = !!p.live; if (this.live) { this.state.H = p.h || 844; Object.assign(this.state, p.saved || {}); this.state.samples = false; this.state.ra = -30 * this.state.film; this.away = (e) => { if (document.visibilityState !== 'visible') { this.eyeShut(); this.keepNow(); } else this.newDay(); }; }
+    this.state = { v: null, deck: null, seen: {}, pages: [], ask: null, P: null, pull: 0, fall: 0, torn: -1, a: 0, blur: 0, turning: false, time: 2, rx: null, city: 'Hangzhou', area: 'all', exploreVersion: 1, position: null, locateStatus: '', draft: '', ticket: null, ticketFrom: '', walkTick: 0, sheet: null, tk: 0, saved: {}, col: 'Chairs', opening: null, dense: false, item: 'mimbre', notes: true, pet: true, say: null, kind: 'luna', ra: 0, film: 0, gr: 1, zm: 0, finds: [], walks: [], walk: null, mode: 0, sc: 0, cx: .5, cy: .5, own: null, shut: false, rec: null, loud: false, play: null, shot: null, lab: null, familyPicker: false, familyQuery: '', note: '', tab: 'time', q: null, echo: null, zo: 0, ed: 0, open: null, place: 'Shanghai', pg: 0, wi: 0, samples: true, cam: null, front: false, mic: null, warn: null, gone: false, H: 844 };
+    this.live = !!p.live; if (this.live) { this.state.H = p.h || 844; Object.assign(this.state, p.saved || {}); this.state.samples = false; if (!p.saved?.exploreVersion && (!p.saved?.city || p.saved.city === 'Shanghai')) { this.state.city = 'Hangzhou'; this.state.area = 'all'; } this.state.exploreVersion = 1; this.state.city = normalizeCity(this.state.city); this.state.position = null; this.state.walk = upgradeWalk(this.state.walk); this.state.ra = -30 * this.state.film; this.away = (e) => { if (document.visibilityState !== 'visible') { this.eyeShut(); this.keepNow(); } else this.newDay(); }; }
     this.vidRef = (el) => { this.vid = el; if (!el && this.eye) this.eyeShut(); };
     const st = this.props.start;
-    if (st === 'walk') this.state.walk = { tk: 0, wi: 0, t: 724, ids: ['lilong', 'porton'], clue: 0, off: false };
+    if (st === 'walk' && !this.live) this.state.walk = upgradeWalk({ tk: 0, wi: 0, t: 724, ids: ['lilong', 'porton'], clue: 0, off: false });
+    if (st === 'walk' && this.live && !this.state.walk) this.state.v = 'dial';
     if (st === 'print') this.state.shot = { kind: 'photo', src: 'assets/rojas.webp', img: 'assets/rojas.webp', cx: .5, cy: .5, tags: [], title: '' };
     if (st === 'capture') { this.state.film = 3; this.state.ra = -3 * 30; }
     this.vcRef = (el) => { this.vc = el; this.ck = null; }; this.reRef = (el) => { this.re = el; this.tk = null; this.ti = 0; };
@@ -23,7 +25,7 @@ export class App extends Companions {
     if (this.live) { document.addEventListener('visibilitychange', this.away); this.props.keep.sized = (h) => { if (h !== this.state.H) this.setState({ H: h }); }; }
     this.newDay(); this.petInit(); this.civ = setInterval(() => this.camStep(), 30);
     if (this.props.start === 'print' || (this.state.shot && !this.state.shot.film)) { const go = () => { if (!this.ci || !this.ci.im) { this.camLoad('assets/rojas.webp'); this.ptm = setTimeout(go, 80); return; } const c = document.createElement('canvas'); this.state.cx = .5; this.state.cy = .5; if (this.state.shot && this.camFilm(c, 4, 688, 660, 2, 0)) this.setState({ shot: { ...this.state.shot, img: c.toDataURL('image/png'), film: 'Ink' } }); }; go(); }
-    this.iv = setInterval(() => { const w = this.state.walk; if (w && !w.off) { if (this.view() === 'walk') this.setState({ walk: { ...w, t: w.t + 1 } }); else w.t++; } }, 1000);
+    this.iv = setInterval(() => { const w = this.state.walk; if (w && !w.off && this.view() === 'walk') this.setState({ walkTick: elapsed(w) }); }, 1000);
   }
   componentWillUnmount() { if (this.live) { document.removeEventListener('visibilitychange', this.away); this.eyeShut(); } clearInterval(this.iv); clearInterval(this.civ); clearTimeout(this.ptm); clearInterval(this.ri); this.hush(); cancelAnimationFrame(this.petRaf); cancelAnimationFrame(this.raf); clearTimeout(this.to); clearTimeout(this.ts); clearTimeout(this.ts2); }
   // ink trace for sounds: one pen line, wrapped over several rows
@@ -82,7 +84,7 @@ export class App extends Companions {
       lilong: { tm: '11:36', t: 'An opening between houses', p: 'Shanghai', d: '30.12.2026', n: 'A quiet moment between buildings.', img: 'assets/lilong.webp', f: [['Material', 'Brick'], ['Setting', 'Lane']], m: [[250, 150, 110, 44, 'red brick']] },
       taza: { tm: '08:15', t: 'The morning cup', p: 'No place recorded', d: '31.12.2026', n: 'The cup is empty. The camera is ready.', img: 'assets/r2_i11b.webp', f: [['Colour', 'White ceramic'], ['Surface', 'Wood']], m: [] }
     };
-    s.finds.forEach((f) => { IT[f.id] = { t: f.title || { photo: 'Untitled', frame: 'A video', sound: 'A sound', note: 'A note' }[f.kind], tm: f.tm, p: f.p, d: f.d || TD, seed: f.seed, sec: f.sec, n: f.text || '', img: f.img, kind: f.kind, track: f.track, src: f.src, reel: f.reel, video: f.video, z: f.z, f: [['Kept', (!f.d || f.d === TD ? 'Today' : brief(f.d)) + ', ' + f.tm]].concat(f.film && f.film !== 'Clear' ? [['Film', f.film]] : []).concat(f.walk ? [['Found on', f.walk]] : []).concat(f.ask ? [['Today asked', f.ask]] : []), m: [] }; });
+    s.finds.forEach((f) => { IT[f.id] = { t: f.title || { photo: 'Untitled', frame: 'A video', sound: 'A sound', note: 'A note' }[f.kind], tm: f.tm, p: f.p, d: f.d || TD, seed: f.seed, sec: f.sec, n: f.text || '', img: f.img, kind: f.kind, track: f.track, src: f.src, reel: f.reel, video: f.video, z: f.z, f: [['Kept', (!f.d || f.d === TD ? 'Today' : brief(f.d)) + ', ' + f.tm]].concat(f.film && f.film !== 'Clear' ? [['Film', f.film]] : []).concat(f.walk ? [['Found on', f.walk]].concat(f.walkCity?[['City',f.walkCity]]:[]).concat(f.walkPlace?[['Place',f.walkPlace]]:[]) : []).concat(f.ask ? [['Today asked', f.ask]] : []), m: [] }; });
     const samples = { Chairs: ['mimbre', 'rojas', 'mesa'], Tables: ['mesa', 'terraza'], Doorways: ['porton', 'lilong'], Windows: ['lilong'], Cups: ['taza'] };
     const SM = ['mimbre', 'rojas', 'mesa', 'terraza', 'porton', 'lilong', 'taza'], ok = (id) => s.samples || !SM.includes(id);
     const MEM = speciesIndex(s.finds, s.samples ? samples : {}), families = Object.keys(MEM);
@@ -129,37 +131,48 @@ export class App extends Companions {
     });
 
     // Explore
-    const WHO = [['The Architect', 'Materials, and how they meet.'], ['The Filmmaker', 'Light, movement, where a frame begins.'], ['The Collector', 'Variations. The odd one out.'], ['The Designer', 'Shapes that solve something.'], ['The Archaeologist', 'Traces of whoever was here before.'], ['The Naturalist', 'Plants, patterns, small lives.'], ['The Wanderer', 'Whatever you were not looking for.']];
     const VIEW = Array.from({ length: 7 }, (_, i) => 'assets/q_view' + (i + 1) + '.png');
     const ST = 360 / 7, pos = -s.a / ST, wi = ((Math.round(pos) % 7) + 7) % 7;
-    const TIMES = ['5 min', '15 min', '30 min', '1 hour', 'Open'];
     const rx = s.rx === null ? -s.time * 100 : s.rx;
     const snap = (to) => { const from = this.state.a; this.ease(240, (q) => set({ a: from + (to - from) * q, blur: 0 }), () => { set({ turning: false, wi: ((Math.round(-to / ST) % 7) + 7) % 7 }); this.petEvent('still'); }); };
     const ang = (e) => { const r = e.currentTarget.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2) * 180 / Math.PI; };
-    const TASK = [
-      ['Count the ways this brick has been repaired.', 'Look at how the gate is fixed to the wall.', 'See how chairs are packed around one table.'],
-      ['Wait until someone crosses the lane.', 'Frame the light at the far end.', 'Film one reflection in the glass.'],
-      ['Collect five different balconies.', 'Collect locks, hinges, bolts.', 'Find two chairs that do not match.'],
-      ['Find one sign made by hand.', 'Draw the pattern of the bars.', 'Work out why the chair back is pierced.'],
-      ['Find a repair older than you.', 'Look for a number nobody uses.', 'Look for the most worn seat.'],
-      ['Notice what grows without a pot.', 'Look for moss. Follow it.', 'Find out where the tree gets its light.'],
-      ['Turn around at the third doorway.', 'Go in until you hear something.', 'Sit where you would not usually sit.']
-    ];
-    const T = [
-      { no: '018', name: 'Brick lane houses', local: '里弄', area: 'Shanghai', kind: 'Lane', img: 'assets/lilong.webp', alt: 'Brick houses on both sides of a planted lane', c: '#173CAD', ink: '#F6F4EC', cut: 'polygon(0 0,100% 0,100% 84%,0 100%)', bar: 'polygon(0 88%,100% 72%,100% 78%,0 94%)', bc: '#C3CE79', access: 'People live here. Access not confirmed.', three: ['Where old brick meets new brick.', 'What hangs between the windows.', 'How wide the lane is, in steps.'] },
-      { no: '019', name: 'Huangjiaque Road alley', local: '黄家阙路', area: 'Shanghai', kind: 'Alley', img: 'assets/porton.webp', alt: 'A dark alley past an open barred gate', c: '#761D29', ink: '#F6F4EC', cut: 'polygon(0 0,100% 0,100% 100%,0 84%)', bar: 'polygon(0 72%,100% 88%,100% 94%,0 78%)', bc: '#EFEDE4', access: 'Not confirmed. Check before you go.', three: ['The line where the light stops.', 'The gate, and who leaves it open.', 'The ground. It has been patched.'] },
-      { no: '020', name: 'A table by a window', local: '窓辺', area: 'Anywhere', kind: 'Café', img: 'assets/mesa.webp', alt: 'Dark café chairs beside tall windows', c: '#C3CE79', ink: '#171815', cut: 'polygon(0 0,100% 0,100% 84%,0 100%)', bar: 'polygon(0 88%,100% 72%,100% 78%,0 94%)', bc: '#173CAD', access: 'Any café will do.', three: ['Who sits facing the street.', 'The distance between chairs.', 'What the glass reflects.'] }
-    ].map((t, i) => {
-      const on = !!s.saved[i];
-      return { ...t, task: TASK[wi][i], saved: on, on: on ? 'true' : 'false', saveText: on ? 'Ticket saved' : 'Save ticket', aria: 'View ' + t.name,
-        save: () => { set({ saved: { ...s.saved, [i]: !on } }); if (!on) self.petEvent('save'); }, open: () => set({ tk: i, v: 'place' }),
-        shell: 'flex:none;scroll-snap-align:center;width:322px;height:588px;filter:drop-shadow(0 1px 1px rgba(23,24,21,.25)) drop-shadow(0 8px 12px rgba(23,24,21,.14))',
-        style: 'position:relative;width:322px;height:588px;background:linear-gradient(' + t.c + ' 446px,#F6F4EC 446px);color:' + t.ink + ';-webkit-mask:radial-gradient(circle at 0 446px,transparent 9px,#000 9.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 446px,transparent 9px,#000 9.5px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 446px,transparent 9px,#000 9.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 446px,transparent 9px,#000 9.5px) 100% 0/51% 100% no-repeat',
-        pic: 'position:absolute;left:0;top:44px;width:322px;height:308px;object-fit:cover;clip-path:' + t.cut,
-        back: 'position:absolute;left:0;top:44px;width:322px;height:308px;clip-path:' + t.bar.replace(/(\d+)%(?=[,)])/g, (q, n) => (+n + 8) + '%') + ';background:' + t.bc,
-        perf: 'position:absolute;left:14px;right:14px;top:445px;height:2px;background:repeating-linear-gradient(90deg,#171815 0 4px,transparent 4px 9px);opacity:.55' };
-    });
-    const tk = T[s.tk];
+    const position = s.position && Date.now() - s.position.at < 900000 ? s.position : null;
+    const plans = recommend({city:s.city, area:s.area, wi, time:s.time, position, history:s.walks});
+    const saved = savedPlans(s.saved,wi,s.time);
+    const rememberTicket = (plan, key) => {
+      const next = {...this.state.saved};
+      if (next[key]) delete next[key]; else { next[key] = plan; this.petEvent('save'); }
+      set({saved:next});
+    };
+    const present = (t, key=t.planId, origin='tickets') => {
+      const on = !!s.saved[key], green = t.c === '#C3CE79', ink = green ? '#171815' : '#F6F4EC';
+      const cut = 'polygon(0 0,100% 0,100% 84%,0 100%)';
+      return {...t,key,ink, saved:on, on:on?'true':'false', saveText:on?'Ticket saved':'Save ticket', aria:'View '+t.name,
+        save:()=>rememberTicket(t,key), open:()=>set({ticket:{plan:t,key},ticketFrom:origin,v:'place'}),
+        shell:'flex:none;scroll-snap-align:center;width:322px;height:588px;filter:drop-shadow(0 1px 1px rgba(23,24,21,.25)) drop-shadow(0 8px 12px rgba(23,24,21,.14))',
+        style:'position:relative;width:322px;height:588px;background:linear-gradient('+t.c+' 446px,#F6F4EC 446px);color:'+ink+';-webkit-mask:radial-gradient(circle at 0 446px,transparent 9px,#000 9.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 446px,transparent 9px,#000 9.5px) 100% 0/51% 100% no-repeat;mask:radial-gradient(circle at 0 446px,transparent 9px,#000 9.5px) 0 0/51% 100% no-repeat,radial-gradient(circle at 100% 446px,transparent 9px,#000 9.5px) 100% 0/51% 100% no-repeat',
+        pic:'position:absolute;left:0;top:44px;width:322px;height:308px;object-fit:cover;clip-path:'+cut,
+        back:'position:absolute;left:0;top:44px;width:322px;height:308px;clip-path:polygon(0 88%,100% 72%,100% 78%,0 94%);background:'+(green?'#173CAD':'#C3CE79'),
+        titleStyle:'position:absolute;left:18px;right:18px;bottom:17px;font:400 '+(t.name.length>20?28:t.name.length>15?32:36)+'px/1.05 var(--serif);letter-spacing:-1.2px',
+        perf:'position:absolute;left:14px;right:14px;top:445px;height:2px;background:repeating-linear-gradient(90deg,#171815 0 4px,transparent 4px 9px);opacity:.55'};
+    };
+    const T = plans.map(p=>present(p)), selected = s.ticket?.plan || plans[0], tk = present(selected,s.ticket?.key||selected.planId,s.ticketFrom||'tickets');
+    const openCity = () => set({sheet:'city',draft:s.city,locateStatus:''});
+    const chooseArea = (area) => {this.geoSeq=(this.geoSeq||0)+1;set({area,position:null,sheet:null,draft:s.city,ticket:null,locateStatus:''});};
+    const chooseGuide = city => {this.geoSeq=(this.geoSeq||0)+1;set({city,area:city===s.city?s.area:'all',draft:city,position:null,ticket:null,locateStatus:''});};
+    const chooseCity = () => { const text=s.draft.split(',').map(x=>x.trim()), c=normalizeCity(text[0]||s.city), query=(text[1]||'').toLowerCase();
+      const match = cityAreas(c).find(([id,label])=>query&&(id===query||label.toLowerCase().includes(query)));
+      this.geoSeq=(this.geoSeq||0)+1;set({city:c,area:match?.[0]||(c===s.city?s.area:'all'),position:null,sheet:null,ticket:null,locateStatus:''}); };
+    const locate = () => {
+      if (!globalThis.navigator?.geolocation) {set({locateStatus:'Location is unavailable. Choose an area instead.'});return;}
+      const seq=this.geoSeq=(this.geoSeq||0)+1;set({locateStatus:'Finding your approximate area…'});
+      navigator.geolocation.getCurrentPosition((p)=>{
+        if(seq!==this.geoSeq)return;
+        const position={lat:p.coords.latitude,lon:p.coords.longitude,accuracy:p.coords.accuracy,at:Date.now()}, match=locationMatch(position);
+        if(!match){set({locateStatus:'Not near a supported area, or location is imprecise. Choose your area or a free walk.',position:null});return;}
+        set({city:match.city,area:match.area,position,sheet:null,draft:match.city,locateStatus:'',ticket:null});
+      },()=>{if(seq===this.geoSeq)set({locateStatus:'Could not find your area. You can choose it manually.',position:null});},{enableHighAccuracy:false,timeout:10000,maximumAge:120000});
+    };
 
     // Species
     const box = Object.fromEntries(families.map((c, i) => [c, drawerBox(i)])), cabinetEnd = drawerBottom(families.length);
@@ -230,7 +243,7 @@ export class App extends Companions {
     const newFamily = query && !exactFamily && Array.from(query).length <= 30 ? query.charAt(0).toLocaleUpperCase() + query.slice(1) : '';
     const chooseFamily = (n) => { if (sh.tags.some((q) => familyKey(q.n) === familyKey(n))) set({ familyPicker: false, familyQuery: '' }); else stick(n); };
     const canTag = sh.kind === 'photo' || sh.kind === 'frame';
-    const keep = () => { const w = s.walk, id = 'n' + (live ? Date.now().toString(36) : s.finds.length + 1); if (live && navigator.storage && navigator.storage.persist) navigator.storage.persist(); this.mind.shots++; const f = { ...sh, id, title: sh.title.trim(), d: TD, at: Date.now(), tm: clockNow(), p: w ? T[w.tk].name : s.city, walk: w ? 'Detour ' + T[w.tk].no : null, ...(ask ? { ask: ask.t } : {}) }; const mark = (L) => L.id === (ask && ask.id) ? { ...L, done: f.tm } : L, o = { ...(ask ? { ask: null, deck: { ...dk, L: dk.L.map(mark) }, pages: s.pages.map(mark) } : {}), finds: s.finds.concat([f]), shot: null }; if (w) o.walk = { ...w, ids: w.ids.concat([id]) }; set(o); if (w) { go('walk')(); setTimeout(() => this.petEvent('save'), 300); } else { set({ tab: 'time' }); go('archive')(); } };
+    const keep = () => { const w = s.walk, id = 'n' + (live ? Date.now().toString(36) : s.finds.length + 1); if (live && navigator.storage && navigator.storage.persist) navigator.storage.persist(); this.mind.shots++; const f = { ...sh, id, title: sh.title.trim(), d: TD, at: Date.now(), tm: clockNow(), p: w ? (w.plan.real ? w.plan.name : w.plan.city) : s.city, walk: w ? 'Detour ' + w.plan.no : null, ...(w ? {walkId:w.id,walkCity:w.plan.city,walkPlace:w.plan.name}:{}), ...(ask ? { ask: ask.t } : {}) }; const mark = (L) => L.id === (ask && ask.id) ? { ...L, done: f.tm } : L, o = { ...(ask ? { ask: null, deck: { ...dk, L: dk.L.map(mark) }, pages: s.pages.map(mark) } : {}), finds: s.finds.concat([f]), shot: null }; if (w) o.walk = { ...w, ids: w.ids.concat([id]) }; set(o); if (w) { go('walk')(); setTimeout(() => this.petEvent('save'), 300); } else { set({ tab: 'time' }); go('archive')(); } };
 
     // Archive
     const openEcho = (id) => (e) => { const r = e.currentTarget.getBoundingClientRect(), q = k(e); this.hush(); this.from = [(r.left - q.l) / q.z, (r.top - q.t) / q.z, r.width / q.z, r.height / q.z]; set({ echo: id, zo: 0, ed: 0, play: null, say: null }); this.ease(340, (x) => set({ zo: x })); };
@@ -246,19 +259,20 @@ export class App extends Companions {
       { no: '017', c: '#173CAD', name: 'Once around the terrace', who: 'The Collector', min: 35, d: '1 Jan', ids: ['mimbre', 'terraza'] },
       { no: '016', c: '#761D29', name: 'A walk through the old streets', who: 'The Archaeologist', min: 42, d: '30 Dec', ids: ['lilong', 'porton'] }]);
     const PL = { Shanghai: [322, 236, 'porton', 64, 78, -12, -112], Belgium: [176, 128, 'mimbre', 58, 74, -66, -98], Toronto: [66, 176, 'rojas', 72, 62, -34, 30] };
-    const inPlace = (p) => Object.keys(IT).filter((id) => ok(id) && IT[id].img && (IT[id].p === p || (p === 'Shanghai' && IT[id].p === T[0].name) || (p === 'Shanghai' && IT[id].p === T[1].name)));
+    const inPlace = (p) => Object.keys(IT).filter((id) => ok(id) && IT[id].img && (IT[id].p === p || (p === 'Shanghai' && ['Brick lane houses','Huangjiaque Road alley'].includes(IT[id].p))));
     const qq = (s.q || '').trim().toLowerCase(), hits = !qq ? [] : Object.keys(IT).filter((id) => { const o = IT[id]; return ok(id) && [o.t, o.p, o.n, o.d].concat(o.f.map((x) => x.join(' ')), Object.keys(MEM).filter((c) => MEM[c].includes(id))).join(' ').toLowerCase().includes(qq); });
     const day4 = (d, y, c) => { const t = day(d); return [two(t.getDate()), DAY[t.getDay()], MON[t.getMonth()] + ' ' + t.getFullYear(), y, c]; };
     const eid = s.echo || 'mimbre', eo = IT[eid] || IT.mimbre, ei = SEQ.indexOf(eid), R0 = this.from || [23, 70, 344, 470], R1 = [23, 66, 344, 470 - less], zo = s.zo, EB = R0.map((a, i) => a + (R1[i] - a) * zo), ew = WV(eid);
     const step = (d) => { const n = SEQ[ei + d]; if (!n) return set({ ed: 0, ex: 0 }); this.hush(); this.from = [d > 0 ? 390 : -344, 66, 344, 470 - less]; set({ echo: n, zo: 0, ex: 0, ed: 0, play: null }); this.ease(260, (x) => set({ zo: x })); };
     this.frTrack = v === 'print' ? sh.track : s.echo ? eo.track : null; const fo = v === 'print' ? sh : eo; this.frReel = fo.reel && fo.reel.length > 2 ? fo.reel : null;
     const PG = 5, pgs = (i) => 'position:absolute;inset:0;overflow:hidden;background:#F6F4EC;transform-origin:0 50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:inset 9px 0 12px -9px rgba(23,24,21,.35),0 0 0 1px #CFCBBD;transition:transform .55s cubic-bezier(.45,.05,.3,1);z-index:' + (10 - i) + ';transform:rotateY(' + (i < s.pg ? -178 : 0) + 'deg)';
-    const w = s.walk, mm = w ? Math.floor(w.t / 60) : 0, clues = w ? [TASK[w.wi][w.tk]].concat(T[w.tk].three.map((x) => x)) : [''];
+    const w = s.walk, seconds = elapsed(w), mm = Math.floor(seconds/60), clues = w?.plan?.three?.length ? w.plan.three : [''];
+    const saveWalk = () => { const w=this.state.walk; if(!w)return; const sec=elapsed(w),t=w.plan; set({walk:null,sheet:null,tab:'walks',open:0,walks:[{id:w.id,no:t.no,c:t.c==='#C3CE79'?'#171815':t.c,name:t.real?'A walk to '+t.name:t.name,who:t.who,endedAt:Date.now(),min:Math.floor(sec/60),sec,d:brief(TD),ids:w.ids.slice(),plan:t}].concat(this.state.walks)});go('archive')();setTimeout(()=>this.petEvent('save'),400); };
     const thumb = (id) => ({ img: IT[id] && IT[id].img, has: !!(IT[id] && IT[id].img), none: !(IT[id] && IT[id].img), t: IT[id] ? IT[id].t : '', kind: IT[id] && IT[id].kind === 'note' ? 'note' : 'sound', open: openEcho(id) });
     const tb = (on) => 'height:44px;font-size:15px;' + (on ? 'text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px;' : 'color:#55564E;');
     const MORE = {
       vCapture: v === 'capture', vPrint: v === 'print', vArchive: v === 'archive', vWalk: v === 'walk' && !!w, vPets: v === 'pets',
-      num, capWhere: w ? 'Detour ' + T[w.tk].no : s.city, isPhoto: photoish, isSound: s.mode === 2, isNote: s.mode === 3,
+      num, capWhere: w ? 'Detour ' + w.plan.no : s.city, isPhoto: photoish, isSound: s.mode === 2, isNote: s.mode === 3,
       vfRef: this.vfRef, src, sceneAlt: s.own ? 'Your photo' : 'Sample view: ' + SC[s.sc][1], vfPic: 'position:absolute;inset:0;width:344px;height:330px;object-fit:cover;' + cropped(s.cx, s.cy, this.near()), shut: s.shut, sceneTag: s.own ? 'your photo' : live && s.cam === 'no' ? 'Open the camera' : 'sample view', tagOn: !on && !(live && !s.own && s.cam !== 'no'), tagTap: () => { if (live && s.cam === 'no') set({ cam: null }); }, eyeHas: live && !s.own, vidRef: this.vidRef, vidStyle: 'position:absolute;inset:0;width:344px;height:330px;object-fit:cover;background:#171815;transition:opacity .25s;opacity:' + (on ? 1 : 0) + ';transform:scale(' + (s.front ? -1 : 1) * this.near() + ',' + this.near() + ')', micTag: !live ? 'sample sound' : s.mic === 'no' ? 'Kiri cannot hear. Allow the microphone.' : rec ? 'listening' : 'up to 30 seconds',
       vDown: (e) => { if (on) return; grab(e); this.vq = { x: e.clientX, y: e.clientY, cx: s.cx, cy: s.cy, z: k(e).z }; },
       vMove: (e) => { const q = this.vq; if (!q) return; const im = this.vf, kk = im && im.naturalWidth ? Math.max(344 / im.naturalWidth, 330 / im.naturalHeight) : 1, ow = im && im.naturalWidth ? im.naturalWidth * kk * this.near() - 344 : 200, oh = im && im.naturalWidth ? im.naturalHeight * kk * this.near() - 330 : 200; if (!rec) this.petEvent('aside'); set({ cx: Math.max(0, Math.min(1, q.cx - (e.clientX - q.x) / q.z / Math.max(30, ow))), cy: Math.max(0, Math.min(1, q.cy - (e.clientY - q.y) / q.z / Math.max(30, oh))) }); },
@@ -279,7 +293,7 @@ export class App extends Companions {
       shootAt: 'position:absolute;left:145px;top:' + (photoish ? 589 : 608) + 'px;width:100px;height:100px;border-radius:50%;background:repeating-conic-gradient(#0E0F0D 0 3deg,#34352F 3deg 6deg)', isPen: s.mode > 1, ...this.dots(),
       note: s.note, typeNote: (e) => set({ note: e.target.value.slice(0, 160) }), noteRef: (el) => { this.noteEl = el; },
 
-      prPhoto: sh.kind === 'photo', prFrame: sh.kind === 'frame' && !sh.video, prVideo: !!sh.video, prVid: v === 'print' ? this.reelUrl(sh.video) : null, cineRef: this.cineRef, loudFlip: () => { const el = this.cineEl; if (el) { el.muted = s.loud; if (!s.loud) el.play().catch(() => {}); } set({ loud: !s.loud }); }, still: (e) => e.stopPropagation(), loudT: s.loud ? 'Sound on' : 'Sound off', forLeaf: !!ask, prSound: sh.kind === 'sound', prNote: sh.kind === 'note', prImg: sh.img, prRaw: 'display:block;width:270px;height:259px;object-fit:cover;' + (sh.img === sh.src ? cropped(sh.cx || .5, sh.cy || .4, sh.z) : ''), prSrc: sh.src, prFr: 'display:block;width:270px;height:259px;object-fit:cover;' + (this.frReel ? '' : cropped(sh.cx || .5, sh.cy || .5, sh.z)), frRef: this.frRef, prText: sh.text, prWave: this.wave(sh.seed || 2, sh.n || 0, 86, 246, 30, 14), prCap: num + '  ' + (sh.film && sh.film !== 'Clear' ? sh.film + ', ' : '') + (w ? 'Detour ' + T[w.tk].no : s.city) + ', ' + brief(TD) + (sh.kind === 'sound' || sh.video ? ', 0:' + pad(sh.sec).slice(-2) : ''),
+      prPhoto: sh.kind === 'photo', prFrame: sh.kind === 'frame' && !sh.video, prVideo: !!sh.video, prVid: v === 'print' ? this.reelUrl(sh.video) : null, cineRef: this.cineRef, loudFlip: () => { const el = this.cineEl; if (el) { el.muted = s.loud; if (!s.loud) el.play().catch(() => {}); } set({ loud: !s.loud }); }, still: (e) => e.stopPropagation(), loudT: s.loud ? 'Sound on' : 'Sound off', forLeaf: !!ask, prSound: sh.kind === 'sound', prNote: sh.kind === 'note', prImg: sh.img, prRaw: 'display:block;width:270px;height:259px;object-fit:cover;' + (sh.img === sh.src ? cropped(sh.cx || .5, sh.cy || .4, sh.z) : ''), prSrc: sh.src, prFr: 'display:block;width:270px;height:259px;object-fit:cover;' + (this.frReel ? '' : cropped(sh.cx || .5, sh.cy || .5, sh.z)), frRef: this.frRef, prText: sh.text, prWave: this.wave(sh.seed || 2, sh.n || 0, 86, 246, 30, 14), prCap: num + '  ' + (sh.film && sh.film !== 'Clear' ? sh.film + ', ' : '') + (w ? 'Detour ' + w.plan.no : s.city) + ', ' + brief(TD) + (sh.kind === 'sound' || sh.video ? ', 0:' + pad(sh.sec).slice(-2) : ''),
       canTag, title: sh.title, typeTitle: (e) => set({ shot: { ...sh, title: e.target.value.slice(0, 40) } }), retake: go('capture'), keep,
       tagHint: sh.tags.length ? sh.tags.length + (sh.tags.length === 1 ? ' label' : ' labels') + ' · tap a label to peel it off.' : 'Drag or tap a label to classify the thing.',
       familyPicker: s.familyPicker, familyQuery: s.familyQuery || '', openFamilies: () => set({ familyPicker: true, familyQuery: '', lab: null }), closeFamilies: () => set({ familyPicker: false, familyQuery: '' }),
@@ -304,8 +318,8 @@ export class App extends Companions {
       cards: D2.concat(!s.samples ? [] : [card('rojas', 184, y1 + 24, 206, 176), card('mimbre', 0, y1 + 182, 176, 296), card('terraza', 196, y1 + 300, 150, 138), card('mesa', 0, y2 + 178, 390, 216), card('taza', 244, y2 + 20, 123, 123), card('porton', 23, y3 + 180, 206, 286), card('lilong', 241, y3 + 52, 149, 190)]),
       sndStyle: 'position:absolute;left:23px;top:' + (y1 + 520) + 'px;width:344px;height:70px', sndD: this.wave(1.3, 172, 172, 282, 54, 24), sndClip: 'position:absolute;left:62px;top:0;height:54px;overflow:hidden;width:' + (s.play && s.play.id === 'snd' ? s.play.k * 282 : 0) + 'px', sndGo: () => this.listen('snd', 12), sndIcon: s.play && s.play.id === 'snd' ? 'M8 6V22M18 6V22' : 'M8 5L22 14L8 23Z', sndName: s.play && s.play.id === 'snd' ? 'Pause' : 'Play the terrace',
       quote: 'position:absolute;left:23px;top:' + (y2 + 422) + 'px;width:330px;font:italic 27px/1.15 var(--serif);letter-spacing:-.8px', stub: 'position:absolute;left:241px;top:' + (y3 + 282) + 'px;width:126px', toWalk16: () => set({ tab: 'walks', open: WALKS.length - 1 }), arcEnd: 'position:absolute;left:0;top:' + (s.samples ? y3 + 510 : y1 + 40) + 'px;width:1px;height:1px',
-      noWalks: WALKS.length === 0 && !Object.values(s.saved).some(Boolean), walks: WALKS.map((x, i) => ({ ...x, meta: x.who + ', ' + x.min + ' min', on: s.open === i, exp: s.open === i ? 'true' : 'false', go: () => { set({ open: s.open === i ? null : i }); if (s.open !== i) this.petEvent('glance', [195, 300 + i * 130, 'happy']); }, left: 'position:relative;width:96px;height:118px;box-sizing:border-box;padding:12px 0 0 12px;background:' + x.c + ';color:#F6F4EC', ph: x.ids.map(thumb), bare: !x.ids.length, cnt: x.ids.length + (x.ids.length === 1 ? ' find' : ' finds') })),
-      waiting: T.map((t, i) => ({ ...t, i })).filter((t) => s.saved[t.i]).map((t) => ({ no: t.no, name: t.name, go: () => set({ tk: t.i, v: 'place' }) })), hasWaiting: Object.values(s.saved).some(Boolean),
+      noWalks: WALKS.length === 0 && !Object.values(s.saved).some(Boolean), walks: WALKS.map((x, i) => ({ ...x, meta: x.who + ', ' + (Number.isFinite(x.sec)&&x.sec<60 ? x.sec+' s' : x.min+' min'), on: s.open === i, exp: s.open === i ? 'true' : 'false', go: () => { set({ open: s.open === i ? null : i }); if (s.open !== i) this.petEvent('glance', [195, 300 + i * 130, 'happy']); }, left: 'position:relative;width:96px;height:118px;box-sizing:border-box;padding:12px 0 0 12px;background:' + x.c + ';color:#F6F4EC', ph: x.ids.map(thumb), bare: !x.ids.length, cnt: x.ids.length + (x.ids.length === 1 ? ' find' : ' finds') })),
+      waiting:saved.map(({plan,key})=>({no:plan.no,name:plan.name,go:()=>set({ticket:{plan,key},ticketFrom:'archive',v:'place'})})), hasWaiting:saved.length>0,
       pins: Object.keys(PL).map((p) => { const a = PL[p], on = s.place === p; return { p, img: IT[a[2]].img, aria: p, on: on ? 'true' : 'false', go: () => { set({ place: p }); this.petEvent('glance', [a[0], a[1] + 150, '']); }, dot: 'position:absolute;left:' + (a[0] - 5) + 'px;top:' + (a[1] - 5) + 'px;width:10px;height:10px;box-sizing:border-box;border:1.5px solid #EFEDE4;background:' + (on ? '#C3CE79' : '#173CAD'), box: 'position:absolute;left:' + (a[0] + a[5]) + 'px;top:' + (a[1] + a[6]) + 'px;width:' + a[3] + 'px;height:' + a[4] + 'px;outline:' + (on ? '3px solid #C3CE79' : '1px solid #EFEDE4'), name: 'position:absolute;left:' + (p === 'Shanghai' ? a[0] - 122 : p === 'Belgium' ? a[0] - 28 : a[0] + 14) + 'px;top:' + (a[1] + (p === 'Toronto' ? 6 : p === 'Belgium' ? 34 : 4)) + 'px;width:84px;text-align:' + (p === 'Shanghai' ? 'right' : 'left') + ';font:400 13px/1.2 var(--mono);color:#EFEDE4' }; }),
       place2: s.place, placeN: inPlace(s.place).length + (inPlace(s.place).length === 1 ? ' find' : ' finds'), placePh: inPlace(s.place).slice(-4).map(thumb), noPlace: Object.keys(IT).filter((id) => IT[id].p === 'No place recorded').length + ' finds have no place. That is fine.',
       p0: pgs(0), p1: pgs(1), p2: pgs(2), p3: pgs(3), p4: pgs(4), pgNext: () => { this.petLook(240, 400, 1); set({ pg: s.pg >= PG - 1 ? 0 : s.pg + 1 }); }, pgPrev: () => set({ pg: Math.max(0, s.pg - 1) }), pgText: (s.pg + 1) + ' of ' + PG, pgWord: s.pg >= PG - 1 ? 'Start again' : 'Turn the page', pgBack: s.pg > 0, pgW: this.wave(1.3, 172, 43, 250, 44, 20), pgCount: Object.values(IT).filter((x) => x.img).length,
@@ -316,8 +330,10 @@ export class App extends Companions {
       eDown: (e) => { grab(e); this.eq = { x: e.clientX, y: e.clientY, z: k(e).z, ax: 0 }; }, eMove: (e) => { const q = this.eq; if (!q) return; const dx = (e.clientX - q.x) / q.z, dy = (e.clientY - q.y) / q.z; if (!q.ax && Math.hypot(dx, dy) > 7) q.ax = Math.abs(dx) > Math.abs(dy) ? 1 : 2; if (q.ax === 1) set({ ex: dx }); if (q.ax === 2) set({ ed: Math.max(0, dy) }); }, eUp: () => { const q = this.eq, z = this.state; this.eq = null; if (!q) return; if (q.ax === 1) { if (Math.abs(z.ex) > 70) step(z.ex < 0 ? 1 : -1); else set({ ex: 0 }); } if (q.ax === 2) { if (z.ed > 90) shutEcho(); else set({ ed: 0 }); } },
 
       tixScroll: (e) => { const i = Math.round(e.currentTarget.scrollLeft / 336); this.petLook(195, 330, .8); if (i !== this.tixAt) { const a = this.tixAt; this.tixAt = i; if (a !== undefined) this.petEvent('glance', [195, 360, 'happy']); } },
-      begin: () => { set({ walk: { tk: s.tk, wi, t: 0, ids: [], clue: 0, off: false } }); go('walk')(); }, wNo: w ? 'Detour ' + T[w.tk].no : '', wName: w ? T[w.tk].name : '', wMin: pad(mm).slice(-2), wSec: w ? pad(w.t % 60).slice(-2) + ' s' : '', wClue: clues[w ? w.clue % clues.length : 0], wNext: () => { set({ walk: { ...w, clue: w.clue + 1 } }); this.petEvent('glance', [120, 260, '']); }, wPh: w ? w.ids.slice(-5).map(thumb) : [], wCnt: w ? (w.ids.length ? w.ids.length + (w.ids.length === 1 ? ' find so far' : ' finds so far') : 'No finds yet') : '', wOff: () => set({ walk: { ...w, off: !w.off } }), wOffText: w && w.off ? 'Go on' : 'Pause', roadRef: this.roadRef,
-      finish: () => { const t = T[w.tk]; set({ walk: null, tab: 'walks', open: 0, walks: [{ no: t.no, c: t.c === '#C3CE79' ? '#171815' : t.c, name: 'A walk to ' + t.name, who: WHO[w.wi][0], min: Math.max(1, mm), d: brief(TD), ids: w.ids }].concat(s.walks) }); go('archive')(); setTimeout(() => this.petEvent('save'), 400); },
+      begin: () => { if(this.state.walk){go('walk')();return;}const next={...this.state.saved};delete next[tk.key];set({walk:createWalk(selected),saved:next,walkTick:0});go('walk')(); },
+      wNo:w?'Detour '+w.plan.no:'', wName:w?w.plan.name:'', wMin:String(mm).padStart(2,'0'),wSec:String(seconds%60).padStart(2,'0')+' s',wGoal:w?'Plan: '+w.plan.duration:'',wClue:clues[w?w.clue%clues.length:0],wClueStyle:'position:absolute;left:23px;top:226px;width:340px;font:400 '+(clues[w?w.clue%clues.length:0].length>58?27:35)+'px/1.08 var(--serif);letter-spacing:-1px',
+      wNextOn:clues.length>1,wNext:()=>{set({walk:{...this.state.walk,clue:(w.clue+1)%clues.length}});this.petEvent('glance',[120,260,'']);},wPh:w?w.ids.filter(id=>IT[id]).slice(-5).map(thumb):[],wCnt:w?(w.ids.length?w.ids.length+(w.ids.length===1?' find so far':' finds so far'):'No finds yet'):'',wOff:()=>{if(this.state.walk)set({walk:pauseWalk(this.state.walk)});},wOffText:w&&w.off?'Go on':'Pause',roadRef:this.roadRef,
+      finish:()=>{if(!this.state.walk)return;if(!this.state.walk.ids.length)set({sheet:'finishWalk'});else saveWalk();},saveWalk,discardWalk:()=>{if(this.state.walk&&!this.state.walk.ids.length){set({walk:null,sheet:null});go('dial')();}},sFinishWalk:s.sheet==='finishWalk',
 
       petsRef: this.petsRef, toPets: go('pets'), petsBack: go('today'), kindName: { luna: 'Luna', sumi: 'Sumi', momo: 'Momo' }[s.kind],
       trio: [['luna', 'Luna', 'The one you know. Curious, follows everything with its eyes.'], ['sumi', 'Sumi', 'A drop of ink with one antenna. Shy, stares a lot.'], ['momo', 'Momo', 'Three antennas, each with its own opinion. Cannot stay still.']].map((x, i) => ({ id: x[0], n: x[1], t: x[2], on: s.kind === x[0] ? 'true' : 'false', word: s.kind === x[0] ? 'Coming along' : 'Take along', go: () => { set({ kind: x[0], pet: true }); }, row: 'position:absolute;left:0;top:' + (70 + i * 220) + 'px;width:390px;height:220px', btn: 'margin-top:12px;height:44px;' + (s.kind === x[0] ? 'padding:0 16px;background:#761D29;color:#F6F4EC;font-size:15px' : line + 'font-size:15px') }))
@@ -338,13 +354,13 @@ export class App extends Companions {
       ...this.habit(IT, s.samples ? null : MEM), toHabit: (e) => { const c = e.currentTarget.dataset.c; set({ col: c, dense: false }); go('col')(); },
       toToday: go('today'), toCapture: go('capture'), toChairs: () => { set({ col: 'Chairs', dense: false }); go('col')(); },
 
-      city: s.city, cityNote: s.city === 'Shanghai' ? 'Current area, sample' : 'Going there', openCity: () => set({ sheet: 'city' }),
+      city:s.city,cityTitle:'display:flex;align-items:center;gap:10px;font:400 '+(s.city.length>15?30:42)+'px/1.1 var(--serif);letter-spacing:-1.6px',cityNote:hasCity(s.city)?areaLabel(s.area,s.city):'Free walks · no verified local sites yet',openCity,
       ring: 'position:absolute;inset:0;border-radius:50%;overflow:hidden;transform:rotate(' + s.a + 'deg)',
       nums: WHO.map((w, i) => ({ n: i + 1, style: 'position:absolute;left:146px;top:8px;width:60px;height:58px;text-align:center;transform-origin:30px 168px;transform:rotate(' + i * ST + 'deg);font:400 43px/58px var(--serif);font-variant-numeric:lining-nums;color:' + (i === wi ? '#173CAD' : '#171815') })),
       bites: WHO.map((w, i) => ({ style: 'position:absolute;left:166px;top:-11px;width:20px;height:20px;box-sizing:border-box;border-radius:50%;background:#EFEDE4;box-shadow:inset 0 -1px 0 #BDB9AA;transform-origin:10px 187px;transform:rotate(' + (i + .5) * ST + 'deg)' })),
       views: [-1, 0, 1].map((d) => { const j = Math.round(pos) + d; return { img: VIEW[((j % 7) + 7) % 7], style: 'position:absolute;left:0;top:0;width:225px;height:225px;max-width:none;image-rendering:pixelated;transform:translateX(' + ((j - pos) * 231).toFixed(1) + 'px)' }; }),
       big: [-1, 0, 1].map((d) => { const j = Math.round(pos) + d, b = s.blur; return { t: ((j % 7) + 7) % 7 + 1, style: 'position:absolute;left:0;right:0;top:0;text-align:left;font:400 140px/124px var(--serif);letter-spacing:-8px;font-variant-numeric:lining-nums;transform:translateY(' + ((j - pos) * 132).toFixed(1) + 'px);' + (b > 1 ? 'color:rgba(23,60,173,.45);text-shadow:0 ' + b * 1.6 + 'px ' + b + 'px rgba(23,60,173,.5),0 -' + b * 1.6 + 'px ' + b + 'px rgba(23,60,173,.5)' : 'color:#173CAD') }; }),
-      who: WHO[wi][0],
+      who: WHO[wi][0], lensPosition:(wi+1)+' / 7', prevLens:()=>snap(Math.round(s.a/ST)*ST+ST),nextLens:()=>snap(Math.round(s.a/ST)*ST-ST),
       sees: say && v === 'dial' ? say.t : WHO[wi][1],
       dDown: (e) => { grab(e); cancelAnimationFrame(this.raf); this.q = { p: ang(e), a0: s.a, sum: 0, t: performance.now() }; },
       dMove: (e) => { const q = this.q; if (!q) return; const n = ang(e); let d = n - q.p; if (d > 180) d -= 360; if (d < -180) d += 360; q.p = n; q.sum += d; const t = performance.now(), sp = Math.abs(d) / Math.max(8, t - q.t); q.t = t; this.petEvent('turn', d); const raw = q.a0 + q.sum, near = Math.round(raw / ST) * ST, off = raw - near; set({ a: near + off * (Math.abs(off) < 7 ? .35 : 1), blur: Math.min(9, sp * 14) | 0, turning: true, wi }); },
@@ -354,8 +370,7 @@ export class App extends Companions {
       rDown: (e) => { this.r = { x: e.clientX, z: k(e).z, o: -s.time * 100 }; this.slid = false; },
       rMove: (e) => { const r = this.r; if (!r) return; const d = (e.clientX - r.x) / r.z; if (Math.abs(d) < 5 && !this.slid) return; if (!this.slid) { this.slid = true; grab(e); } this.petLook(195, 620, .6); set({ rx: Math.max(-430, Math.min(30, r.o + d)) }); },
       rUp: () => { this.r = null; if (this.state.rx !== null) set({ time: Math.max(0, Math.min(4, Math.round(-this.state.rx / 100))), rx: null }); },
-      findDetour: go('tickets'), toDial: go('dial'), toTickets: go('tickets'), query: WHO[wi][0] + ', ' + TIMES[s.time].toLowerCase(), q30: TIMES[s.time],
-      tickets: s.city === 'Shanghai' ? T : [], blank: s.city !== 'Shanghai', tk: { ...tk, three: tk.three.map((t, i) => ({ n: i + 1, t })) }, placePic: 'display:block;width:390px;height:400px;object-fit:cover',
+      findDetour:()=>{set({ticket:null,ticketFrom:'tickets'});go('tickets')();},toDial:go('dial'),toTickets:()=>{if(s.ticketFrom==='archive'){set({tab:'walks'});go('archive')();}else go('tickets')();},query:WHO[wi][0]+', '+TIMES[s.time].toLowerCase(),q30:tk.duration,ticketScope:s.time===0?'Start where you are. No travel.':hasCity(s.city)?(s.area==='all'?'Selected sites across '+s.city+' · travel separate':areaLabel(s.area,s.city)+' · travel separate'):'No verified sites here yet · free walks',tickets:T,blank:false,tk:{...tk,three:tk.three.map((t,i)=>({n:i+1,t}))},placePic: 'display:block;width:390px;height:400px;object-fit:cover',
 
       nFinds: ((n) => n + (n === 1 ? ' find' : ' finds'))(Object.keys(IT).filter((x) => ok(x) && IT[x].img).length), nDrawers: families.length + ' drawers', cabinetBg: 'position:absolute;left:23px;top:176px;width:344px;height:' + (cabinetEnd - 175) + 'px;background:#171815', cabinetTail: 'position:absolute;left:0;top:' + (cabinetEnd + 10) + 'px;width:1px;height:20px',
       drawers: families.map((c) => {
@@ -389,8 +404,8 @@ export class App extends Companions {
       watch: (e) => { const r = e.currentTarget.getBoundingClientRect(), z = r.width / 390; this.ptr = { x: (e.clientX - r.left) / z, y: (e.clientY - r.top) / z + (this.sy || 0) }; this.ptrAt = this.clock; this.ptrC = { x: e.clientX, y: e.clientY }; },
 
       nav: NAV.map((n) => { const on = top === n[1] || (n[1] === 'dial' && top === 'explore'); return { name: n[0], go: go(n[1] === 'dial' && s.walk ? 'walk' : n[1]), d: on ? n[3] : n[2], e: on ? n[5] : n[4], w: n[6], ink: n[1] === 'capture' ? '#761D29' : '#171815', cur: on ? 'page' : 'false', style: 'font:400 11px/1 var(--mono);height:11px;color:#171815;opacity:' + (on ? 1 : 0) }; }),
-      sheet: !!s.sheet, sCity: s.sheet === 'city', sSet: s.sheet === 'set', openSettings: () => set({ sheet: 'set' }), closeSheet: () => set({ sheet: null }),
-      draft: s.draft, typeCity: (e) => set({ draft: e.target.value }), setCity: () => { const c = s.draft.split(',')[0].trim(); set({ sheet: null, city: c ? c.slice(0, 16) : s.city }); }, stay: () => set({ city: 'Shanghai', sheet: null, draft: '' })
+      sheet: !!s.sheet, sCity: s.sheet === 'city', sSet: s.sheet === 'set', openSettings: () => set({ sheet: 'set' }), closeSheet: () => {this.geoSeq=(this.geoSeq||0)+1;set({sheet:null});},
+      draft:s.draft,typeCity:(e)=>set({draft:e.target.value.slice(0,50)}),setCity:chooseCity,locate,locateStatus:s.locateStatus,cityOptions:CITIES.map(city=>({city,on:s.city===city?'true':'false',style:'min-height:38px;padding:0 10px;border:1px solid '+(s.city===city?'#173CAD':'#A6A79D')+';background:'+(s.city===city?'#173CAD':'transparent')+';color:'+(s.city===city?'#EFEDE4':'#171815')+';font:400 14px/1 var(--serif)',choose:()=>chooseGuide(city)})),areaOptions:hasCity(s.city)?cityAreas(s.city).map(([id,label])=>({label,on:s.area===id?'true':'false',choose:()=>chooseArea(id)})):[]
     };
   }
 }

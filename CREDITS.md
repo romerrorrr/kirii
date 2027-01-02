@@ -115,3 +115,55 @@ Photographs are cropped and resized for Today. The tea bowl drawer specimen is a
 - `assets/r2_i31b.webp`: [Iridescent Water Droplets Close-Up on Glass Surface](https://www.pexels.com/photo/iridescent-water-droplets-close-up-on-glass-surface-40500239/); [Pexels License](https://www.pexels.com/license/).
 - `assets/r2_i32e.webp`: [Close-up of Green Leaf Showing Veins](https://www.pexels.com/photo/close-up-of-green-leaf-showing-veins-36244803/); [Pexels License](https://www.pexels.com/license/).
 - `assets/r2_i33e.webp`: [Lonely White Chair in Dark Artistic Room](https://www.pexels.com/photo/lonely-white-chair-in-dark-artistic-room-36512195/); [Pexels License](https://www.pexels.com/license/).
+
+## Explore · Hangzhou photographs
+
+Actual reference photographs, resized and cropped in the ticket layouts. Dates and original file details are on the source pages.
+
+- `assets/exp_gongchen.webp`: [gongchen](https://commons.wikimedia.org/wiki/File:20231122_Gongchen_Bridge_01.jpg), Windmemories; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_qiaoxi.webp`: [qiaoxi](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E6%A1%A5%E8%A5%BF%E7%9B%B4%E8%A1%97,_2021-11-13_01.jpg), Siyuwj; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_xiaohe.webp`: [xiaohe](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E._%E8%BF%90%E6%B2%B3%E6%B0%B4%E4%B8%8A%E5%B7%B4%E5%A3%AB_%EF%BC%88%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97%EF%BC%89_-_panoramio_(1).jpg), zhiyin586@163.com; [CC BY 3.0](https://creativecommons.org/licenses/by/3.0).
+- `assets/exp_dadou.webp`: [dadou](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%A6%99%E7%A7%AF%E5%AF%BA%E5%A4%A7%E9%97%A8.jpg), Liekkikoira; [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- `assets/exp_fuyi.webp`: [fuyi](https://commons.wikimedia.org/wiki/File:Fuyi_Granary_08_2013-06.JPG), 猫猫的日记本; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_hefang.webp`: [hefang](https://commons.wikimedia.org/wiki/File:Hefang_Street,_Hangzhou.jpg), 钉钉; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_imperial.webp`: [imperial](https://commons.wikimedia.org/wiki/File:Southern_Song_Imperial_Street,_Hangzhou.jpg), 钉钉; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_beishan.webp`: [beishan](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B9%96_%E4%BA%8E%E5%8C%97%E5%B1%B1%E8%A1%97%E6%96%AD%E6%A1%A5%E9%99%84%E8%BF%91%E6%9C%9B%E5%90%91%E8%A5%BF%E6%B9%96_01.jpg), Liuxingy; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_quyuan.webp`: [quyuan](https://commons.wikimedia.org/wiki/File:Hangzhou-Lake.jpg), J. Patrick Fischer; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_guozhuang.webp`: [guozhuang](https://commons.wikimedia.org/wiki/File:Guozhuang_in_West_Lake_2011-04.JPG), 猫猫的日记本; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_manao.webp`: [manao](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E5%8C%97%E5%B1%B1%E8%A1%97%E7%8E%9B%E7%91%99%E5%AF%BA%E8%BF%9E%E6%A8%AA%E7%BA%AA%E5%BF%B5%E9%A6%86.jpg), User:CatOnMars; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_yunqi.webp`: [yunqi](https://commons.wikimedia.org/wiki/File:China_Hangzhou_Bamboo_Lined_Path_at_Yunqi.JPG), zh:User:Mywood; [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+
+## Explore · additional cities
+
+Actual location reference photographs, resized with crops in ticket layouts.
+
+- `assets/exp_mad-anglona.webp`: Madrid, [Anglona garden](https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_del_Pr%C3%ADncipe_de_Anglona_Madrid.jpg) — Esetena; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_mad-vistillas.webp`: Madrid, [Las Vistillas](https://commons.wikimedia.org/wiki/File:Jardines_de_Las_Vistillas_(Madrid)_01.jpg) — Luis García (Zaqarbal); [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_mad-moyano.webp`: Madrid, [Cuesta de Moyano](https://commons.wikimedia.org/wiki/File:Bookstalls_in_Madrid.JPG) — Daderot; [Public domain](https://creativecommons.org/publicdomain/mark/1.0/).
+- `assets/exp_mad-matadero.webp`: Madrid, [Matadero Madrid](https://commons.wikimedia.org/wiki/File:Nave_16_del_centro_Cultural_Matadero,_Madrid.jpg) — Vilacor; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_mad-arganzuela.webp`: Madrid, [Arganzuela footbridge](https://commons.wikimedia.org/wiki/File:Puente_monumental_del_parque_de_Arganzuela.jpg) — Rick Ligthelm from Rotterdam, The Netherlands; [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- `assets/exp_bcn-poblenou-park.webp`: Barcelona, [Poblenou Central Park](https://commons.wikimedia.org/wiki/File:Parc_del_Centre_del_Poblenou;_Barcelona.jpg) — Christine  Zenino; [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- `assets/exp_bcn-can-framis.webp`: Barcelona, [Can Framis exterior](https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Can_Framis_(3).jpg) — Fred Romero; [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- `assets/exp_bcn-sant-antoni.webp`: Barcelona, [Sant Antoni market](https://commons.wikimedia.org/wiki/File:Mercat_S_Antoni.jpg) — Canaan; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_bcn-tres-xemeneies.webp`: Barcelona, [Tres Xemeneies](https://commons.wikimedia.org/wiki/File:024_Jardins_de_les_Tres_Xemeneies_(Barcelona).jpg) — Enric; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_bcn-rubio-lluch.webp`: Barcelona, [Rubió i Lluch garden](https://commons.wikimedia.org/wiki/File:Antic_hospital_de_la_Santa_Creu_de_Barcelona_in_el_Raval,_Barcelona,_Catalonia,_Spain,_2024_January.jpg) — Ximonic (Simo Räsänen); [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_lis-torel.webp`: Lisbon, [Jardim do Torel](https://commons.wikimedia.org/wiki/File:MIRADOURO_DO_JARDIM_DO_TOREL.jpg) — Yair Haklai; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_lis-principe-real.webp`: Lisbon, [Príncipe Real garden](https://commons.wikimedia.org/wiki/File:Cipres_Portugues_(Jard%C3%ADn_Principe_Real,_Lisboa).jpg) — Alatryste; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_lis-tapada.webp`: Lisbon, [Tapada das Necessidades](https://commons.wikimedia.org/wiki/File:Tapada_das_Necessidades_e_Pal%C3%A1cio.jpg) — GualdimG; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_lis-gulbenkian.webp`: Lisbon, [Gulbenkian garden](https://commons.wikimedia.org/wiki/File:Lake_detail,_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg) — Jules Verne Times Two / julesvernex2.com; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_lis-pavilion.webp`: Lisbon, [Portugal Pavilion](https://commons.wikimedia.org/wiki/File:Pala_do_Pavilh%C3%A3o_de_Portugal.jpg) — Pedro Simões from Lisboa, Portugal; [CC BY 2.0](https://creativecommons.org/licenses/by/2.0).
+- `assets/exp_lon-barbican.webp`: London, [Barbican lakeside](https://commons.wikimedia.org/wiki/File:Barbican_Estate_Lakeside_City_of_London_2026_10.jpg) — Julian Herzog (Website); [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- `assets/exp_lon-dunstan.webp`: London, [St Dunstan garden](https://commons.wikimedia.org/wiki/File:Gothic_Arch_St_Dunstan-in-the-East_(14087183767).jpg) — Images George Rex from London, England; [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- `assets/exp_lon-postman.webp`: London, [Postman’s Park](https://commons.wikimedia.org/wiki/File:Postman%27s_Park_Wall_of_Heroes.JPG) — Iridescent; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_lon-coaldrops.webp`: London, [Coal Drops Yard](https://commons.wikimedia.org/wiki/File:Coal_Drops_Yard,_King%27s_Cross.jpg) — AndyScott; [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- `assets/exp_lon-gasholder.webp`: London, [Gasholder Park](https://commons.wikimedia.org/wiki/File:Gasholder_Park,_King%27s_Cross,_Gasholder_No_8_circular_path.jpg) — AndyScott; [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en).
+- `assets/exp_dub-basin.webp`: Dublin, [Blessington Basin](https://commons.wikimedia.org/wiki/File:Blessington_Street_Basin_-_The_Basin.jpg) — David Kernan; [CC BY 4.0](https://creativecommons.org/licenses/by/4.0).
+- `assets/exp_dub-smithfield.webp`: Dublin, [Smithfield Square](https://commons.wikimedia.org/wiki/File:SMITHFIELD_MARKET_AREA_(SMITHFIELD_SQUARE_-_SMITHFIELD_PLAZA)-164849.jpg) — William Murphy; [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- `assets/exp_dub-iveagh.webp`: Dublin, [Iveagh Gardens](https://commons.wikimedia.org/wiki/File:Iveagh_Gardens,_Dublin_City_Park.jpg) — Oliver Gargan; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_dub-castle-garden.webp`: Dublin, [Dubh Linn Gardens](https://commons.wikimedia.org/wiki/File:The_Dubhlinn_Gardens_Dublin_Castle_01.JPG) — J.-H. Janßen; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_dub-grand-canal.webp`: Dublin, [Grand Canal Square](https://commons.wikimedia.org/wiki/File:Grand_Canal_Square.jpg) — Failte Ireland; [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0).
+- `assets/exp_bog-eje.webp`: Bogotá, [Eje Ambiental](https://commons.wikimedia.org/wiki/File:Reflejo_del_Eje_ambiental.JPG) — Felipe Restrepo Acosta; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_bog-independencia.webp`: Bogotá, [Independence Park](https://commons.wikimedia.org/wiki/File:2017_Bogot%C3%A1_Torres_del_Parque_desde_el_Parque_de_la_Independencia.jpg) — Felipe Restrepo Acosta; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+- `assets/exp_bog-virgilio.webp`: Bogotá, [Virgilio Barco Library](https://commons.wikimedia.org/wiki/File:Biblioteca_Barco_entrada_-_Bogot%C3%A1.JPG) — Felipe Restrepo Acosta; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_bog-virrey.webp`: Bogotá, [El Virrey canal](https://commons.wikimedia.org/wiki/File:Canal_parque_El_virrey_5582.jpg) — Felipe Restrepo Acosta; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
+- `assets/exp_bog-usaquen.webp`: Bogotá, [Usaquén square](https://commons.wikimedia.org/wiki/File:Bogot%C3%A1_barrio_Usaqu%C3%A9n_plaza.JPG) — Felipe Restrepo Acosta; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).

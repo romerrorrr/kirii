@@ -159,12 +159,13 @@
 <div class="in" style="position: absolute; left: 0; right: 0; top: 0; height: 772px">
 <button type="button" onClick="{{ openCity }}" style="position: absolute; left: 23px; top: 18px; width: 344px">
 <span style="display: block; font: 400 12px/1.4 var(--mono); color: #173CAD">{{ cityNote }}</span>
-<span style="display: flex; align-items: center; gap: 10px; font: 400 42px/1.1 var(--serif); letter-spacing: -2px">{{ city }}<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="#171815" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5L8 8.5L15 1.5"></path></svg></span>
+<span style="{{ cityTitle }}">{{ city }}<svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="#171815" stroke-width="1.5" aria-hidden="true"><path d="M1 1.5L8 8.5L15 1.5"></path></svg></span>
 </button>
 <div style="position: absolute; left: 23px; right: 23px; top: 90px; height: 1px; background: #A6A79D"></div>
 <div aria-hidden="true" style="position: absolute; left: 18px; top: 98px; width: 84px; height: 126px; overflow: hidden"><sc-for list="{{ big }}" as="n" hint-placeholder-count="3"><p style="{{ n.style }}">{{ n.t }}</p></sc-for></div>
 <h1 style="position: absolute; left: 108px; top: 108px; width: 276px; font: 400 35px/1.05 var(--serif); letter-spacing: -1.6px; white-space: nowrap">{{ who }}</h1>
 <p style="position: absolute; left: 109px; top: 151px; width: 205px; font: italic 18px/1.22 var(--serif)">{{ sees }}</p>
+<div style="position:absolute;right:23px;top:198px;display:flex;gap:8px;align-items:center;color:#173CAD;font:400 12px/1 var(--mono)"><button type="button" onClick="{{ prevLens }}" aria-label="Previous perspective" style="width:42px;height:42px;font:400 21px/1 var(--serif)">‹</button><span>{{ lensPosition }}</span><button type="button" onClick="{{ nextLens }}" aria-label="Next perspective" style="width:42px;height:42px;font:400 21px/1 var(--serif)">›</button></div>
 <div style="position: absolute; left: 19px; top: 240px; width: 352px; height: 352px; border-radius: 50%; touch-action: none; cursor: grab" onPointerDown="{{ dDown }}" onPointerMove="{{ dMove }}" onPointerUp="{{ dUp }}" onPointerCancel="{{ dUp }}">
 <div style="position: absolute; left: 3px; top: 4px; width: 352px; height: 352px; box-sizing: border-box; border-radius: 50%; background: #E2DFD2; border: 1px solid #C4C0B1"></div>
 <div style="position: absolute; inset: 0; box-sizing: border-box; border-radius: 50%; background: #F6F4EC; box-shadow: 0 0 0 1px #CFCBBD, 0 1px 2px rgba(23,24,21,.25), 0 9px 18px rgba(23,24,21,.13)"></div>
@@ -191,25 +192,26 @@
 <div class="in" style="position: absolute; left: 0; right: 0; top: 0; height: 772px">
 <button type="button" onClick="{{ toDial }}" style="position: absolute; left: 23px; top: 8px; height: 44px; font-size: 15px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Back to the dial</button>
 <h1 style="position: absolute; left: 23px; top: 52px; font: 400 42px/1.05 var(--serif); letter-spacing: -2px">{{ city }}</h1>
-<p style="position: absolute; left: 24px; top: 103px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ query }}</p>
-<div class="sc" onScroll="{{ tixScroll }}" style="position: absolute; left: calc(0px - var(--b, 0px)); right: calc(0px - var(--b, 0px)); top: 140px; height: 612px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(34px + var(--b, 0px)); box-sizing: border-box">
+<p style="position: absolute; left: 24px; top: 100px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ query }}</p>
+<p style="position:absolute;left:24px;right:24px;top:120px;font:400 11px/1.3 var(--mono);color:#173CAD">{{ ticketScope }}</p>
+<div class="sc" onScroll="{{ tixScroll }}" style="position: absolute; left: calc(0px - var(--b, 0px)); right: calc(0px - var(--b, 0px)); top: 154px; height: 604px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 calc(34px + var(--b, 0px)); box-sizing: border-box">
 <sc-for list="{{ tickets }}" as="t" hint-placeholder-count="3">
 <div style="{{ t.shell }}"><div style="{{ t.style }}">
 <button type="button" onClick="{{ t.open }}" aria-label="{{ t.aria }}" style="position: absolute; left: 0; top: 0; width: 322px; height: 446px; overflow: hidden">
 <span style="position: absolute; left: 18px; right: 18px; top: 13px; display: flex; justify-content: space-between; font: 400 13px/1.3 var(--mono)"><span>Detour {{ t.no }}</span><span>{{ t.kind }}</span></span>
 <span style="{{ t.back }}"></span>
 <img src="{{ t.img }}" alt="{{ t.alt }}" draggable="false" style="{{ t.pic }}">
-<span style="position: absolute; left: 18px; right: 18px; bottom: 18px; font: 400 37px/1 var(--serif); letter-spacing: -1.7px">{{ t.name }}</span>
+<span style="{{ t.titleStyle }}">{{ t.name }}</span>
 </button>
 <div style="{{ t.perf }}"></div>
-<p style="position: absolute; left: 18px; top: 464px; width: 158px; color: #171815; font: 400 17px/1.25 var(--serif)">{{ t.task }}</p>
+<p style="position: absolute; left: 18px; top: 459px; width: 206px; max-height:72px; overflow:hidden; color: #171815; font: 400 17px/1.25 var(--serif)">{{ t.task }}</p>
 <p style="position: absolute; right: 18px; top: 458px; color: #171815; font: 400 54px/1 var(--serif); letter-spacing: -3px; font-variant-numeric: lining-nums">{{ t.no }}</p>
 <button type="button" onClick="{{ t.save }}" aria-pressed="{{ t.on }}" style="position: absolute; right: 18px; bottom: 10px; height: 44px; color: #171815; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ t.saveText }}</button>
 <button type="button" onClick="{{ t.open }}" style="position: absolute; left: 18px; bottom: 10px; height: 44px; color: #171815; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">View place</button>
-<sc-if value="{{ t.saved }}" hint-placeholder-val="{{ false }}"><div class="stamp" style="position: absolute; left: 176px; top: 450px; width: 92px; height: 92px; box-sizing: border-box; border: 2px solid #761D29; border-radius: 50%; color: #761D29; transform: rotate(-14deg); pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 500 12px/1.35 var(--mono)"><span>Kiri</span><span style="border-block: 1px solid #761D29; padding: 2px 9px">2. 1. 27</span><span>saved</span></div></sc-if>
+<sc-if value="{{ t.saved }}" hint-placeholder-val="{{ false }}"><div class="stamp" style="position: absolute; left: 226px; top: 450px; width: 78px; height: 78px; box-sizing: border-box; border: 2px solid #761D29; border-radius: 50%; color: #761D29; transform: rotate(-14deg); pointer-events: none; display: flex; flex-direction: column; align-items: center; justify-content: center; font: 500 12px/1.35 var(--mono)"><span>Kiri</span><span style="border-block: 1px solid #761D29; padding: 2px 9px">2. 1. 27</span><span>saved</span></div></sc-if>
 </div></div>
 </sc-for>
-<sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 322px; height: 560px; box-sizing: border-box; border: 1px dashed #173CAD; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end"><p style="font: 400 34px/1.05 var(--serif); letter-spacing: -1.4px; color: #173CAD">Your tickets for {{ city }} will be printed here.</p><p style="margin-top: 14px">This prototype only carries sample tickets for Shanghai.</p></div></sc-if>
+<sc-if value="{{ blank }}" hint-placeholder-val="{{ false }}"><div style="flex: none; width: 322px; height: 560px; box-sizing: border-box; border: 1px dashed #173CAD; padding: 24px; display: flex; flex-direction: column; justify-content: flex-end"><p style="font: 400 34px/1.05 var(--serif); letter-spacing: -1.4px; color: #173CAD">Look where you are.</p><p style="margin-top: 14px">You can always choose a free walk.</p></div></sc-if>
 </div>
 </div>
 </sc-if>
@@ -222,10 +224,12 @@
 <div style="display: flex; justify-content: space-between; font: 400 13px/1.4 var(--mono); color: #173CAD"><span>Detour {{ tk.no }}</span><span>{{ tk.area }}</span></div>
 <h1 style="margin-top: 6px; font: 400 42px/1 var(--serif); letter-spacing: -2px">{{ tk.name }}</h1>
 <p style="margin-top: 6px; font: 400 17px/1.3 var(--jp)">{{ tk.local }}</p>
-<p style="margin-top: 18px; font: 400 21px/1.3 var(--serif)">{{ tk.task }}</p>
-<p style="margin-top: 24px; padding-top: 12px; border-top: 1px solid #A6A79D; font: 400 13px/1.4 var(--mono); color: #55564E">Three things to notice</p>
+<p style="margin-top: 14px; font: italic 20px/1.3 var(--serif)">{{ tk.why }}</p>
+
+<p style="margin-top: 24px; padding-top: 12px; border-top: 1px solid #A6A79D; font: 400 13px/1.4 var(--mono); color: #55564E">Things to notice · {{ tk.who }}</p>
 <sc-for list="{{ tk.three }}" as="x" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: 44px 1fr; align-items: baseline; padding: 10px 0; border-bottom: 1px solid #CFCCBF"><span style="font: 400 34px/1 var(--serif); color: #173CAD; font-variant-numeric: lining-nums">{{ x.n }}</span><span style="font-size: 16px">{{ x.t }}</span></div></sc-for>
-<div style="margin-top: 18px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 0; font-size: 14px"><span style="color: #55564E">Access</span><span>{{ tk.access }}</span><span style="color: #55564E">You have</span><span>{{ q30 }}</span></div>
+<div style="margin-top: 18px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 0; font-size: 14px"><span style="color: #55564E">Access</span><span>{{ tk.access }}</span><span style="color: #55564E">You have</span><span>{{ q30 }}. {{ tk.timeNote }}</span></div>
+<sc-if value="{{ tk.real }}" hint-placeholder-val="{{ false }}"><div style="display:flex;gap:16px;margin-top:16px;flex-wrap:wrap"><a href="{{ tk.mapUrl }}" target="_blank" rel="noopener" style="color:#173CAD;text-decoration:underline;font:400 15px/1.2 var(--sans)">Find in {{ tk.mapName }} ↗</a><a href="{{ tk.source }}" target="_blank" rel="noopener" style="color:#173CAD;text-decoration:underline;font:400 15px/1.2 var(--sans)">Place information ↗</a></div><p style="margin-top:10px;font:400 11px/1.4 var(--mono);color:#55564E">Reference photo: <a href="{{ tk.photoSource }}" target="_blank" rel="noopener" style="color:#55564E;text-decoration:underline">{{ tk.photoAuthor }} · {{ tk.photoLicense }}</a></p></sc-if>
 <button class="press" type="button" onClick="{{ begin }}" style="margin-top: 22px; width: 100%; height: 54px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 17px; font-weight: 500">Begin detour</button>
 <button type="button" onClick="{{ tk.save }}" aria-pressed="{{ tk.on }}" style="margin-top: 6px; height: 48px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">{{ tk.saveText }}</button>
 </div>
@@ -290,11 +294,11 @@
 <sc-if value="{{ vWalk }}" hint-placeholder-val="{{ false }}">
 <div class="in" style="position: absolute; left: 0; right: 0; top: 0; height: 772px">
 <p style="position: absolute; left: 23px; top: 20px; font: 400 13px/1.4 var(--mono); color: #173CAD">{{ wNo }}</p>
-<p style="position: absolute; right: 23px; top: 20px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ wName }}</p>
+<p style="position: absolute; right: 23px; top: 20px; max-width:210px;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font: 400 13px/1.4 var(--mono); color: #55564E">{{ wName }}</p>
 <p style="position: absolute; left: 14px; top: 42px; font: 400 168px/1 var(--serif); letter-spacing: -13px; color: #173CAD; font-variant-numeric: lining-nums">{{ wMin }}</p>
-<p style="position: absolute; left: 216px; top: 150px; font: 400 13px/1.5 var(--mono)">min walking<br>{{ wSec }}</p>
-<h1 style="position: absolute; left: 23px; top: 226px; width: 340px; font: 400 35px/1.06 var(--serif); letter-spacing: -1.5px">{{ wClue }}</h1>
-<button type="button" onClick="{{ wNext }}" style="position: absolute; left: 23px; top: 344px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Another clue</button>
+<p style="position: absolute; left: 216px; top: 150px; font: 400 13px/1.5 var(--mono)">min elapsed<br>{{ wSec }}<br>{{ wGoal }}</p>
+<h1 style="{{ wClueStyle }}">{{ wClue }}</h1>
+<sc-if value="{{ wNextOn }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ wNext }}" style="position: absolute; left: 23px; top: 344px; height: 44px; text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 1px">Another clue</button></sc-if>
 <p style="position: absolute; right: 23px; top: 356px; font: 400 13px/1.4 var(--mono); color: #55564E">{{ wCnt }}</p>
 <div style="position: absolute; left: 23px; top: 398px; display: flex; gap: 6px"><sc-for list="{{ wPh }}" as="p" hint-placeholder-count="2"><button type="button" onClick="{{ p.open }}" aria-label="{{ p.t }}" style="width: 64px; height: 78px; overflow: hidden; background: #F6F4EC; box-shadow: 0 0 0 1px #CFCBBD"><sc-if value="{{ p.has }}" hint-placeholder-val="{{ true }}"><img src="{{ p.img }}" alt="" draggable="false" style="display: block; width: 64px; height: 78px; object-fit: cover"></sc-if><sc-if value="{{ p.none }}" hint-placeholder-val="{{ false }}"><span style="display: block; padding: 30px 8px; font: 400 12px/1.3 var(--mono)">{{ p.kind }}</span></sc-if></button></sc-for></div>
 <div style="position: absolute; left: calc(0px - var(--b, 0px)); right: calc(0px - var(--b, 0px)); top: 574px; height: 1px; background: #171815"></div>
@@ -640,10 +644,19 @@
 <button type="button" onClick="{{ closeSheet }}" aria-label="Close" style="position: absolute; inset: 0; width: 100%; height: 100%"></button>
 <div class="up sc" style="position: absolute; left: 0; right: 0; bottom: 0; max-height: 84%; overflow-y: auto; background: #F6F4EC; padding: 24px 23px 30px; box-sizing: border-box">
 <sc-if value="{{ sCity }}" hint-placeholder-val="{{ false }}">
-<h2 style="font: 400 38px/1.02 var(--serif); letter-spacing: -1.7px">Where will you be?</h2>
-<label style="display: block; margin-top: 22px"><span style="font-size: 14px; color: #55564E">City or neighbourhood</span><input type="text" value="{{ draft }}" onChange="{{ typeCity }}" placeholder="Lisbon, next weekend" style="display: block; width: 100%; box-sizing: border-box; height: 54px; border: 0; border-bottom: 1.5px solid #173CAD; border-radius: 0; background: none; padding: 0; font: 400 26px/1 var(--serif); color: #171815"></label>
-<button class="press" type="button" onClick="{{ setCity }}" style="margin-top: 22px; width: 100%; height: 54px; text-align: center; background: #173CAD; color: #F6F4EC; font-size: 17px; font-weight: 500">Prepare Explore for it</button>
-<button type="button" onClick="{{ stay }}" style="margin-top: 8px; height: 46px; text-decoration: underline; text-underline-offset: 5px">Back to the Shanghai sample</button>
+<h2 style="font:400 36px/1.02 var(--serif);letter-spacing:-1.5px">Where will you look?</h2>
+<p style="margin-top:10px;font:400 13px/1.45 var(--mono);color:#55564E">Choose a field guide, then an area. A free walk works anywhere.</p>
+<div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:12px"><sc-for list="{{ cityOptions }}" as="c"><button type="button" aria-pressed="{{ c.on }}" onClick="{{ c.choose }}" style="{{ c.style }}">{{ c.city }}</button></sc-for></div><div style="margin-top:15px;border-top:1px solid #CFCCBF"><sc-for list="{{ areaOptions }}" as="a"><button type="button" onClick="{{ a.choose }}" aria-pressed="{{ a.on }}" style="display:flex;align-items:center;justify-content:space-between;width:100%;min-height:42px;text-align:left;border-bottom:1px solid #CFCCBF;font:400 16px/1.2 var(--serif)">{{ a.label }}<span aria-hidden="true" style="color:#173CAD">↗</span></button></sc-for></div>
+<button type="button" onClick="{{ locate }}" style="margin-top:9px;width:100%;height:44px;text-align:left;color:#173CAD;text-decoration:underline;text-underline-offset:4px">Use my approximate location</button>
+<p style="font:400 11px/1.4 var(--mono);color:#55564E">One-time location check. No tracking or upload.</p><sc-if value="{{ locateStatus }}" hint-placeholder-val="{{ false }}"><p role="status" style="margin-top:8px;color:#761D29;font-size:13px">{{ locateStatus }}</p></sc-if>
+<label style="display:block;margin-top:16px"><span style="font-size:13px;color:#55564E">Another city / neighbourhood</span><input type="text" value="{{ draft }}" onChange="{{ typeCity }}" aria-label="City or neighbourhood" placeholder="Hangzhou, Gongshu" style="display:block;width:100%;height:44px;box-sizing:border-box;border:0;border-bottom:1.5px solid #173CAD;border-radius:0;background:none;padding:0;font:400 23px/1 var(--serif);color:#171815"></label>
+<button class="press" type="button" onClick="{{ setCity }}" style="margin-top:15px;width:100%;height:48px;text-align:center;background:#173CAD;color:#F6F4EC;font-size:16px">Use this city</button>
+</sc-if>
+<sc-if value="{{ sFinishWalk }}" hint-placeholder-val="{{ false }}">
+<h2 style="font:400 34px/1.05 var(--serif);letter-spacing:-1.2px">Nothing kept. Still a walk.</h2>
+<p style="margin-top:12px;font-size:15px">Keep this empty walk in your archive, or leave without saving it.</p>
+<button class="press" type="button" onClick="{{ saveWalk }}" style="margin-top:18px;width:100%;height:52px;background:#173CAD;color:#F6F4EC">Keep the walk</button>
+<button type="button" onClick="{{ discardWalk }}" style="margin-top:8px;width:100%;height:44px;text-decoration:underline;text-underline-offset:4px">Discard empty walk</button>
 </sc-if>
 <sc-if value="{{ sAdd }}" hint-placeholder-val="{{ false }}">
 <h2 style="font: 400 38px/1.02 var(--serif); letter-spacing: -1.7px">Put Kiri on your phone</h2>

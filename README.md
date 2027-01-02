@@ -64,3 +64,7 @@ Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes q
 
 - Explore tiene lugares de muestra; aún no busca lugares reales ni usa tu ubicación.
 - Crear tus propias colecciones en Species.
+
+### Explore — editorial city guides
+
+Explore keeps 42 verified reference destinations in seven offline city packs: Hangzhou, Madrid, Barcelona, Lisbon, London, Dublin and Bogotá. Pick a city/area, a perspective and the amount of observation time; the ranking favours that perspective, visit duration, approximate local area and variety against recent completed walks. Five-minute sessions and unsupported locations use free detours. Travel time, live opening hours and turn-by-turn routes are not estimated; named tickets link to official information and map search. A one-time optional location lookup is processed locally; precise device coordinates are not persisted or uploaded. Saved tickets retain the chosen perspective and time, and active walks survive reopening, pause/resume and link captures to their archive contact sheet. Photos are actual place references, not personal discoveries. See CREDITS.md. The archive is still device-local, not cross-device cloud sync.
