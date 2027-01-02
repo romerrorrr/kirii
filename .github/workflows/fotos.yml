@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 80
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u articulos.py articulos.txt salida 5 | tee registro.txt
+      - run: python3 -u pocas.py pocas.json salida | tee registro.txt
       - if: always()
         run: cp registro.txt salida/; bash subir.sh
         env:
