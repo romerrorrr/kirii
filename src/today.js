@@ -13,7 +13,7 @@ export class Day extends DCLogic {
   goes(m, g, l, D, off) {
     const M = {"chair":"|q_chair q_cafe2","stairs":"|q_stairs","window":"|q_window q_windowcover q_window2","cup":"chawan|q_cafe q_cupcover q_tablecover","door":"moongate keyhole|q_knob q_door","lamp":"chochin|q_lamp","rain":"wagasa|q_umbrella q_rain","wave":"seigaiha|","bottle":"frasco|","fog":"|q_lamp","wire":"|q_wire","road":"|q_rain q_wire","shade":"|q_window q_stairs","knob":"keyhole|q_knob","letter":"|q_letter","clock":"watch|","bird":"tsuru|","stone":"|","thread":"|q_thread","fruit":"kaki|","wind":"sensu|q_wind","paper":"|","mirror":"|q_windowcover","roof":"|q_rain q_wire","moon":"|","glass":"frasco|q_glass q_windowcover","shoe":"|","snow":"|","flower":"|","leaf":"|q_leaf","sun":"|q_window q_stairs"}, A = this.art(), q = (M[m] || '|').split('|'), P = (g === 2 && l !== 'word' ? 'cassette radio' : q[0]).split(' ').filter(Boolean), turn = (x) => { const y = x.filter((k) => k && !off.includes(k)); return y.length ? y[(D + this.name(m).length + m.charCodeAt(0)) % y.length] : null; };
     const o = turn(P.filter((k) => A[k][3] === 'o')), p = turn(P.filter((k) => A[k][3] === 'p')), k = turn(q[1].split(' '));
-    const T = { photo: [[k, 'photo'], [p, 'plate'], [o, 'object']], plate: [[p, 'plate'], [o, 'object'], [k, 'photo']], object: [[o, 'object'], [p, 'plate'], [k, 'photo']], date: [[p || o, 'date'], [k, 'photo']], lines: [[o, 'lines']] }[l]; return (T && T.find((x) => x[0])) || [null, { photo: 'print', plate: 'print', object: 'bare' }[l] || l];
+    const T = { photo: [[k, 'photo'], [p, 'plate'], [o, 'object']], plate: [[k, 'photo'], [p, 'plate'], [o, 'object']], object: [[o, 'object'], [k, 'photo'], [p, 'plate']], date: [[p || o, 'date'], [k, 'photo']], lines: [[o, 'lines']] }[l]; return (T && T.find((x) => x[0])) || [null, { photo: 'print', plate: 'print', object: 'bare' }[l] || l];
   }
   // the same day always gives the same numbers
   dice(a, b) { let h = (a | 0) * 374761393 + (b | 0) * 668265263 | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; }
@@ -61,11 +61,31 @@ const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'obje
   }
   // today's three leaves; a new day brings new ones
   dayDeck() {
-    const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d); if (s.deck && s.deck.D === D && s.deck.v === 2) return s.deck;
+    const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
+    if (s.deck && s.deck.D === D && s.deck.v === 3) return s.deck;
+    // A visual revision is not a new day: keep the prompts, IDs, order and progress.
+    // Previously kept archive leaves remain their original prints.
+    if (s.deck && s.deck.D === D && s.deck.v === 2) {
+      if (this.revisedFrom === s.deck) return this.revisedDeck;
+      const used = [], bank = new Map(this.bank().map((o) => [o.t, o]));
+      const L = s.deck.L.map((x) => {
+        if (x.D !== D || x.of || x.ph === '*' || FIELD[x.ph]) { used.push(x.ph || x.a); return x; }
+        const o = bank.get(x.t);
+        if (o && o.visual === 'type') return { ...x, l: 'type', ph: null, a: null };
+        if (o && o.ph) { used.push(o.ph); return { ...x, l: 'photo', ph: o.ph, a: null }; }
+        if (!x.ph && !x.a && !['print','bare'].includes(x.l)) return x;
+        const wanted = x.g === 0 && ['print','bare','plate','object','photo'].includes(x.l) ? 'photo' : x.l;
+        const [key, l] = this.goes(x.m, x.g, wanted, D, used);
+        used.push(key);
+        return { ...x, l, ph: l === 'photo' ? key : null, a: l === 'photo' ? null : key };
+      });
+      this.revisedFrom = s.deck;
+      return this.revisedDeck = { ...s.deck, v: 3, L };
+    }
     if (this.made && this.made.D === D) return this.made;
     const L = this.pickDay(d, s.finds, s.seen || {});
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
-    return this.made = { D, v: 2, n: 0, L };
+    return this.made = { D, v: 3, n: 0, L };
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {
@@ -79,7 +99,7 @@ const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'obje
     if (s.mode === 2) { const lv = this.ear ? this.ear.lv : s.rec ? Array.from({ length: s.rec.n }, (x, i) => Math.abs(Math.sin(i * .37) * .5 + Math.sin(i * .083) * .5) * .9) : [], l = lv.slice(-43); for (let i = 0; i < 43; i++) { const x = 4 + i * 8; A += 'M' + x + ' 60V3'; const v = l[i - 43 + l.length]; if (v !== undefined) B += 'M' + x + ' 60V' + (60 - Math.round(Math.min(1, v) * 7) * 8 - .1); } return { dotA: A, dotB: B || 'M-9 -9', dotG: '0 8', dotT: s.rec ? 'listening' : 'up to ' + (this.live ? 30 : 12) + ' seconds' }; }
     const n = s.note.length; for (let y = 0; y < 4; y++) { A += 'M4 ' + (12 + y * 12) + 'H341'; const k = Math.min(40, n - y * 40); if (k > 0) B += 'M4 ' + (12 + y * 12) + 'H' + (4 + (k - 1) * 8.6 + .1).toFixed(1); } return { dotA: A, dotB: B || 'M-9 -9', dotT: 160 - n + ' letters left', dotG: '0 8.6' };
   }
-  newDay() { const s = this.state, k = this.dayDeck(); if (!this.live || s.deck === k) return; const seen = {}; Object.keys(s.seen || {}).forEach((q) => { if (k.D - s.seen[q] < 420) seen[q] = s.seen[q]; }); k.L.forEach((L) => { seen[this.name(L.t)] = k.D; }); this.setState({ deck: k, seen, torn: -1, ask: null }); }
+  newDay() { const s = this.state, k = this.dayDeck(); if (!this.live || s.deck === k) return; if (s.deck && s.deck.D === k.D) { this.setState({ deck: k }); return; } const seen = {}; Object.keys(s.seen || {}).forEach((q) => { if (k.D - s.seen[q] < 420) seen[q] = s.seen[q]; }); k.L.forEach((L) => { seen[this.name(L.t)] = k.D; }); this.setState({ deck: k, seen, torn: -1, ask: null }); }
   rows(t, z, ls, w) { const g = (this.mc || (this.mc = document.createElement('canvas'))).getContext('2d'); g.font = '400 ' + z + 'px Georgia,Gelasio,serif'; let n = 1, x = 0; const sp = g.measureText(' ').width + ls; t.split(' ').forEach((q) => { const k = g.measureText(q).width + q.length * ls; if (x && x + k > w) { n++; x = 0; } x += k + sp; }); return n; }
   // how one leaf looks: nine art directions, one set of flags for the template
   // the small leaves in the archive are the same leaves, made smaller
