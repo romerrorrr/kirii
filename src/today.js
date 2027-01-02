@@ -47,24 +47,48 @@ export class Day extends DCLogic {
   // Shared layout selection for the live calendar and the review catalogue.
   dressLeaf(o, n, D, y, off = [], opening = false) {
     const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'object', 'numeral', 'plate'];
-    const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (opening) { l = o.ph ? 'photo' : ['photo','object','plate','date','numeral'][Math.abs(D) % 5]; } if (!opening && o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } else if (ph !== '*') { ph = this.variant(ph, D, off, o.t); } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D };
+    const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (opening) { l = o.ph ? 'photo' : ['photo','object','plate'][Math.abs(D) % 3]; } if (!opening && o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } else if (ph !== '*') { ph = this.variant(ph, D, off, o.t); } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D };
   }
-  // Only the first leaf of the full stack is its graphic cover; never change the prompt.
-  visualOpening(L, D) {
-    if (!L.length) return L;
-    const graphic = (x) => ['photo','plate','object','print','bare','date','numeral'].includes(x.l);
-    const today = (x) => x.D === D;
-    let i = L.findIndex((x) => today(x) && x.g < 2 && graphic(x));
-    if (i < 0) i = L.findIndex((x) => today(x) && x.g < 2 && x.visual !== 'type');
-    if (i < 0) i = L.findIndex(today);
+  // A number, word or abstract generated pattern is not a cover.
+  // The cover must have a concrete photograph or a full existing artwork/engraving.
+  isCover(x, finds = []) {
+    if (!x) return false;
+    if (x.l === 'photo') return x.ph === '*' ? finds.some((f) => f.id === x.of && f.img) : !!(Object.hasOwn(FIELD,x.ph) || Object.hasOwn(this.old(),x.ph) || x.ph === 'porton');
+    return ['plate','object'].includes(x.l) && !!x.a && Object.hasOwn(this.art(),x.a);
+  }
+  coverLeaf(x, D, off, finds) {
+    // Keep the exact invitation and its saved identity; only choose its visual treatment.
+    const o = this.bank().find((b) => b.t === x.t) || x;
+    const f = this.dressLeaf(o, 0, D, x.y, off.slice(), true);
+    const restyle = (k,l) => ({ ...x, l, ph: l === 'photo' ? k : null, a: l === 'photo' ? null : k });
+    const v = restyle(f.ph || f.a, f.l);
+    if (this.isCover(v, finds)) return v;
+    // Try the same subject before using a related image from the existing catalogue.
+    const [key, layout] = this.goes(x.m, x.g, 'photo', D, []);
+    const direct = restyle(key, layout);
+    if (this.isCover(direct, finds)) return direct;
+    // Some quiet motifs have no dedicated field photograph. Use the existing engraved
+    // or photographed related subject, never a bare date or a made-up new photo.
+    const fallback = {stone:'moongate',paper:'tsuru',moon:'moongate',shoe:'q_stairs',snow:'q_glass',flower:'q_leaf'};
+    const base = Object.hasOwn(fallback,x.m) ? fallback[x.m] : 'q_window';
+    const art = this.art()[base], mode = art ? (art[3] === 'o' ? 'object' : 'plate') : 'photo';
+    const [k,l] = this.visualVariant(base, mode, D, off, x.t);
+    return restyle(k,l);
+  }
+  // Keep the already torn prefix unchanged. Reorder only today's unfinished stack.
+  visualOpening(L, D, start = 0, finds = []) {
+    start = Math.max(0,Math.min(L.length,start));
+    if (start >= L.length) return L;
+    const eligible = (x,i) => i >= start && x.D === D;
+    if (eligible(L[start],start) && this.isCover(L[start],finds)) return L;
+    let i = L.findIndex((x,i) => eligible(x,i) && x.g < 2 && this.isCover(x,finds));
+    if (i < 0) i = L.findIndex((x,i) => eligible(x,i) && this.isCover(x,finds));
+    if (i < 0) i = L.findIndex((x,i) => eligible(x,i) && x.g < 2);
+    if (i < 0) i = L.findIndex(eligible);
     if (i < 0) return L;
-    const M = L.slice(), [x] = M.splice(i, 1);
-    if (graphic(x)) M.unshift(x);
-    else {
-      const o = this.bank().find((b) => b.t === x.t) || x;
-      const v = this.dressLeaf(o, 0, D, x.y, [], true);
-      M.unshift({ ...x, l: v.l, ph: v.ph, a: v.a });
-    }
+    const M = L.slice(), [x] = M.splice(i,1);
+    const cover = this.isCover(x,finds) ? x : this.coverLeaf(x,D,M.map((y) => y.ph || y.a).filter(Boolean),finds);
+    M.splice(start,0,cover);
     return M;
   }
   // three leaves for one day, from the date, the season and what is already kept
@@ -97,12 +121,17 @@ export class Day extends DCLogic {
       });
       out.push(dress(best, n, n === 1 && best.g === 2 && quiet ? 'No sound kept lately' : n === 1 && best.g === 3 && mute ? 'No note kept lately' : best.s !== '-' ? SN[S] : rest ? DAY[d.getDay()] + ', go further' : 'Close to where you are'));
     }
-    return out;
+    return this.visualOpening(out,D,0,finds);
   }
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 5) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 6) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 5) {
+      if (this.revisedFrom === s.deck) return this.revisedDeck;
+      this.revisedFrom = s.deck;
+      return this.revisedDeck = { ...s.deck, v: 6, L: this.visualOpening(s.deck.L,D,s.deck.n,s.finds) };
+    }
     // A visual revision is not a new day: keep the prompts, IDs, order and progress.
     // Previously kept archive leaves remain their original prints.
     if (s.deck && s.deck.D === D && [2,3,4].includes(s.deck.v)) {
@@ -130,13 +159,13 @@ export class Day extends DCLogic {
         return { ...x, l, ph: l === 'photo' ? k : null, a: l === 'photo' ? null : k };
       });
       this.revisedFrom = s.deck;
-      return this.revisedDeck = { ...s.deck, v: 5, L: s.deck.n === 0 ? this.visualOpening(refreshed, D) : refreshed };
+      return this.revisedDeck = { ...s.deck, v: 6, L: this.visualOpening(refreshed, D, s.deck.n, s.finds) };
     }
     if (this.made && this.made.D === D) return this.made;
     const L = this.pickDay(d, s.finds, s.seen || {});
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
     if (!this.live) for (let i=0, off=[]; i<L.length; i++) { const x=L[i], key=x.ph||x.a; if (VARIANTS[key]) { const [k,l]=this.visualVariant(key,x.l,D,off,x.t); L[i]={...x,l,ph:l==='photo'?k:null,a:l==='photo'?null:k}; } off.push(L[i].ph||L[i].a); }
-    return this.made = { D, v: 5, n: 0, L };
+    return this.made = { D, v: 6, n: 0, L: this.visualOpening(L,D,0,s.finds) };
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {

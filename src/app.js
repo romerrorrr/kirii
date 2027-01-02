@@ -100,7 +100,7 @@ export class App extends Companions {
       M.splice(Math.max(0, n), 0, x);
       set({ ...deckTo(Math.max(0, n), M), torn: -1, P: null, pull: 0, fall: 0 });
     };
-    const restoreAll = () => { clearTimeout(this.ts); set({ ...deckTo(0, this.visualOpening(dk.L, dk.D)), torn: -1, P: null, pull: 0, fall: 0 }); };
+    const restoreAll = () => { clearTimeout(this.ts); set({ ...deckTo(0, this.visualOpening(dk.L, dk.D, 0, s.finds)), torn: -1, P: null, pull: 0, fall: 0 }); };
     const keepPage = (L) => { if (!L) return; if (isKept(L)) set({ pages: s.pages.filter((p) => p.id !== L.id) }); else { set({ pages: [L].concat(s.pages) }); this.petEvent('kept'); } };
     const spring = (from) => this.ease(260, (q) => set({ P: [from[0] + (REST[0] - from[0]) * q, from[1] + (REST[1] - from[1]) * q] }), () => set({ P: null }));
     const tear = (from, pull) => {
