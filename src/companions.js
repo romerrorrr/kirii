@@ -79,7 +79,11 @@ export class Companions extends Device {
     // arms: always the same short length, they only turn at the shoulder
     const L = 4.7, sh = (q, a) => { const th = (58 + a * 76) * Math.PI / 180, ox = q * (3.5 + Math.max(0, a) * 1.9), oy = 19.6 - a * .5; return cap(ox, oy, ox + q * Math.sin(th) * L, oy + Math.cos(th) * L, 1.65); };
     const al = Math.min(1, p.al + (wk ? .1 + Math.sin(p.ph) * .16 : 0)), ar = p.wave ? .84 + Math.sin(clock * 13) * .16 : Math.min(1, p.ar + (wk ? .1 - Math.sin(p.ph) * .16 : 0)), up = [al > .3, ar > .3];
-    const arms = [sh(-1, al), sh(1, ar)];
+    const writing = p.prop === 'note', o = Math.sin(clock * 11) * .7;
+    // The writing gesture uses the existing right arm, never an extra hand.
+    const elbow = cap(3.5, 19.6, 6.2, 20.1, 1.48), wrist = cap(6.2, 20.1, 3.2 + o, 21.2, 1.48);
+    const arms = [sh(-1, al), writing ? (u,v) => elbow(u,v) || wrist(u,v) : sh(1, ar)];
+    if (writing) up[1] = true;
     const torso = (u, v) => v > 15.5 && v < 23.4 && Math.abs(u - turn * .2) < (momo ? 4.2 : 3.5) - Math.abs(turn) * .35 + (v - 16) * .16;
     const tint = sumi ? (u, v) => (u < -1.4 && v > 19 ? .34 : .04) : (u, v) => .06 + Math.min(.3, Math.max(0, u) * .07) + (v < 19.3 ? .36 : 0) + Math.max(0, v - 23) * .1;
     if (momo) part(cap(-dir * 3.6, 21.6, -dir * (6.3 + Math.sin(clock * 5) * .4), 20 + Math.sin(clock * 5) * .6, 1.3), () => .3);
@@ -94,7 +98,7 @@ export class Companions extends Device {
     else if (!momo) [-1, 1].forEach((q) => { const bx = q * 5.1 + hx * .6, tx = q * 7.2 + hx * .5 + sway * 1.15, ty = 2.2 + hy + Math.abs(sway) * .25 + low; stalk([bx, 6.4 + hy, bx, 4 + hy, tx, ty]); ball(tx, ty, 2.05, 0); });
     // head
     part((u, v) => Math.abs(u - hx) < hw(v - hy), sumi ? (u, v) => { const d = Math.hypot(u - hx + 5.2, (v - hy - 8.8) * 1.2); return d < 2.6 ? .62 - d * .14 : 0; } : (u, v) => Math.max(0, (u - hx) * .045 + (v - hy - 11) * .062));
-    if (p.prop === 'note') { const o = Math.sin(clock * 11) * .7; part((u, v) => Math.abs(u + 1.2) < 4.2 && v > 17.8 && v < 23.6, null, INK, PAP); [19.4, 20.8, 22.2].forEach((y, n) => { for (let u = -4; u < (n === 2 ? -1 + o : 1.4); u += .55) cell(u, y, ASH); }); part(cap(6.2, 19.6, 3.2 + o, 21.2, 1.5), null, INK, PAP); }
+    if (writing) { part((u, v) => Math.abs(u + 1.2) < 4.2 && v > 17.8 && v < 23.6, null, INK, PAP); [19.4, 20.8, 22.2].forEach((y, n) => { for (let u = -4; u < (n === 2 ? -1 + o : 1.4); u += .55) cell(u, y, ASH); }); }
     // hands raised at the cheeks
     [0, 1].forEach((n) => up[n] && part(arms[n], () => .12, sumi ? ASH : INK));
     // face

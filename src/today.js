@@ -26,6 +26,29 @@ export class Day extends DCLogic {
     const south = /Australia|Auckland|Chatham|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Asuncion|Johannesburg|Maputo|Harare|Windhoek|La_Paz|Campo_Grande|Cuiaba|Porto_Velho/.test(z);
     const q = Math.floor(((d.getMonth() * 30.5 + d.getDate() + 10) % 366) / 91.5); return 'wpua'[(q + (south ? 2 : 0)) % 4];
   }
+  // Shared layout selection for the live calendar and the review catalogue.
+  dressLeaf(o, n, D, y, off = [], opening = false) {
+    const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'object', 'numeral', 'plate'];
+    const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (opening) { l = o.ph ? 'photo' : ['photo','object','plate','date','numeral'][Math.abs(D) % 5]; } if (!opening && o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D };
+  }
+  // Only the first leaf of the full stack is its graphic cover; never change the prompt.
+  visualOpening(L, D) {
+    if (!L.length) return L;
+    const graphic = (x) => ['photo','plate','object','print','bare','date','numeral'].includes(x.l);
+    const today = (x) => x.D === D;
+    let i = L.findIndex((x) => today(x) && x.g < 2 && graphic(x));
+    if (i < 0) i = L.findIndex((x) => today(x) && x.g < 2 && x.visual !== 'type');
+    if (i < 0) i = L.findIndex(today);
+    if (i < 0) return L;
+    const M = L.slice(), [x] = M.splice(i, 1);
+    if (graphic(x)) M.unshift(x);
+    else {
+      const o = this.bank().find((b) => b.t === x.t) || x;
+      const v = this.dressLeaf(o, 0, D, x.y, [], true);
+      M.unshift({ ...x, l: v.l, ph: v.ph, a: v.a });
+    }
+    return M;
+  }
   // three leaves for one day, from the date, the season and what is already kept
   pickDay(d, finds, seen) {
     const D = this.epoch(d), S = this.season(d), B = this.bank(), out = [], DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], SN = { w: 'Winter', p: 'Spring', u: 'Summer', a: 'Autumn' };
@@ -34,8 +57,7 @@ export class Day extends DCLogic {
     const TAG = {}; own.slice(-40).forEach((f) => f.tags.forEach((t) => { (TAG[t.n] = TAG[t.n] || []).push(f); }));
     const top = Object.keys(TAG).filter((n) => TAG[n].length > 2).sort((a, b) => TAG[b].length - TAG[a].length), MO = { Chairs: 'chair', Tables: 'cup', Doorways: 'door', Windows: 'window', Cups: 'cup' };
     const day = { '0-1': 'Photograph the first light of the year.', '1-29': 'This day is a loan. Keep something from it.', '11-31': 'Keep one thing from this year. Only one.', '5-21': 'Photograph the longest day at its very end.', '11-21': 'Find the light on the shortest day.' }[d.getMonth() + '-' + d.getDate()];
-const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'object', 'numeral', 'plate'], off = [];
-    const dress = (o, n, y) => { const r = this.dice(D, n + 71); let l = o.ph ? 'photo' : o.w && this.dice(D, n + 31) > .3 ? 'word' : o.g === 3 ? 'lines' : LAY[(D * 3 + n * 4) % 10], a = null, ph = o.ph; if (!n && (l === 'type' || l === 'numeral')) l = D % 2 ? 'object' : 'plate'; if (o.visual === 'type') { l = 'type'; ph = null; } else if (!ph) { [a, l] = this.goes(o.m, o.g, l, D, off); if (l === 'photo') { ph = a; a = null; } } off.push(a || ph); return { g: o.g, m: o.m, w: o.w, ph, a, t: o.t, of: o.of || null, l, c: Math.floor(r * 3), y, D, id: this.name(o.t) + '-' + D }; };
+    const off = [], dress = (o, n, y) => this.dressLeaf(o, n, D, y, off, n === 0);
     for (let n = 0; n < 3; n++) {
       if (n === 0 && day) { out.push(dress({ g: 0, m: D % 2 ? 'sun' : 'window', t: day }, n, SN[S] || '')); continue; }
       // now and then the page looks back at what you keep
@@ -48,7 +70,7 @@ const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'obje
       const wants = n === 1 ? (quiet ? 2 : mute ? 3 : D % 2 ? 2 : 3) : -1, year = (D + n) % 3 === 1;
       let best = null, bs = -99;
       B.forEach((o, i) => {
-        if (used.includes(o.t) || (o.s !== '-' && o.s !== S)) return;
+        if (used.includes(o.t) || (o.s !== '-' && o.s !== S) || (!n && (o.g > 1 || o.visual === 'type'))) return;
         let v = this.dice(D * 3 + n, i); const k = seen[this.name(o.t)], ago = k === undefined ? 999 : D - k;
         if (ago < 360) v -= 5 + (360 - ago) / 30; if (o.s !== '-') v += year ? 1 : -1;
         if (ms.includes(o.m)) v -= 1; if (o.g > 0 && gs.includes(o.g)) v -= 2; if (wants >= 0) v += o.g === wants ? 2 : 0; else if (o.g > 0) v -= n ? .6 : .25;
@@ -62,13 +84,13 @@ const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'obje
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 3) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 4) return s.deck;
     // A visual revision is not a new day: keep the prompts, IDs, order and progress.
     // Previously kept archive leaves remain their original prints.
-    if (s.deck && s.deck.D === D && s.deck.v === 2) {
+    if (s.deck && s.deck.D === D && [2,3].includes(s.deck.v)) {
       if (this.revisedFrom === s.deck) return this.revisedDeck;
       const used = [], bank = new Map(this.bank().map((o) => [o.t, o]));
-      const L = s.deck.L.map((x) => {
+      const L = s.deck.v === 3 ? s.deck.L : s.deck.L.map((x) => {
         if (x.D !== D || x.of || x.ph === '*' || FIELD[x.ph]) { used.push(x.ph || x.a); return x; }
         const o = bank.get(x.t);
         if (o && o.visual === 'type') return { ...x, l: 'type', ph: null, a: null };
@@ -80,12 +102,12 @@ const LAY = ['plate', 'photo', 'object', 'date', 'plate', 'type', 'photo', 'obje
         return { ...x, l, ph: l === 'photo' ? key : null, a: l === 'photo' ? null : key };
       });
       this.revisedFrom = s.deck;
-      return this.revisedDeck = { ...s.deck, v: 3, L };
+      return this.revisedDeck = { ...s.deck, v: 4, L: s.deck.n === 0 ? this.visualOpening(L, D) : L };
     }
     if (this.made && this.made.D === D) return this.made;
     const L = this.pickDay(d, s.finds, s.seen || {});
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
-    return this.made = { D, v: 3, n: 0, L };
+    return this.made = { D, v: 4, n: 0, L };
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {
