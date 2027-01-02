@@ -130,7 +130,7 @@ export function planFor(place,wi,time){
  const own=place.home===wi&&place.note, all=own?own.clues:[...(place.clues?.[wi]||place.clues?.[0]||place.note.clues),...(place.extra||[])];
  const clues=all.slice(0,[1,2,3,4,4][time]);
  return {...place,wi,time,own:!!own,planId:place.id+':'+wi+':'+time,task:clues[0],three:clues,who:WHO[wi][0],duration:TIMES[time],
-  area:place.real?areaLabel(place.area,place.city):'Anywhere', mapUrl:mapFor(place), mapName:place.city==='Hangzhou'?'Amap':'Maps',alt:place.alt||(place.draw?'Drawing of ':'Reference photograph of ')+place.name,
+  area:place.real?areaLabel(place.area,place.city):'Anywhere', mapUrl:mapFor(place), mapName:place.city==='Hangzhou'?'Amap':'Maps',alt:place.alt||(place.draw?'Print of ':'Reference photograph of ')+place.name,
   timeNote:place.real?'Observation time at the place. Travel and queues are not included.':'Start wherever you are. No travel required.'};
 }
 // What is true today: the hour of the light, market days and seasons, in the time of that city.

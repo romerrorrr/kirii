@@ -2,7 +2,7 @@ import { Companions } from './companions.js';
 import { WHO, TIMES, MINUTES, CITIES, ALL_PLACES, cityAreas, hasCity, areaLabel, normalizeCity, locationMatch, recommend, planFor, today, lensNow, savedPlans, legacyPlan, elapsed, upgradeWalk, createWalk, pauseWalk } from './explore.js';
 import { plate, sunAt } from './plates.js';
 import { Studio } from './studio.js';
-import { printer } from './print.js';
+import { printer, printOne, BLANK } from './print.js';
 import { PHOTOS } from './photos.js';
 import { cityTiles, shadowNow, photoFile } from './tiles.js';
 import { smallSeason, moon, moonDots, sunArc, sunDay, lightNow, cityNow, hasLight } from './almanac.js';
@@ -119,7 +119,7 @@ export class App extends Companions {
       patGap: R.gaps.length > 0, gaps: R.gaps.map((g) => ({ t: g.t, go: g.go, act: () => { if (g.walk) return go('dial')(); this.setState({ mode: g.mode, ...(g.ask ? { ask: { t: g.ask, id: null, D: dk.D } } : {}) }); go('capture')(); } })) };
   }
   // the Studio borrows the city plates, and can hand over to any other screen
-  cityPlates(n) { const K = this.hung || (this.hung = new Map()), c = this.state.city; if (!K.has(c)) { const L = ALL_PLACES.filter((p) => p.city === c && p.draw), step = Math.max(1, Math.floor(L.length / n)); K.set(c, L.filter((p, i) => i % step === 0).slice(0, n).map((p) => { try { return { id: p.id, name: p.name, src: plate(p) }; } catch (e) { return null; } }).filter(Boolean)); } return K.get(c); }
+  cityPlates(n) { const K = this.hung || (this.hung = new Map()), c = this.state.city; if (!K.has(c)) { const L = ALL_PLACES.filter((p) => p.city === c && p.draw), step = Math.max(1, Math.floor(L.length / n)); K.set(c, L.filter((p, i) => i % step === 0).slice(0, n).map((p) => { try { return { id: p.id, name: p.name, src: PHOTOS[p.id] ? printOne(photoFile(p.id), p.draw[0], p.id).catch(() => plate(p)) : plate(p) }; } catch (e) { return null; } }).filter(Boolean)); } return K.get(c); }
   leaveTo(v, o) { this.goTo(v); if (o) this.setState(o); }
   showFind(id) { this.goTo('archive'); this.from = [150, 300, 90, 110]; this.setState({ tab: 'time', echo: id, zo: 1, ed: 0 }); }
   view() { return this.state.v || this.props.start || 'today'; }
@@ -221,9 +221,10 @@ export class App extends Companions {
       set({saved:next});
     };
     // drawn once a day, and only when a ticket is on screen
-    const drawing = (t) => { if (!['tickets','place'].includes(v)) return ''; const K = this.plates || (this.plates = new Map()), id = t.id + TD; if (!K.has(id)) { if (K.size > 24) K.delete(K.keys().next().value); try { K.set(id, plate({...t, month: today(t).month})); } catch (e) { return ''; } } return K.get(id); };
+    const drawing = (t) => { if (!['tickets','place'].includes(v)) return ''; if (PHOTOS[t.id]) return this.printed(t.id, photoFile(t.id), Number.isInteger(t.wi) ? t.wi : t.draw[0]); const K = this.plates || (this.plates = new Map()), id = t.id + TD; if (!K.has(id)) { if (K.size > 24) K.delete(K.keys().next().value); try { K.set(id, plate({...t, month: today(t).month})); } catch (e) { return ''; } } return K.get(id); };
+    const byLine = (t) => { const p = PHOTOS[t.id]; return { drawn: !!t.draw && t.real && !p, photo: !!p, by: p ? p[0] : '', lic: p ? p[1] : '', byUrl: p ? p[2] : '' }; };
     const present = (t, key=t.planId, origin='tickets') => {
-      const live = today(t); t = {...t, draw: t.draw || (ALL_PLACES.find((p) => p.id === t.id) || {}).draw, tag: live.tag, facts: live.facts, hasFacts: live.facts.length > 0, img: t.draw ? drawing(t) : t.img, drawn: !!t.draw && t.real};
+      const live = today(t); t = {...t, draw: t.draw || (ALL_PLACES.find((p) => p.id === t.id) || {}).draw, tag: live.tag, facts: live.facts, hasFacts: live.facts.length > 0, img: (t.draw ? drawing(t) : t.img) || BLANK, ...byLine(t)};
       const on = !!s.saved[key], green = t.c === '#C3CE79', ink = green ? '#171815' : '#F6F4EC';
       const cut = 'polygon(0 0,100% 0,100% 84%,0 100%)';
       return {...t,key,ink, saved:on, on:on?'true':'false', saveText:on?'Ticket saved':'Save ticket', aria:'View '+t.name, look:t.real ? 'View place' : 'See the walk',

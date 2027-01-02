@@ -39,6 +39,10 @@ const PRESS = [
  { bg: PAPER, run(x, { L, hue }) { lines(x, BLUE, 3.8, .5, (u, v) => (1 - at(L, u, v)) * .98 - .06, 1.6); lines(x, INK, 3.8, -.42, (u, v) => (.4 - at(L, u, v)) * 1.7); dots(x, WINE, 3.8, .1, (u, v) => at(hue.r, u, v) * (1 - at(L, u, v)) * .8, .7); } },
 ];
 
+/** An empty picture, for the moment before the ink. */
+export const BLANK = 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==';
+/** One print, for somebody who can wait. */
+export async function printOne(src, lens, seed) { const im = new Image(); im.src = src; await im.decode(); return press(im, lens, seed).toDataURL('image/png'); }
 /**
  * Prints on demand: the first call starts the work and answers '', and `ready` is told when there is something to show.
  * One at a time, so that a screen full of pictures never stops the finger.

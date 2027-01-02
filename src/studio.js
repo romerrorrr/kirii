@@ -96,7 +96,7 @@ export class Studio {
     const turn = this.turn = (this.turn || 0) + 1, plates = this.app.cityPlates ? this.app.cityPlates(5) : [], wall = new Map(); let c = 0;
     await Promise.all(Object.keys(PRINTS).map(async (n) => {
       const id = S.wall[n], f = id && finds.find((x) => x.id === id), p = PRINTS[n]; if (id === '') { wall.set(+n, { vacio: true }); return; }
-      const city = !f && p === 'city' ? plates[c++ % (plates.length || 1)] : null, src = f ? await shrink(id + (f.title || ''), f.img) : city ? city.src : 'assets/' + (p === 'city' ? 'k_ilsted' : p) + '.webp';
+      const city = !f && p === 'city' ? plates[c++ % (plates.length || 1)] : null, src = f ? await shrink(id + (f.title || ''), f.img) : city ? await city.src : 'assets/' + (p === 'city' ? 'k_ilsted' : p) + '.webp';
       wall.set(+n, src ? { src, cuando: f ? new Date(f.at || 1).toISOString() : '' } : { vacio: true });
     }));
     if (turn === this.turn && room) room.c.afiches(wall);

@@ -29,3 +29,5 @@ fit();
 
 const mist = document.getElementById('mist'); mist.classList.add('off'); setTimeout(() => mist.remove(), 700);
 if ('serviceWorker' in navigator && location.protocol === 'https:' || location.hostname === 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
+// Later, without hurry: the photographs of every city, so that Explore and Today also open without internet
+setTimeout(() => import('./pack.js').then((m) => m.bringPhotos(saved.city || 'Hangzhou')).catch(() => {}), 9000);

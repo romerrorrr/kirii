@@ -116,9 +116,52 @@ Photographs are cropped and resized for Today. The tea bowl drawer specimen is a
 - `assets/r2_i32e.webp`: [Close-up of Green Leaf Showing Veins](https://www.pexels.com/photo/close-up-of-green-leaf-showing-veins-36244803/); [Pexels License](https://www.pexels.com/license/).
 - `assets/r2_i33e.webp`: [Lonely White Chair in Dark Artistic Room](https://www.pexels.com/photo/lonely-white-chair-in-dark-artistic-room-36512195/); [Pexels License](https://www.pexels.com/license/).
 
-## Explore
+## Explore and Today, printed photographs
 
-Every card is a drawing made in code for Kiri (`src/plates.js`), one per place. Each card links to the source of its facts.
+Photographs from Wikimedia Commons, cropped and made small (`assets/ph/`). The phone prints them with two inks; nobody has redrawn them. Places without a photograph are drawn in code.
+
+- `bcn-can-framis`: [Barcelona - Museu Can Framis (3).jpg](https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Can_Framis_%283%29.jpg), Fred Romero, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- `bcn-poblenou-park`: [Parc del Centre del Poblenou; Barcelona.jpg](https://commons.wikimedia.org/wiki/File:Parc_del_Centre_del_Poblenou;_Barcelona.jpg), Christine  Zenino, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- `bcn-rubio-lluch`: [Antic hospital de la Santa Creu de Barcelona in el Raval, Barcelona, Catalonia, Spain, 2024 January.jpg](https://commons.wikimedia.org/wiki/File:Antic_hospital_de_la_Santa_Creu_de_Barcelona_in_el_Raval,_Barcelona,_Catalonia,_Spain,_2024_January.jpg), Ximonic (Simo Räsänen), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `bcn-sant-antoni`: [Mercat S Antoni.jpg](https://commons.wikimedia.org/wiki/File:Mercat_S_Antoni.jpg), Canaan, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `bcn-tres-xemeneies`: [024 Jardins de les Tres Xemeneies (Barcelona).jpg](https://commons.wikimedia.org/wiki/File:024_Jardins_de_les_Tres_Xemeneies_%28Barcelona%29.jpg), Enric, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `beishan`: [西湖 于北山街断桥附近望向西湖 01.jpg](https://commons.wikimedia.org/wiki/File:%E8%A5%BF%E6%B9%96_%E4%BA%8E%E5%8C%97%E5%B1%B1%E8%A1%97%E6%96%AD%E6%A1%A5%E9%99%84%E8%BF%91%E6%9C%9B%E5%90%91%E8%A5%BF%E6%B9%96_01.jpg), Liuxingy, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `bog-eje`: [Reflejo del Eje ambiental.JPG](https://commons.wikimedia.org/wiki/File:Reflejo_del_Eje_ambiental.JPG), Felipe Restrepo Acosta, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `bog-independencia`: [2017 Bogotá Torres del Parque desde el Parque de la Independencia.jpg](https://commons.wikimedia.org/wiki/File:2017_Bogot%C3%A1_Torres_del_Parque_desde_el_Parque_de_la_Independencia.jpg), Felipe Restrepo Acosta, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `bog-usaquen`: [Bogotá barrio Usaquén plaza.JPG](https://commons.wikimedia.org/wiki/File:Bogot%C3%A1_barrio_Usaqu%C3%A9n_plaza.JPG), Felipe Restrepo Acosta, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `bog-virgilio`: [Biblioteca Barco entrada - Bogotá.JPG](https://commons.wikimedia.org/wiki/File:Biblioteca_Barco_entrada_-_Bogot%C3%A1.JPG), Felipe Restrepo Acosta, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `bog-virrey`: [Canal parque El virrey 5582.jpg](https://commons.wikimedia.org/wiki/File:Canal_parque_El_virrey_5582.jpg), Felipe Restrepo Acosta, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `dadou`: [杭州香积寺大门.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E9%A6%99%E7%A7%AF%E5%AF%BA%E5%A4%A7%E9%97%A8.jpg), Liekkikoira, [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- `dub-basin`: [Blessington Street Basin - The Basin.jpg](https://commons.wikimedia.org/wiki/File:Blessington_Street_Basin_-_The_Basin.jpg), David Kernan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `dub-castle-garden`: [The Dubhlinn Gardens Dublin Castle 01.JPG](https://commons.wikimedia.org/wiki/File:The_Dubhlinn_Gardens_Dublin_Castle_01.JPG), J.-H. Janßen, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `dub-grand-canal`: [Grand Canal Square.jpg](https://commons.wikimedia.org/wiki/File:Grand_Canal_Square.jpg), Failte Ireland, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- `dub-iveagh`: [Iveagh Gardens, Dublin City Park.jpg](https://commons.wikimedia.org/wiki/File:Iveagh_Gardens,_Dublin_City_Park.jpg), Oliver Gargan, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `dub-smithfield`: [SMITHFIELD MARKET AREA (SMITHFIELD SQUARE - SMITHFIELD PLAZA)-164849.jpg](https://commons.wikimedia.org/wiki/File:SMITHFIELD_MARKET_AREA_%28SMITHFIELD_SQUARE_-_SMITHFIELD_PLAZA%29-164849.jpg), William Murphy, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- `fuyi`: [Fuyi Granary 08 2013-06.JPG](https://commons.wikimedia.org/wiki/File:Fuyi_Granary_08_2013-06.JPG), 猫猫的日记本, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `gongchen`: [20231122 Gongchen Bridge 01.jpg](https://commons.wikimedia.org/wiki/File:20231122_Gongchen_Bridge_01.jpg), Windmemories, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `guozhuang`: [Guozhuang in West Lake 2011-04.JPG](https://commons.wikimedia.org/wiki/File:Guozhuang_in_West_Lake_2011-04.JPG), 猫猫的日记本, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `hefang`: [Hefang Street, Hangzhou.jpg](https://commons.wikimedia.org/wiki/File:Hefang_Street,_Hangzhou.jpg), 钉钉, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `imperial`: [Southern Song Imperial Street, Hangzhou.jpg](https://commons.wikimedia.org/wiki/File:Southern_Song_Imperial_Street,_Hangzhou.jpg), 钉钉, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `lis-gulbenkian`: [Lake detail, Jardim da Fundação Calouste Gulbenkian, Lisbon, Portugal julesvernex2.jpg](https://commons.wikimedia.org/wiki/File:Lake_detail,_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg), Jules Verne Times Two / julesvernex2.com, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `lis-pavilion`: [Pala do Pavilhão de Portugal.jpg](https://commons.wikimedia.org/wiki/File:Pala_do_Pavilh%C3%A3o_de_Portugal.jpg), Pedro Simões from Lisboa, Portugal, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- `lis-principe-real`: [Cipres Portugues (Jardín Principe Real, Lisboa).jpg](https://commons.wikimedia.org/wiki/File:Cipres_Portugues_%28Jard%C3%ADn_Principe_Real,_Lisboa%29.jpg), Alatryste, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `lis-tapada`: [Tapada das Necessidades e Palácio.jpg](https://commons.wikimedia.org/wiki/File:Tapada_das_Necessidades_e_Pal%C3%A1cio.jpg), GualdimG, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `lis-torel`: [MIRADOURO DO JARDIM DO TOREL.jpg](https://commons.wikimedia.org/wiki/File:MIRADOURO_DO_JARDIM_DO_TOREL.jpg), Yair Haklai, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `lon-barbican`: [Barbican Estate Lakeside City of London 2026 10.jpg](https://commons.wikimedia.org/wiki/File:Barbican_Estate_Lakeside_City_of_London_2026_10.jpg), Julian Herzog (Website), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- `lon-coaldrops`: [Coal Drops Yard, King's Cross.jpg](https://commons.wikimedia.org/wiki/File:Coal_Drops_Yard,_King%27s_Cross.jpg), AndyScott, [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- `lon-dunstan`: [Gothic Arch St Dunstan-in-the-East (14087183767).jpg](https://commons.wikimedia.org/wiki/File:Gothic_Arch_St_Dunstan-in-the-East_%2814087183767%29.jpg), Images George Rex from London, England, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- `lon-gasholder`: [Gasholder Park, King's Cross, Gasholder No 8 circular path.jpg](https://commons.wikimedia.org/wiki/File:Gasholder_Park,_King%27s_Cross,_Gasholder_No_8_circular_path.jpg), AndyScott, [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- `lon-postman`: [Postman's Park Wall of Heroes.JPG](https://commons.wikimedia.org/wiki/File:Postman%27s_Park_Wall_of_Heroes.JPG), Iridescent, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `mad-anglona`: [Jardín del Príncipe de Anglona Madrid.jpg](https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_del_Pr%C3%ADncipe_de_Anglona_Madrid.jpg), Esetena, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `mad-arganzuela`: [Puente monumental del parque de Arganzuela.jpg](https://commons.wikimedia.org/wiki/File:Puente_monumental_del_parque_de_Arganzuela.jpg), Rick Ligthelm from Rotterdam, The Netherlands, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- `mad-matadero`: [Nave 16 del centro Cultural Matadero, Madrid.jpg](https://commons.wikimedia.org/wiki/File:Nave_16_del_centro_Cultural_Matadero,_Madrid.jpg), Vilacor, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `mad-moyano`: [Bookstalls in Madrid.JPG](https://commons.wikimedia.org/wiki/File:Bookstalls_in_Madrid.JPG), Daderot, Public domain
+- `mad-vistillas`: [Jardines de Las Vistillas (Madrid) 01.jpg](https://commons.wikimedia.org/wiki/File:Jardines_de_Las_Vistillas_%28Madrid%29_01.jpg), Luis García (Zaqarbal), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `manao`: [杭州北山街玛瑙寺连横纪念馆.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E5%8C%97%E5%B1%B1%E8%A1%97%E7%8E%9B%E7%91%99%E5%AF%BA%E8%BF%9E%E6%A8%AA%E7%BA%AA%E5%BF%B5%E9%A6%86.jpg), User:CatOnMars, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `qiaoxi`: [杭州桥西直街, 2021-11-13 01.jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E%E6%A1%A5%E8%A5%BF%E7%9B%B4%E8%A1%97,_2021-11-13_01.jpg), Siyuwj, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- `quyuan`: [Hangzhou-Lake.jpg](https://commons.wikimedia.org/wiki/File:Hangzhou-Lake.jpg), J. Patrick Fischer, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- `xiaohe`: [杭州. 运河水上巴士 （小河直街） - panoramio (1).jpg](https://commons.wikimedia.org/wiki/File:%E6%9D%AD%E5%B7%9E._%E8%BF%90%E6%B2%B3%E6%B0%B4%E4%B8%8A%E5%B7%B4%E5%A3%AB_%EF%BC%88%E5%B0%8F%E6%B2%B3%E7%9B%B4%E8%A1%97%EF%BC%89_-_panoramio_%281%29.jpg), Unknown, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- `yunqi`: [China Hangzhou Bamboo Lined Path at Yunqi.JPG](https://commons.wikimedia.org/wiki/File:China_Hangzhou_Bamboo_Lined_Path_at_Yunqi.JPG), zh:User:Mywood, Public domain
 
 ## Studio
 
