@@ -4,6 +4,8 @@ import { onTheStalls, comingDay, lookUp, yourShadow, colourNow } from './seasons
 import { sunAt } from './plates.js';
 import { PHOTOS } from './photos.js';
 
+// Small seasons that already have a good drawing in Explore
+const DRAWN = { 5: 'leaf', 10: 'blossom', 13: 'goose', 15: 'reeds', 31: 'lotusbridge', 48: 'heron', 58: 'neighbour', 59: 'persimmon', 64: 'antler' };
 const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const say = (t) => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()]; }, cap = (s) => s.charAt(0).toUpperCase() + s.slice(1), stop = (s) => s.replace(/[.\s]+$/, '') + '.';
 export const slug = (s) => s.replace(/,.*/, '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -17,7 +19,7 @@ const DUSK = ['Full moon', 'No moon tonight', 'The moon is growing', 'The moon i
 export function cityTiles(city, now = Date.now(), south = false) {
   const c = cityNow(city, now), L = [], month = MON[new Date(now).getMonth()], pic = (id, lens) => (PHOTOS[id] ? { id, lens } : null);
   // somewhere to go
-  const go = (p, k) => L.push({ id: 'p-' + p.id, k, v: p.name, place: p, pic: pic(p.id, p.draw ? p.draw[0] : 0) });
+  const go = (p, k) => L.push({ id: 'p-' + p.id, k, v: p.name, place: p, art: p, pic: pic(p.id, p.draw ? p.draw[0] : 0) });
   if (c.markets[0]) go(c.markets[0], 'Open today'); else if (c.season[0]) go(c.season[0], 'At its best'); else if (c.next) go(c.next.place, c.next.day === 'Tomorrow' ? 'Tomorrow' : 'On ' + c.next.day);
   // something to eat, and a colour to find
   const food = onTheStalls(city, now);
@@ -33,7 +35,7 @@ export function cityTiles(city, now = Date.now(), south = false) {
   const soon = comingDay(city, now, !south);
   if (soon) { const [v, ...rest] = soon.v.split(', '); L.push({ id: dayKey(soon.v), k: inDays(soon.in), v, pic: pic(dayKey(soon.v), 6), big: soon.in ? String(soon.in) : '', tone: '#761D29', say: (rest.length ? cap(rest.join(', ')) + '. ' : '') + 'It falls on ' + say(soon.at) + '.', ask: soon.ask, full: soon.ask }); }
   // the small season
-  if (!south) { const ko = smallSeason(now); L.push({ id: seasonKey(ko.n), k: 'Season, until ' + say(ko.to), v: ko.en, pic: pic(seasonKey(ko.n), 5), big: ko.jp.slice(0, 2), tone: '#C3CE79', say: 'The old calendar of Japan has 72 seasons, each about five days long. This is day ' + ko.day + ' of ' + ko.of + ', ' + ko.jp + '.', ask: ko.ask, full: ko.ask }); }
+  if (!south) { const ko = smallSeason(now); L.push({ id: seasonKey(ko.n), k: 'Season, until ' + say(ko.to), v: ko.en, art: DRAWN[ko.n] ? { id: seasonKey(ko.n), draw: [5, DRAWN[ko.n]], note: {}, plain: true } : null, pic: DRAWN[ko.n] ? null : pic(seasonKey(ko.n), 5), big: ko.jp.slice(0, 2), tone: '#C3CE79', say: 'The old calendar of Japan has 72 seasons, each about five days long. This is day ' + ko.day + ' of ' + ko.of + ', ' + ko.jp + '.', ask: ko.ask, full: ko.ask }); }
   const more = c.markets[0] ? c.markets[1] || c.season[0] : c.season[1]; if (more) go(more, more === c.markets[1] ? 'Open today' : 'At its best');
   // the first one goes across the page; so does the last when it would be left alone
   L.forEach((t, i) => { t.wide = i === 0 || (i === L.length - 1 && L.length % 2 === 0); });

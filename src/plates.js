@@ -294,7 +294,7 @@ export function plate(p, now = Date.now()) {
   const D = y.getImageData(0, 0, W, H).data;
   if (lens === 0) under(x, D, TONE, 7, 6);
   screen(x, D, 0, ink); screen(x, D, 1, acc);
-  if (lens === 5) months(x, p.note.months || [], p.month, ink, acc, bg);
+  if (lens === 5 && !p.plain) months(x, p.note.months || [], p.month, ink, acc, bg);
  } else if (lens === 2) {
   const odd = 4 + Math.floor(R() * 5), w = 104, h = 118, k = 2; x.lineJoin = x.lineCap = 'round';
   for (let i = 0; i < 12; i++) {

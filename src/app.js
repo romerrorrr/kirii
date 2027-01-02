@@ -80,7 +80,7 @@ export class App extends Companions {
   }
   tilePic(t, wide) {
     if (t.pic) return this.printed(t.pic.id, photoFile(t.pic.id), t.pic.lens, wide ? 430 : 260, wide ? 255 : 272);
-    if (!t.place || !t.place.draw) return null; const K = this.tileArt || (this.tileArt = new Map()), id = t.id + new Date(this.now ? this.now() : Date.now()).getMonth(); if (!K.has(id)) { if (K.size > 8) K.clear(); try { K.set(id, plate({ ...t.place, month: new Date().getMonth() + 1 })); } catch (e) { K.set(id, null); } } return K.get(id);
+    if (!t.art || !t.art.draw) return null; const K = this.tileArt || (this.tileArt = new Map()), id = t.id + new Date(this.now ? this.now() : Date.now()).getMonth(); if (!K.has(id)) { if (K.size > 8) K.clear(); try { K.set(id, plate({ ...t.art, month: new Date().getMonth() + 1 })); } catch (e) { K.set(id, null); } } return K.get(id);
   }
   get printed() { return this.press_ || (this.press_ = printer(() => { clearTimeout(this.inkT); this.inkT = setTimeout(() => this.setState({ ink: (this.state.ink || 0) + 1 }), 30); })); }
   /** The story behind a picture, and the way to go and look for it. */
