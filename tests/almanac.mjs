@@ -17,11 +17,11 @@ for (const [t, k] of [[Date.UTC(2027, 0, 7, 20, 24), 'fresh'], [Date.UTC(2027, 0
 assert.ok(moon(at(2027, 1, 2)).lit < 40); assert.equal(moonDots(180)[0], 'M-9 -9');
 for (const c of CITIES) { const d = sunDay(c, at(2027, 1, 2)); assert.ok(d.dawn < d.rise && d.rise < d.soft && d.soft < d.noon && d.noon < d.golden && d.golden < d.set && d.set < d.dark, c); assert.ok(sunArc(c, at(2027, 7, 2)).gold); for (let h = 0; h < 24; h++) { const l = lightNow(c, d.noon - 432e5 + h * 36e5); assert.ok(l.t.length <= 24 && l.say && l.films.every((f) => FILMS[f]), l.t); } }
 assert.equal(lightNow('Seoul'), null); assert.match(cityNow('Madrid', Date.UTC(2027, 0, 3, 11)).markets.map((p) => p.name).join(), /Rastro/);
-assert.match(onlyToday('Hangzhou', at(2027, 1, 22, 20)).t, /moon/); assert.ok(onlyToday('Hangzhou', at(2027, 1, 6)).ko === 66);
+assert.match(onlyToday('Hangzhou', at(2027, 1, 22, 20)).t, /moon/); assert.ok(onlyToday('Tokyo', at(2027, 1, 6)).ko === 66); assert.equal(onlyToday('Bogotá', at(2027, 8, 1, 12)).k, 'season');
 // Every drawer has its six kinds, and places to look for them in every city
 assert.deepEqual(Object.keys(KINDS), INITIAL_FAMILIES); for (const k of INITIAL_FAMILIES) { assert.equal(new Set(KINDS[k].kinds.map((x) => x.n)).size, 6); for (const c of CITIES) { assert.equal(placesFor(k, c).length, 2); drawerNow(k, c); } assert.deepEqual(placesFor(k, 'Seoul'), []); } assert.equal(FILMS.length, 12);
 // A day's deck can end with a leaf of its own, and finished or kept leaves are never replaced
-const mk = (date) => { const d = new Day({}); d.live = true; d.state = { finds: [], pages: [], seen: {}, city: 'Hangzhou' }; const R = Date; globalThis.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(date); } static now() { return date; } }; try { return d.dayDeck(); } finally { globalThis.Date = R; } };
+const mk = (date) => { const d = new Day({}); d.live = true; d.state = { finds: [], pages: [], seen: {}, city: 'Tokyo' }; const R = Date; globalThis.Date = class extends R { constructor(...a) { a.length ? super(...a) : super(date); } static now() { return date; } }; try { return d.dayDeck(); } finally { globalThis.Date = R; } };
 const deck = mk(at(2027, 1, 6)); assert.equal(deck.L.length, 3); assert.equal(deck.L[2].ko, 66); const face = new Day({}); face.state = { finds: [] }; assert.ok(face.face(deck.L[2], {}).ko && face.face(deck.L[2], {}).ring.includes('M'));
 // Reading the days
 const f = (i, tm, n) => ({ id: 'f' + i, at: at(2027, 1, 1 + i), d: '0' + (i + 1) + '.01.2027', tm, kind: 'photo', img: 'x', tags: [{ n }] }), R = readDays([f(0, '16:40', 'Cups'), f(1, '17:02', 'Cups'), f(2, '16:55', 'Signs'), f(3, '11:00', 'Cups'), f(4, '16:30', 'Cups')], [], 'Hangzhou', at(2027, 1, 6));

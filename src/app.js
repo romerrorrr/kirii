@@ -4,9 +4,10 @@ import { plate, sunAt } from './plates.js';
 import { Studio } from './studio.js';
 import { printer, printOne, BLANK } from './print.js';
 import { PHOTOS } from './photos.js';
-import { cityTiles, shadowNow, photoFile } from './tiles.js';
+import { cityTiles, shadowNow, noShadow, photoFile } from './tiles.js';
 import { smallSeason, moon, moonDots, sunArc, sunDay, lightNow, cityNow, hasLight } from './almanac.js';
 import { seasonWord, hearNow } from './seasons.js';
+import { citySeason } from './local.js';
 import { KINDS, kindKey, drawerNow, placesFor, FILMS } from './guide.js';
 import { readDays, hourDots, colourOf, ENOUGH } from './patterns.js';
 import { FAMILIES, INITIAL_FAMILIES, cleanFamily, familyKey, familyName, labelsOf, speciesIndex, drawerBox, drawerBottom } from './species.js';
@@ -64,10 +65,9 @@ export class App extends Companions {
   almanac(v, now, visit) {
     if (!this.live || v !== 'today') return { alm: false }; const city = this.state.city, key = city + Math.floor(now / 6e4);
     if (this.almKey !== key) {
-      const south = /Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
       const a = sunArc(city, now, 344, 96), sh = shadowNow(city, now), left = (x) => Math.max(0, Math.min(290, x - 18)), lab = 'position:absolute;top:100px;font:400 12px/1.3 var(--mono);color:#55564E;left:';
-      this.almKey = key; this.tiles = cityTiles(city, now, south);
-      this.almMade = { alm: true, almT: city + ' today', hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + Math.min(a.y, 84).toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), shade: !!sh, ...(sh ? { shB: sh.body, shC: sh.cast, shT: 'Your shadow is ' + sh.m + ' m long', shS: 'margin-top:4px;font:400 13px/1.4 var(--mono);color:#55564E;text-align:' + (sh.left ? 'left' : 'right') } : {}) };
+      this.almKey = key; this.tiles = cityTiles(city, now);
+      this.almMade = { alm: true, almT: city + ' today', hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + Math.min(a.y, 84).toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), noSun: sh ? '' : noShadow(city, now), shade: !!sh, ...(sh ? { shB: sh.body, shC: sh.cast, shT: 'Your shadow is ' + sh.m + ' m long', shS: 'margin-top:4px;font:400 13px/1.4 var(--mono);color:#55564E;text-align:' + (sh.left ? 'left' : 'right') } : {}) };
     }
     return { ...this.almMade, almL: this.tiles.map((t) => this.tile(t, visit)) };
   }
@@ -93,7 +93,7 @@ export class App extends Companions {
   lightLine(v, now, rec) {
     if (this.live && v === 'capture' && this.state.mode > 1) {
       if (this.state.mode === 2) return { hasLit: true, lit: 'Listen for ' + hearNow(this.state.city, now), litAria: 'What to listen for at this hour', litGo: () => {} };
-      const w = seasonWord(now); return { hasLit: true, lit: w.jp + ', ' + w.en, litAria: 'Word of the season: ' + w.ro + ', ' + w.en + '. Put it in the note', litGo: () => { const t = this.state.note || '', x = w.en.charAt(0).toUpperCase() + w.en.slice(1); if (!t.includes(x)) this.setState({ note: t ? t.replace(/\s*$/, '\n') + x : x + '. ' }); } };
+      const w = seasonWord(now, this.state.city); return { hasLit: true, lit: (w.jp ? w.jp + ', ' : '') + w.en, litAria: 'Word of the season: ' + (w.ro ? w.ro + ', ' : '') + w.en + '. Put it in the note', litGo: () => { const t = this.state.note || '', x = w.en.charAt(0).toUpperCase() + w.en.slice(1); if (!t.includes(x)) this.setState({ note: t ? t.replace(/\s*$/, '\n') + x : x + '. ' }); } };
     }
     const l = this.live && v === 'capture' ? lightNow(this.state.city, now) : null; if (!l) return { hasLit: false }; const N = ['Clear', 'Pixel', 'Ascii', 'Cloud', 'Ink', 'Thread', 'Fog', 'Riso', 'Contour', 'Stitch', 'Glass', 'Melt'], to = l.films[this.state.film === l.films[0] ? 1 : 0];
     return { hasLit: true, lit: l.t, tipC: 'Right now: ' + l.say.charAt(0).toLowerCase() + l.say.slice(1), litAria: l.t + '. Try ' + N[to], litGo: () => { if (rec) return; this.click(1900, .2); const from = this.state.ra; let end = -30 * to; while (end - from > 180) end -= 360; while (from - end > 180) end += 360; this.petEvent('film', to); this.ease(520, (x) => this.setState({ ra: from + (end - from) * x }), () => this.setState({ film: to, tip: true })); } };
@@ -106,8 +106,10 @@ export class App extends Companions {
       kindOn: !!q, kindT: q && q.n, kindHow: q && q.how, kindAsk: !!q && !id && list.length > 0, kindMine: list.slice().reverse().map((x) => ({ img: IT[x].img, aria: IT[x].t, go: () => put(x) })), kindOpen: !!id, kindFree: !!q && !id, kindSee: () => openItem(id)(), kindOff: () => put(null), kindSeek: () => { this.setState({ mode: 0, ask: { t: 'Still looking for: ' + q.n.toLowerCase(), id: null, kind: kindKey(fam, q.n), D: dk.D } }); go('capture')(); },
       nowLine: nw && nw.line, hasNear: near.length > 0, nearCity: s.city, nearL: near.map((p) => ({ n: p.name, k: today(planFor(p, p.home, 2), now).tag, go: () => visit(p) })) };
   }
+  // the season of the place where that day was spent, when it is known
+  seasonAt(g, noon) { const f = this.state.finds.find((x) => x.d === g.d && (x.city || x.walkCity || CITIES.includes(x.p))), c = f ? f.city || f.walkCity || f.p : this.state.city, z = citySeason(c, noon); return z ? z.name : smallSeason(noon).en; }
   // the sky of a day that is already in the archive
-  daySky(d, g, v) { if (!this.live || v !== 'archive' || !g.l.length) return {}; const noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21).getTime(), K = this.skies || (this.skies = new Map()); if (!K.has(g.d)) { const [mA, mB] = moonDots(moon(noon).age); K.set(g.d, { sky: true, mA, mB, ko: smallSeason(noon).en }); } return { ...K.get(g.d), skyS: 'position:absolute;left:22px;width:146px;top:' + (g.y + 186) + 'px' }; }
+  daySky(d, g, v) { if (!this.live || v !== 'archive' || !g.l.length) return {}; const noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 21).getTime(), K = this.skies || (this.skies = new Map()); if (!K.has(g.d)) { const [mA, mB] = moonDots(moon(noon).age); K.set(g.d, { sky: true, mA, mB, ko: this.seasonAt(g, noon) }); } return { ...K.get(g.d), skyS: 'position:absolute;left:22px;width:146px;top:' + (g.y + 186) + 'px' }; }
   // everything you kept, read as one thing
   patterns(v, IT, MEM, now, { go, openEcho, dk }) {
     const s = this.state; if (!this.live || v !== 'archive' || s.tab !== 'patterns' || s.q !== null) return { aPatterns: false }; const R = readDays(s.finds, s.walks, s.city, now), miss = ENOUGH - R.n, C = this.tones || (this.tones = new Map()), pics = s.finds.filter((f) => f.img).slice(-63);
@@ -329,7 +331,7 @@ export class App extends Companions {
     const chooseFamily = (n) => { if (sh.tags.some((q) => familyKey(q.n) === familyKey(n))) set({ familyPicker: false, familyQuery: '' }); else stick(n); };
     const canTag = sh.kind === 'photo' || sh.kind === 'frame';
     const putAway = () => { const id = sh.edit; set({ shot: null, tab: 'time' }); go('archive')(); set({ echo: id, zo: 1, ed: 0 }); };
-    const keep = () => { if (sh.edit) { set({ finds: s.finds.map((f) => f.id === sh.edit ? { ...f, title: sh.title.trim(), tags: sh.tags } : f) }); putAway(); return; } const w = s.walk, id = 'n' + (live ? Date.now().toString(36) : s.finds.length + 1); if (live && navigator.storage && navigator.storage.persist) navigator.storage.persist(); this.mind.shots++; const f = { ...sh, id, title: sh.title.trim(), d: TD, at: Date.now(), tm: clockNow(), p: w ? (w.plan.real ? w.plan.name : w.plan.city) : s.city, walk: w ? 'Detour ' + w.plan.no : null, ...(w ? {walkId:w.id,walkCity:w.plan.city,walkPlace:w.plan.name}:{}), ...(ask ? { ask: ask.t } : {}) }; if (ask && ask.kind) { const fam = ask.kind.split('/')[0]; delete f.ask; f.kindOf = ask.kind; if (!f.tags.some((t) => familyKey(t.n) === familyKey(fam))) f.tags = f.tags.concat([{ n: fam, x: 135, y: 130, r: 2 }]); } const mark = (L) => L.id === (ask && ask.id) ? { ...L, done: f.tm } : L, o = { ...(ask ? { ask: null, deck: { ...dk, L: dk.L.map(mark) }, pages: s.pages.map(mark) } : {}), finds: s.finds.concat([f]), shot: null, ...(ask && ask.kind && f.img ? { kinds: { ...s.kinds, [ask.kind]: id } } : {}) }; if (w) o.walk = { ...w, ids: w.ids.concat([id]) }; set(o); if (w) { go('walk')(); setTimeout(() => this.petEvent('save'), 300); } else { set({ tab: 'time' }); go('archive')(); } };
+    const keep = () => { if (sh.edit) { set({ finds: s.finds.map((f) => f.id === sh.edit ? { ...f, title: sh.title.trim(), tags: sh.tags } : f) }); putAway(); return; } const w = s.walk, id = 'n' + (live ? Date.now().toString(36) : s.finds.length + 1); if (live && navigator.storage && navigator.storage.persist) navigator.storage.persist(); this.mind.shots++; const f = { ...sh, id, title: sh.title.trim(), d: TD, at: Date.now(), tm: clockNow(), p: w ? (w.plan.real ? w.plan.name : w.plan.city) : s.city, walk: w ? 'Detour ' + w.plan.no : null, city: w ? w.plan.city : s.city, ...(w ? {walkId:w.id,walkCity:w.plan.city,walkPlace:w.plan.name}:{}), ...(ask ? { ask: ask.t } : {}) }; if (ask && ask.kind) { const fam = ask.kind.split('/')[0]; delete f.ask; f.kindOf = ask.kind; if (!f.tags.some((t) => familyKey(t.n) === familyKey(fam))) f.tags = f.tags.concat([{ n: fam, x: 135, y: 130, r: 2 }]); } const mark = (L) => L.id === (ask && ask.id) ? { ...L, done: f.tm } : L, o = { ...(ask ? { ask: null, deck: { ...dk, L: dk.L.map(mark) }, pages: s.pages.map(mark) } : {}), finds: s.finds.concat([f]), shot: null, ...(ask && ask.kind && f.img ? { kinds: { ...s.kinds, [ask.kind]: id } } : {}) }; if (w) o.walk = { ...w, ids: w.ids.concat([id]) }; set(o); if (w) { go('walk')(); setTimeout(() => this.petEvent('save'), 300); } else { set({ tab: 'time' }); go('archive')(); } };
 
     // Archive
     const openEcho = (id) => (e) => { const r = e.currentTarget.getBoundingClientRect(), q = k(e); this.hush(); this.from = [(r.left - q.l) / q.z, (r.top - q.t) / q.z, r.width / q.z, r.height / q.z]; set({ echo: id, zo: 0, ed: 0, play: null, say: null }); this.ease(340, (x) => set({ zo: x })); };

@@ -3,11 +3,12 @@
 // All of it is worked out on the phone from the date and the city.
 import { moon, sunDay, koAt } from './almanac.js';
 import { cityDay, normalizeCity } from './explore.js';
+import { fruitNow, citySeason } from './local.js';
 
 const DAY = 864e5, MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const rows = (t) => t.trim().split('\n').map((l) => l.split('|'));
 
-// One thing that is good to eat each month, by city. Bogotá is not here: near the equator the harvest follows the altitude, not the month.
+// One thing that is good to eat each month, by city. In Bogotá the harvest follows the altitude, not the month, so its fruit takes turns (see local.js).
 const STALLS = {
   Hangzhou: 'Winter bamboo shoots|Shepherd’s purse|Spring bamboo shoots|The first Longjing tea|Loquats from Tangqi|Yangmei berries|Lotus seed pods|Water caltrops|Osmanthus flowers|Hairy crab|Lotus root|Salted duck hung to dry',
   Tokyo: 'Strawberries|Nanohana, rape blossoms|Clams|Bamboo shoots|The first bonito|Green plums|Edamame|Peaches|Nashi pears|Chestnuts|Persimmons|Yuzu',
@@ -19,7 +20,7 @@ const STALLS = {
 };
 const WAYS = ['Find the one nobody would pick.', 'Photograph them in the seller’s hands.', 'Find them in a bag, going home.', 'Keep the price, written by hand.', 'Photograph the pile before it goes down.'];
 export function onTheStalls(city, now = Date.now()) {
-  const L = STALLS[normalizeCity(city)]; if (!L) return null; const t = cityDay(city, now), v = L.split('|')[t.month - 1], w = WAYS[Math.floor(now / DAY) % WAYS.length]; return { v, s: 'On the stalls in ' + MON[t.month - 1] + '. ' + w, ask: v.replace(/,.*/, '') + '. ' + w };
+  const c = normalizeCity(city), L = STALLS[c]; if (!L && c !== 'Bogotá') return null; const t = cityDay(c, now), v = L ? L.split('|')[t.month - 1] : fruitNow(now), w = WAYS[Math.floor(now / DAY) % WAYS.length]; return { v, s: 'On the stalls in ' + MON[t.month - 1] + '. ' + w, ask: v.replace(/,.*/, '') + '. ' + w };
 }
 
 // ---- the calendar. Lunar days come from the calendar every browser already has
@@ -198,7 +199,7 @@ const WORDS = rows(`初空|hatsuzora|the first sky of the year
 山眠る|yama nemuru|the mountain sleeps
 北風|kitakaze|wind from the north
 年忘|toshiwasure|forgetting the year`);
-export function seasonWord(now = Date.now()) { const d = new Date(now), [jp, ro, en] = WORDS[d.getMonth() * 3 + Math.min(2, Math.floor((d.getDate() - 1) / 10))]; return { jp, ro, en }; }
+export function seasonWord(now = Date.now(), city = 'Tokyo') { const z = citySeason(city, now); if (z) return { jp: z.jp || '', ro: '', en: z.name }; const d = new Date(now), [jp, ro, en] = WORDS[d.getMonth() * 3 + Math.min(2, Math.floor((d.getDate() - 1) / 10))]; return { jp, ro, en }; }
 
 // ---- what can be heard at this hour
 const HEAR = { blue0: ['the first bird, before the sun', 'a shutter going up', 'the street before its first car'], gold0: ['cups being put down', 'a broom outside', 'doors, one after another'], day: ['three kinds of steps', 'a machine that hums one note', 'somebody selling something', 'water inside a wall', 'a language you do not speak', 'a place where the noise stops'], gold1: ['keys', 'a ball against a wall', 'the last deliveries'], blue1: ['birds arguing over a tree', 'lamps when they turn on', 'a kitchen from the street'], night: ['a fridge through a door', 'one person walking', 'something far away', 'the hum under the quiet'] };

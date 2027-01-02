@@ -3,6 +3,7 @@ import { BANK } from './invitations.js';
 import { FIELD, VARIANTS, PHOTO_PLATES } from './field-images.js';
 import { familySubject, familyKey, labelsOf } from './species.js';
 import { KO, onlyToday } from './almanac.js';
+import { zoneOf } from './local.js';
 
 // Today: which leaves each day brings, how they look, and the prints on them
 export class Day extends DCLogic {
@@ -40,7 +41,7 @@ export class Day extends DCLogic {
   epoch(d) { return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); }
   // winter, spring, summer, autumn where the phone is; no seasons near the equator
   season(d, zone) {
-    const z = zone || (this.live ? Intl.DateTimeFormat().resolvedOptions().timeZone || '' : '');
+    const z = zone || (this.live && zoneOf(this.state.city)) || (this.live ? Intl.DateTimeFormat().resolvedOptions().timeZone || '' : '');
     if (/Bogota|Lima|Guayaquil|Caracas|Panama|Costa_Rica|Singapore|Kuala|Jakarta|Makassar|Manila|Bangkok|Saigon|Ho_Chi|Colombo|Nairobi|Lagos|Accra|Honolulu|Manaus|Fortaleza|Recife|Bahia|Puerto_Rico|Santo_Domingo/.test(z)) return '-';
     const south = /Australia|Auckland|Chatham|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Asuncion|Johannesburg|Maputo|Harare|Windhoek|La_Paz|Campo_Grande|Cuiaba|Porto_Velho/.test(z);
     const q = Math.floor(((d.getMonth() * 30.5 + d.getDate() + 10) % 366) / 91.5); return 'wpua'[(q + (south ? 2 : 0)) % 4];
@@ -127,7 +128,7 @@ export class Day extends DCLogic {
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 7) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 7) return !this.live || s.deck.city === s.city ? s.deck : this.otherCity(s.deck, d, D);
     // the last leaf of an open day can still become the one that belongs only to today
     if (s.deck && s.deck.D === D && s.deck.v === 6) {
       if (this.revisedFrom === s.deck) return this.revisedDeck;
@@ -168,15 +169,22 @@ export class Day extends DCLogic {
       this.revisedFrom = s.deck;
       return this.revisedDeck = { ...s.deck, v: 6, L: this.visualOpening(refreshed, D, s.deck.n, s.finds) };
     }
-    if (this.made && this.made.D === D) return this.made;
+    if (this.made && this.made.D === D && (!this.live || this.made.city === s.city)) return this.made;
     let L = this.pickDay(d, s.finds, s.seen || {}); if (this.live) L = this.special(L, d, D);
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
     if (!this.live) for (let i=0, off=[]; i<L.length; i++) { const x=L[i], key=x.ph||x.a; if (VARIANTS[key]) { const [k,l]=this.visualVariant(key,x.l,D,off,x.t); L[i]={...x,l,ph:l==='photo'?k:null,a:l==='photo'?null:k}; } off.push(L[i].ph||L[i].a); }
-    return this.made = { D, v: this.live ? 7 : 6, n: 0, L: this.visualOpening(L,D,0,s.finds) };
+    return this.made = { D, v: this.live ? 7 : 6, n: 0, ...(this.live ? { city: s.city } : {}), L: this.visualOpening(L,D,0,s.finds) };
+  }
+  // the same day in another city: what was done or kept stays, and the rest is chosen again for the new place
+  otherCity(deck, d, D) {
+    const s = this.state, key = s.city + '|' + D; if (this.movedFrom === deck && this.movedKey === key) return this.movedDeck;
+    const seen = Object.fromEntries(Object.entries(s.seen || {}).filter((q) => q[1] !== D)), fresh = this.visualOpening(this.special(this.pickDay(d, s.finds, seen), d, D), D, 0, s.finds), kept = new Set((s.pages || []).map((p) => p.id)), stay = (x, i) => x.done || i < deck.n || kept.has(x.id);
+    const held = new Set(deck.L.filter(stay).map((x) => x.t)), L = deck.L.map((x, i) => (stay(x, i) ? x : fresh[i] && !held.has(fresh[i].t) ? fresh[i] : fresh.find((q) => !held.has(q.t) && !fresh.slice(0, deck.L.length).includes(q)) || (x.k ? fresh.find((q) => !held.has(q.t)) || x : x)));
+    this.movedFrom = deck; this.movedKey = key; return this.movedDeck = { ...deck, city: s.city, L };
   }
   // one of the three may belong to this day alone: a small season, a moon, a market, the hour of the light
   special(L, d, D) {
-    const o = onlyToday(this.state.city, d.getTime(), !/Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') && this.season(d) !== '-'); if (!o || L.length < 3) return L;
+    const o = onlyToday(this.state.city, d.getTime()); if (!o || L.length < 3) return L;
     const x = this.dressLeaf(o, 2, D, o.y, L.slice(0, 2).map((q) => q.ph || q.a)); return L.slice(0, 2).concat([{ ...x, k: o.k, ...(o.ko !== undefined ? { ko: o.ko } : {}), ...(o.place ? { place: o.place } : {}) }]);
   }
   // what the archive says about you, once there is enough in it

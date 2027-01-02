@@ -2,6 +2,7 @@
 // Everything is worked out on the phone from the date and the place.
 import { sunAt, dusk } from './plates.js';
 import { ALL_PLACES, CITIES, cityDay, normalizeCity } from './explore.js';
+import { wall, citySeason } from './local.js';
 
 // The 72 small seasons of the Japanese almanac, about five days each. They start where the sun is at 315 degrees, early in February.
 // name | what happens | letter of what it asks for (p photo, f video, s sound, n note) | drawing | what to do with it
@@ -146,11 +147,12 @@ export function cityNow(city, now = Date.now()) {
 }
 
 // One leaf that only makes sense today. The rarest thing wins: the moon, then a market, then the light; the small season the rest of the time.
-export function onlyToday(city, now = Date.now(), north = true) {
-  const D = Math.round(Date.UTC(new Date(now).getFullYear(), new Date(now).getMonth(), new Date(now).getDate()) / DAY), m = moon(now), c = cityNow(city, now), d = sunDay(city, now), ko = smallSeason(now);
+export function onlyToday(city, now = Date.now()) {
+  const D = Math.round(Date.UTC(new Date(now).getFullYear(), new Date(now).getMonth(), new Date(now).getDate()) / DAY), m = moon(now), c = cityNow(city, now), d = sunDay(city, now), z = citySeason(city, now), ko = z ? null : smallSeason(wall(city, now));
   if (m.isFull) return { g: 0, m: 'moon', t: 'Full moon tonight. Find something lit only by it.', y: 'Only tonight', k: 'moon' };
   if (m.isNew) return { g: 0, m: 'moon', t: 'No moon tonight. Find the darkest place near you.', y: 'Only tonight', k: 'moon' };
-  if (north && ko.day === 1) return { ...season(ko), k: 'ko' };
+  if (z && z.first) return { g: 0, m: z.m, t: z.ask, y: z.name, k: 'season' };
+  if (ko && ko.day === 1) return { ...season(ko), k: 'ko' };
   if (c.markets.length && D % 2 === 0) { const p = c.markets[D % c.markets.length]; return { g: 0, m: 'cup', t: p.name + ' is on today. Bring back the odd one out.', y: 'Only today', k: 'market', place: p.id }; }
   if (d && D % 3 === 1) return { g: 0, m: 'sun', t: 'At ' + d.hour.golden + ' the light turns gold. Be outside by then.', y: 'Until ' + d.hour.set, k: 'light' };
   if (d && D % 6 === 3) return { g: 0, m: 'shade', t: 'Shadows are at their longest from ' + d.hour.golden + '. Keep one without its owner.', y: 'Until ' + d.hour.set, k: 'light' };
