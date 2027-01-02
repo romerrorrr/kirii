@@ -2,8 +2,11 @@ import { Companions } from './companions.js';
 import { WHO, TIMES, MINUTES, CITIES, ALL_PLACES, cityAreas, hasCity, areaLabel, normalizeCity, locationMatch, recommend, planFor, today, lensNow, savedPlans, legacyPlan, elapsed, upgradeWalk, createWalk, pauseWalk } from './explore.js';
 import { plate, sunAt } from './plates.js';
 import { Studio } from './studio.js';
+import { printer } from './print.js';
+import { PHOTOS } from './photos.js';
+import { cityTiles, shadowNow, photoFile } from './tiles.js';
 import { smallSeason, moon, moonDots, sunArc, sunDay, lightNow, cityNow, hasLight } from './almanac.js';
-import { onTheStalls, comingDay, lookUp, yourShadow, colourNow, seasonWord, hearNow } from './seasons.js';
+import { seasonWord, hearNow } from './seasons.js';
 import { KINDS, kindKey, drawerNow, placesFor, FILMS } from './guide.js';
 import { readDays, hourDots, colourOf, ENOUGH } from './patterns.js';
 import { FAMILIES, INITIAL_FAMILIES, cleanFamily, familyKey, familyName, labelsOf, speciesIndex, drawerBox, drawerBottom } from './species.js';
@@ -59,21 +62,32 @@ export class App extends Companions {
   }
   // ---- what kind of day it is, told differently on each screen ---------------
   almanac(v, now, visit) {
-    if (!this.live || v !== 'today') return { alm: false }; const key = this.state.city + Math.floor(now / 6e4); if (this.almKey === key) return { ...this.almMade, almR: this.almMade.almR.map((x) => ({ ...x, go: x.act || (x.p ? () => visit(x.p) : () => {}) })) };
-    const MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], say = (t) => { const d = new Date(t); return d.getDate() + ' ' + MON[d.getMonth()]; }, city = this.state.city, ko = smallSeason(now), m = moon(now), c = cityNow(city, now), a = sunArc(city, now, 344, 96), [moonA, moonB] = moonDots(m.age), link = 'text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;text-decoration-color:#A6A79D', R = [];
-    const south = /Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
-    if (c.markets.length) c.markets.slice(0, 2).forEach((p, i) => R.push({ k: i ? '' : 'On today', v: p.name, s: p.note.facts[0] || '', p, u: link })); else if (c.next) R.push({ k: 'Market', v: c.next.place.name, s: c.next.day, p: c.next.place, u: link });
-    c.season.slice(0, 2).forEach((p, i) => R.push({ k: i ? '' : 'At its best', v: p.name, s: 'Good in ' + MON[new Date(now).getMonth()], p, u: link }));
-    if (!south) R.push({ k: 'Season', v: ko.en, s: ko.jp + ', until ' + say(ko.to) + '. One of the 72 small seasons of Japan' });
-    // what is worth going out for, each with something to look for
-    const hunt = (o) => () => { const dk = this.dayDeck(); this.setState({ mode: 0, ask: { t: o.ask, id: null, D: dk.D, hue: o.hue || null } }); this.goTo('capture'); }, E = [], food = onTheStalls(city, now), soon = comingDay(city, now, !south), sky = lookUp(city, now), hue = south ? null : colourNow(now);
-    if (sky) E.push({ k: 'Look up', v: sky.v, s: sky.s, act: hunt(sky), u: link }); if (soon) E.push({ k: 'Coming', v: soon.v, s: soon.s, act: hunt(soon), u: link }); if (food) E.push({ k: 'To eat', v: food.v, s: food.s, act: hunt(food), u: link });
-    if (hue) E.push({ k: 'Colour', v: hue.n, s: hue.jp + ', ' + hue.en + '. Hunt for it', act: hunt({ ask: 'Find ' + hue.n + ', ' + hue.en + '.', hue: hue.hex }), u: link, sw: 'position:absolute;right:0;top:4px;width:46px;height:34px;background:' + hue.hex + ';box-shadow:0 0 0 1px #CFCBBD' });
-    R.splice(south ? R.length : R.length - 1, 0, ...E); const shade = yourShadow(city, now, sunAt);
-    R.push({ k: 'Moon', v: m.name, s: m.lit + '% lit. ' + m.next[0] + ' on ' + say(m.next[1]) });
-    const left = (x) => Math.max(0, Math.min(290, x - 18)), lab = 'position:absolute;top:100px;font:400 12px/1.3 var(--mono);color:#55564E;left:';
-    this.almKey = key; this.almMade = { alm: true, almT: city + ' today', moonA, moonB, hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), almR: R, shade: shade ? 'Your shadow: ' + shade.m + ' m, pointing ' + shade.to : null };
-    return this.almanac(v, now, visit);
+    if (!this.live || v !== 'today') return { alm: false }; const city = this.state.city, key = city + Math.floor(now / 6e4);
+    if (this.almKey !== key) {
+      const south = /Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
+      const a = sunArc(city, now, 344, 96), sh = shadowNow(city, now), left = (x) => Math.max(0, Math.min(290, x - 18)), lab = 'position:absolute;top:100px;font:400 12px/1.3 var(--mono);color:#55564E;left:';
+      this.almKey = key; this.tiles = cityTiles(city, now, south);
+      this.almMade = { alm: true, almT: city + ' today', hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), shade: !!sh, ...(sh ? { shB: sh.body, shC: sh.cast, shT: 'Your shadow is ' + sh.m + ' m long', shS: 'margin-top:4px;font:400 13px/1.4 var(--mono);color:#55564E;text-align:' + (sh.left ? 'left' : 'right') } : {}) };
+    }
+    return { ...this.almMade, almL: this.tiles.map((t) => this.tile(t, visit)) };
+  }
+  /** One picture of the day: a print, a colour, the sky, or big type when there is no picture. */
+  tile(t, visit) {
+    const w = t.wide ? 344 : 168, h = t.wide ? 204 : 176, img = this.tilePic(t, t.wide), flat = t.hex || (t.night ? '#171815' : t.tone || (img === null ? '#DAD6C8' : '#E4E1D6')), big = !img && !t.night && t.big || '';
+    return { id: t.id, k: t.k, v: t.v, go: t.place ? () => visit(t.place) : () => this.setState({ sheet: 'tile', tileId: t.id }), img: img || '', big, sky: !!t.night, A: t.A || 'M-9 -9', B: t.B || 'M-9 -9', rain: !!t.rain,
+      s: 'display:block;text-align:left;width:' + w + 'px', box: 'position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;width:' + w + 'px;height:' + h + 'px;background:' + flat, pic: 'position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover',
+      bigS: 'font:400 ' + (big.length > 3 ? 40 : big.length > 2 ? 48 : 64) + 'px/1 var(--serif);letter-spacing:-1px;color:' + (t.pale || (t.tone === '#761D29' ? '#F6F4EC' : '#171815')), skyBox: t.wide ? '-62 -40 220 130' : '-22 -22 140 140', vS: 'display:block;margin-top:1px;font:400 ' + (t.wide ? 26 : 21) + 'px/1.12 var(--serif);letter-spacing:-.6px;text-wrap:balance' };
+  }
+  tilePic(t, wide) {
+    if (t.pic) return this.printed(t.pic.id, photoFile(t.pic.id), t.pic.lens, wide ? 430 : 260, wide ? 255 : 272);
+    if (!t.place || !t.place.draw) return null; const K = this.tileArt || (this.tileArt = new Map()), id = t.id + new Date(this.now ? this.now() : Date.now()).getMonth(); if (!K.has(id)) { if (K.size > 8) K.clear(); try { K.set(id, plate({ ...t.place, month: new Date().getMonth() + 1 })); } catch (e) { K.set(id, null); } } return K.get(id);
+  }
+  get printed() { return this.press_ || (this.press_ = printer(() => { clearTimeout(this.inkT); this.inkT = setTimeout(() => this.setState({ ink: (this.state.ink || 0) + 1 }), 30); })); }
+  /** The story behind a picture, and the way to go and look for it. */
+  tileSheet(s) {
+    const t = s.sheet === 'tile' && (this.tiles || []).find((x) => x.id === s.tileId); if (!t) return { sTile: false }; const img = this.tilePic(t, t.wide), ph = t.pic && PHOTOS[t.pic.id];
+    return { sTile: true, tiK: t.k, tiV: t.v, tiSay: t.say, tiAsk: t.ask, tiImg: img || '', tiFlat: !img && !t.night, tiFlatS: 'display:flex;align-items:center;justify-content:center;height:150px;margin:-24px -23px 20px;background:' + (t.hex || t.tone || '#DAD6C8') + ';color:' + (t.pale || (t.tone === '#761D29' ? '#F6F4EC' : '#171815')) + ';font:400 76px/1 var(--serif)', tiBig: t.big || '', tiBy: ph ? 'Photograph: ' + ph[0] + ', ' + ph[1] : '', tiUrl: ph ? ph[2] : '',
+      tiGo: () => { const dk = this.dayDeck(); this.setState({ sheet: null, mode: 0, ask: { t: t.full, id: null, D: dk.D, hue: t.hue || null } }); this.goTo('capture'); } };
   }
   // the light in the camera, and the film it suits: a tap turns the wheel to it
   lightLine(v, now, rec) {
@@ -481,7 +495,7 @@ export class App extends Companions {
 
       dayRoom: 'position:relative;height:' + (s.samples ? 1004 : 706) + 'px', hasWhere: !!(page && page.place && placeById(page.place)), toWhere: () => visit(placeById(page.place)), ...this.almanac(v, clockNowMs, visit),
       nav: NAV.map((n) => { const on = top === n[1] || (n[1] === 'dial' && top === 'explore'); return { name: n[0], go: go(n[1] === 'dial' && s.walk ? 'walk' : n[1]), d: on ? n[3] : n[2], e: on ? n[5] : n[4], w: n[6], ink: n[1] === 'capture' ? '#761D29' : '#171815', cur: on ? 'page' : 'false', style: 'font:400 11px/1 var(--mono);height:11px;color:#171815;opacity:' + (on ? 1 : 0) }; }),
-      sheet: !!s.sheet, sCity: s.sheet === 'city', sSet: s.sheet === 'set', openSettings: () => set({ sheet: 'set' }), closeSheet: () => {this.geoSeq=(this.geoSeq||0)+1;set({sheet:null});},
+      sheet: !!s.sheet, sCity: s.sheet === 'city', sSet: s.sheet === 'set', ...this.tileSheet(s), openSettings: () => set({ sheet: 'set' }), closeSheet: () => {this.geoSeq=(this.geoSeq||0)+1;set({sheet:null});},
       draft:s.draft,typeCity:(e)=>set({draft:e.target.value.slice(0,50)}),setCity:chooseCity,locate,locateStatus:s.locateStatus,cityOptions:CITIES.map(city=>({city,on:s.city===city?'true':'false',style:'min-height:38px;padding:0 10px;border:1px solid '+(s.city===city?'#173CAD':'#A6A79D')+';background:'+(s.city===city?'#173CAD':'transparent')+';color:'+(s.city===city?'#EFEDE4':'#171815')+';font:400 14px/1 var(--serif)',choose:()=>chooseGuide(city)})),areaOptions:hasCity(s.city)?cityAreas(s.city).map(([id,label])=>({label,on:s.area===id?'true':'false',choose:()=>chooseArea(id)})):[]
     };
   }

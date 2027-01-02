@@ -36,6 +36,9 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/app.js` | Estado, navegación y gestos |
 | `src/explore-lenses.js`, `src/explore.js` | Los lugares y cómo los elige cada perspectiva |
 | `src/plates.js` | Los dibujos en código de Explore |
+| `src/print.js` | Imprime una foto con dos tintas en el celular: un filtro por cada lente de Explore |
+| `src/tiles.js` | Las piezas de Today: qué hay hoy en la ciudad, una imagen y una línea por cosa |
+| `src/photos.js` | Qué fotos hay y de quién son |
 | `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
 | `src/invitations.js` | Las 400 invitaciones, una por línea; se editan a mano |
 | `src/almanac.js` | Qué clase de día es: sol, luna, las 72 microtemporadas, mercados y lo que está en su mejor momento |
