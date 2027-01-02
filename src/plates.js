@@ -296,15 +296,15 @@ export function plate(p, now = Date.now()) {
   screen(x, D, 0, ink); screen(x, D, 1, acc);
   if (lens === 5 && !p.plain) months(x, p.note.months || [], p.month, ink, acc, bg);
  } else if (lens === 2) {
-  const odd = 4 + Math.floor(R() * 5), w = 104, h = 118, k = 2; x.lineJoin = x.lineCap = 'round';
-  for (let i = 0; i < 12; i++) {
-   const a = 51 + (i % 4) * 96, b = 62 + Math.floor(i / 4) * 116, hot = i === odd, seed = Math.floor(R() * 1e9), draw = (g, c) => things(name, g, dice(seed), i, c);
+  const big = p.draw[2] === 3, odd = big ? 1 : 4 + Math.floor(R() * 5), w = 104, h = 118, k = big ? 5 : 2; x.lineJoin = x.lineCap = 'round';
+  for (let i = 0; i < (big ? 3 : 12); i++) {
+   const a = big ? 68 + i * 127 : 51 + (i % 4) * 96, b = big ? 190 : 62 + Math.floor(i / 4) * 116, hot = i === odd, seed = Math.floor(R() * 1e9), draw = (g, c) => things(name, g, dice(seed), i, c);
    const [m, g, I] = solid((q) => draw(q, '#000'), w, h, k), A = I.data;
-   x.save(); x.translate(a, b); if (hot) { x.rotate(.16); x.scale(1.13, 1.13); } else x.scale(1.06, 1.06);
+   x.save(); x.translate(a, b); if (big) x.scale(2.8, 3.9); else if (hot) { x.rotate(.16); x.scale(1.13, 1.13); } else x.scale(1.06, 1.06);
    g.setTransform(1, 0, 0, 1, 0, 0); g.putImageData(I, 0, 0); g.globalCompositeOperation = 'source-in'; g.fillStyle = hot ? acc : TONE; g.fillRect(0, 0, m.width, m.height); x.drawImage(m, -w / 2 + 3.5, -h / 2 + 3, w, h);
    x.fillStyle = hot ? LEAF : ink; x.beginPath(); for (let v = -h / 2; v < h / 2; v += 2.5) for (let u = -w / 2 + ((v * 2 / 5 + h) % 2 | 0) * 1.25; u < w / 2; u += 2.5) { const p = ((v + h / 2) * k | 0) * m.width + ((u + w / 2) * k | 0); if (!A[p * 4 + 3]) continue; const t = Math.max(0, (u + v + 8) / 62); if (t < .03) continue; const r = Math.min(1, Math.sqrt(t * .6)) * (hot ? 1 : 1.25); x.moveTo(u + r, v); x.arc(u, v, r, 0, T); } x.globalAlpha = hot ? .55 : 1; x.fill(); x.globalAlpha = 1;
-   x.lineWidth = hot ? 2.4 : 1.9; draw(x, ink); x.restore();
-   x.fillStyle = hot ? acc : ink; x.font = '400 10px "DM Mono",monospace'; x.textAlign = 'center'; x.fillText(String(i + 1).padStart(2, '0'), a, b + 54);
+   x.lineWidth = big ? 1 : hot ? 2.4 : 1.9; draw(x, ink); x.restore();
+   x.fillStyle = hot ? acc : ink; x.font = '400 10px "DM Mono",monospace'; x.textAlign = 'center'; x.fillText(String(i + 1).padStart(2, '0'), a, big ? 372 : b + 54);
   }
  } else if (lens === 3) pattern(name, x, R, LEAF, acc);
  else drift(name, x, R, INK, BLUE, p.draw[2]);
