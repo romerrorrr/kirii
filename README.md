@@ -81,7 +81,7 @@ El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en
 
 ## Illumi
 
-En [Illumi](https://github.com/romerrorrr/illumi) cada referente, imagen y frase subrayada tiene un botón, “Llevar a Kiri”. Aquí llegan al Studio: **la mesa de un proyecto → Add → References**, donde se pega una vez la misma llave que usa Illumi. El cierre de una ruta, un tema del gusto o el proyecto del año llegan como proyectos nuevos, con la mesa puesta.
+En [Illumi](https://github.com/romerrorrr/illumi) cada referente, imagen y frase subrayada tiene un botón, “Llevar a Kiri”. Aquí llegan al Studio: **Projects → From Illumi**, donde se pega una vez la misma llave que usa Illumi. El cierre de una ruta, un tema del gusto o el proyecto del año llegan como proyectos nuevos, con la mesa puesta.
 
 ## Cómo se construye el cuarto
 
