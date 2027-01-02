@@ -56,8 +56,6 @@ for id, c in C.items():
         m = i.get('extmetadata', {}); lic = clean(m.get('LicenseShortName', {}).get('value'))
         if min(i['width'], i['height']) < 420 or not FREE.match(lic) or max(i['width'], i['height']) > 3.2 * min(i['width'], i['height']): continue
         k = len(got)
-        try: open(f'{out}/{id}_{k}.jpg', 'wb').write(get(i.get('thumburl') or i['url']))
-        except Exception as e: print('!', id, f, e, flush=True); continue
-        got.append(dict(title='File:' + f, author=clean(m.get('Artist', {}).get('value'))[:80] or 'Unknown', licence=lic, page=i['descriptionurl'], k=k)); time.sleep(.15)
+        got.append(dict(title='File:' + f, author=clean(m.get('Artist', {}).get('value'))[:80] or 'Unknown', licence=lic, page=i['descriptionurl'], k=k))
     M[id] = got
 json.dump(M, open(out + '/candidatas.json', 'w'), ensure_ascii=False, indent=1); print('total', sum(map(len, M.values())), 'sin foto:', *[k for k, v in M.items() if not v])
