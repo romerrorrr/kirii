@@ -25,7 +25,7 @@ Fotos, sonidos, notas y caminatas se guardan solo en tu celular, en la base de d
 npx serve .
 ```
 
-Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tickets`, `#capture`, `#archive`, `#species`, `#pets`.
+Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tickets`, `#capture`, `#archive`, `#species`, `#studio`, `#pets`.
 
 ## Qué hay
 
@@ -38,6 +38,10 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/plates.js` | Los dibujos en código de Explore |
 | `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
 | `src/invitations.js` | Las 400 invitaciones, una por línea; se editan a mano |
+| `src/almanac.js` | Qué clase de día es: sol, luna, las 72 microtemporadas, mercados y lo que está en su mejor momento |
+| `src/guide.js` | Los seis tipos de cada cajón de Species y para qué sirve cada filtro |
+| `src/patterns.js` | Lo que dicen tus días cuando se leen juntos |
+| `src/studio.js`, `studio/` | El Studio: el cuarto en 3D, la pared, los darumas y las mesas |
 | `src/camera.js` | La cámara y sus doce filtros |
 | `src/device.js` | Cámara y micrófono reales, copias |
 | `src/keep.js` | Lo que se guarda en el celular |
@@ -63,6 +67,16 @@ Las nuevas hojas usan fotografías de detalles cotidianos, seleccionadas por tem
 Observe, Listen o Write abren la cámara en el modo correcto, y lo que guardes queda unido a la hoja. Las hojas que conservas están en Archive, en Leaves.
 
 El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en Archive y toca *Edit*. Las etiquetas deciden en qué cajones de Species aparece.
+
+## Qué sabe cada pestaña
+
+- **Today** dibuja el día de la ciudad elegida: salida y puesta del sol, hora dorada, luna, mercados de hoy, lo que está en temporada y la microtemporada (una de las 72 del almanaque japonés, unos cinco días cada una). Algunos días la tercera hoja sale de ahí.
+- **Capture** dice qué luz hay en este minuto y qué filtro le va; al tocar el nombre de un filtro cuenta para qué sirve y propone un ejercicio.
+- **Species** es una guía de campo: seis tipos por cajón para encontrar, qué tiene que ver ese cajón con el día de hoy y dos lugares de tu ciudad donde buscar.
+- **Archive → Patterns** lee tus hallazgos juntos: a qué hora miras, los colores de tus días, qué repites y qué falta. Empieza con cinco hallazgos.
+- **Archive → Studio** es el taller que nació en Illumi. Los hallazgos con foto se cuelgan solos en la pared, cada caminata terminada y cada hoja respondida deja un daruma pequeño, y cada proyecto es un daruma grande con su mesa: se le pinta un ojo al empezar y el otro al terminar. El cuarto pesa unos 9 MB y solo se descarga la primera vez que se abre.
+
+Las microtemporadas se calculan con la posición del sol y se compararon con las fechas de [nippon.com](https://www.nippon.com/en/features/h00124/); la luna, con las tablas del [Observatorio Naval de EE. UU.](https://aa.usno.navy.mil/calculated/moon/phases?year=2027) (menos de 20 minutos de diferencia).
 
 ## Qué falta
 

@@ -167,3 +167,11 @@ Actual location reference photographs, resized with crops in ticket layouts.
 - `assets/exp_bog-virgilio.webp`: Bogotá, [Virgilio Barco Library](https://commons.wikimedia.org/wiki/File:Biblioteca_Barco_entrada_-_Bogot%C3%A1.JPG) — Felipe Restrepo Acosta; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
 - `assets/exp_bog-virrey.webp`: Bogotá, [El Virrey canal](https://commons.wikimedia.org/wiki/File:Canal_parque_El_virrey_5582.jpg) — Felipe Restrepo Acosta; [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0).
 - `assets/exp_bog-usaquen.webp`: Bogotá, [Usaquén square](https://commons.wikimedia.org/wiki/File:Bogot%C3%A1_barrio_Usaqu%C3%A9n_plaza.JPG) — Felipe Restrepo Acosta; [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0).
+
+## Studio
+
+The 3D room comes from [Illumi](https://github.com/romerrorrr/illumi), another project by the same author: its models, lights and textures were made in Blender for it. It runs on three.js and cannon-es, both under the MIT licence; see [studio/LICENSES.txt](studio/LICENSES.txt).
+
+## Almanac
+
+The 72 small seasons follow the Japanese calendar of Shibukawa Shunkai. The names in English and the invitations were written for Kiri, and the dates were checked against [nippon.com](https://www.nippon.com/en/features/h00124/).

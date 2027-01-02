@@ -2,6 +2,7 @@ import { DCLogic } from './runtime.js';
 import { BANK } from './invitations.js';
 import { FIELD, VARIANTS, PHOTO_PLATES } from './field-images.js';
 import { familySubject, familyKey, labelsOf } from './species.js';
+import { KO, onlyToday } from './almanac.js';
 
 // Today: which leaves each day brings, how they look, and the prints on them
 export class Day extends DCLogic {
@@ -126,7 +127,13 @@ export class Day extends DCLogic {
   // today's three leaves; a new day brings new ones
   dayDeck() {
     const s = this.state, d = this.live ? new Date() : new Date(2027, 0, 2), D = this.epoch(d);
-    if (s.deck && s.deck.D === D && s.deck.v === 6) return s.deck;
+    if (s.deck && s.deck.D === D && s.deck.v === 7) return s.deck;
+    // the last leaf of an open day can still become the one that belongs only to today
+    if (s.deck && s.deck.D === D && s.deck.v === 6) {
+      if (this.revisedFrom === s.deck) return this.revisedDeck;
+      const x = s.deck.L[2], free = s.deck.L.length === 3 && s.deck.n < 2 && x && !x.done && !(s.pages || []).some((p) => p.id === x.id);
+      this.revisedFrom = s.deck; return this.revisedDeck = { ...s.deck, v: 7, L: free ? this.special(s.deck.L, d, D) : s.deck.L };
+    }
     if (s.deck && s.deck.D === D && s.deck.v === 5) {
       if (this.revisedFrom === s.deck) return this.revisedDeck;
       this.revisedFrom = s.deck;
@@ -162,10 +169,15 @@ export class Day extends DCLogic {
       return this.revisedDeck = { ...s.deck, v: 6, L: this.visualOpening(refreshed, D, s.deck.n, s.finds) };
     }
     if (this.made && this.made.D === D) return this.made;
-    const L = this.pickDay(d, s.finds, s.seen || {});
+    let L = this.pickDay(d, s.finds, s.seen || {}); if (this.live) L = this.special(L, d, D);
     if (!this.live) { const q = (i, g, m, l, t, c, x) => ({ g, m, t, l, c, y: '', D, id: i + '-' + D, ...x }); L.splice(0, 3, q('a', 0, 'chair', 'waiting', 'Find something that looks like it is waiting.', 0), q('d', 0, 'mirror', 'photo', 'Find a face in something that has none.', 2, { ph: 'q_face' }), q('e', 0, 'thread', 'photo', 'Find something ordinary that looks haunted.', 0, { ph: 'q_thread' }), q('b', 0, 'door', 'photo', 'Stand where the light ends.', 0, { ph: 'q_window2' }), q('f', 0, 'lamp', 'object', 'Look for a lamp in the middle of the day.', 1, { a: 'chochin' }), q('g', 0, 'rain', 'photo', 'Tell the weather by what people carry.', 0, { ph: 'q_umbrella' }), q('c', 2, 'glass', 'word', 'Record a sound you usually ignore.', 0, { w: 'hush' }), q('h', 2, 'wire', 'object', 'Record something electric.', 2, { a: 'radio' })); }
     if (!this.live) for (let i=0, off=[]; i<L.length; i++) { const x=L[i], key=x.ph||x.a; if (VARIANTS[key]) { const [k,l]=this.visualVariant(key,x.l,D,off,x.t); L[i]={...x,l,ph:l==='photo'?k:null,a:l==='photo'?null:k}; } off.push(L[i].ph||L[i].a); }
-    return this.made = { D, v: 6, n: 0, L: this.visualOpening(L,D,0,s.finds) };
+    return this.made = { D, v: this.live ? 7 : 6, n: 0, L: this.visualOpening(L,D,0,s.finds) };
+  }
+  // one of the three may belong to this day alone: a small season, a moon, a market, the hour of the light
+  special(L, d, D) {
+    const o = onlyToday(this.state.city, d.getTime(), !/Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '') && this.season(d) !== '-'); if (!o || L.length < 3) return L;
+    const x = this.dressLeaf(o, 2, D, o.y, L.slice(0, 2).map((q) => q.ph || q.a)); return L.slice(0, 2).concat([{ ...x, k: o.k, ...(o.ko !== undefined ? { ko: o.ko } : {}), ...(o.place ? { place: o.place } : {}) }]);
   }
   // what the archive says about you, once there is enough in it
   habit(IT, MEM) {
@@ -188,12 +200,18 @@ export class Day extends DCLogic {
     const d = new Date(L.D * 864e5), two = (n) => String(n).padStart(2, '0'), DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], MON = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
     const RGB = [[118, 29, 41], [23, 60, 173], [23, 24, 21]], HEX = ['#761D29', '#173CAD', '#171815'], CR = [239, 237, 228], n = L.t.length, long = Math.max(...L.t.split(' ').map((q) => q.length)), fit = (a, room) => Math.round(Math.min(a, room / (long * .5)));
     const PH = { porton: 'assets/porton.webp' }, A = L.a && this.art()[L.a], OL = FIELD[L.ph] || this.old()[L.ph], JP = { chair: '椅子', stairs: '階段', window: '窓', cup: '器', door: '扉', lamp: '灯', rain: '雨', wave: '波', bottle: '瓶', fog: '霧', wire: '線', road: '道', shade: '木陰', knob: '取手', letter: '文字', clock: '時', bird: '鳥', stone: '石', thread: '糸', fruit: '実', wind: '風', paper: '紙', mirror: '鏡', roof: '屋根', moon: '月', glass: '硝子', shoe: '足跡', snow: '雪', flower: '花', leaf: '葉', sun: '陽' };
-    const own = L.of ? IT[L.of] && IT[L.of].img : null, pic = L.ph === '*' ? own : OL ? OL[0] : PH[L.ph]; let l = L.l; if (l === 'photo' && !pic || (l === 'plate' || l === 'object') && !A) l = 'print';
+    const own = L.of ? IT[L.of] && IT[L.of].img : null, pic = L.ph === '*' ? own : OL ? OL[0] : PH[L.ph]; let l = L.ko !== undefined && KO[L.ko] ? 'ko' : L.l; if (l === 'photo' && !pic || (l === 'plate' || l === 'object') && !A) l = 'print';
     const col = HEX[L.c], serif = 'var(--serif)', f = { dn: two(d.getUTCDate()), dw: DAY[d.getUTCDay()], dm: MON[d.getUTCMonth()], ds: two(d.getUTCDate()) + ' ' + MON[d.getUTCMonth()].slice(0, 3), dy: d.getUTCFullYear(), t: L.t, jp: l === 'photo' && L.ph === 'porton' ? '光の端' : JP[L.m], y: L.y, why: /^(From|No )/.test(L.y || '') ? L.y : '', nojp: /^(From|No )/.test(L.y || '') ? L.y : null, jx: /^(From|No )/.test(L.y || '') ? '56px' : '24px', done: L.done ? 'observed ' + L.done : null, cr: [A ? A[4] : OL ? OL[1] : ''].map((c) => c === 'Pexels' ? '' : c)[0] };
-    ['waiting', 'date', 'photo', 'print', 'bare', 'type', 'numeral', 'word', 'lines', 'plate', 'object'].forEach((q) => { f[q] = q === l; });
+    ['waiting', 'date', 'photo', 'print', 'bare', 'type', 'numeral', 'word', 'lines', 'plate', 'object', 'ko'].forEach((q) => { f[q] = q === l; });
     const dark = l === 'photo' || l === 'print' || (l === 'word' && L.c === 2);
     f.stamp = 'position:absolute;left:19px;bottom:15px;padding:4px 7px;border:1.5px solid;transform:rotate(-3deg);font:500 12px/1.2 var(--mono);color:' + (dark ? '#EFEDE4;background:' + (l === 'word' ? '#173CAD' : col) : '#761D29;background:#F6F4EC');
     const gr = L.c === 2 ? '#C3CE79' : '#F6F4EC', mix = 'mix-blend-mode:multiply;', dn = L.done ? 30 : 0;
+    // a small season: the year as a ring of 72 dots, and the five days we are in
+    if (l === 'ko') {
+      const K = KO[L.ko], q = Math.floor(L.ko / 18), [bg, ink, hot] = [['#C3CE79', '#171815', '#761D29'], ['#173CAD', '#EFEDE4', '#C3CE79'], ['#761D29', '#EFEDE4', '#C3CE79'], ['#F6F4EC', '#171815', '#761D29']][q], P = (i, R) => { const a = (i - 54) / 72 * Math.PI * 2; return (172 + Math.cos(a) * R).toFixed(1) + ' ' + (188 + Math.sin(a) * R).toFixed(1); };
+      f.bg = 'position:absolute;inset:0;overflow:hidden;background:' + bg + ';color:' + ink; f.ring = Array.from({ length: 72 }, (_, i) => (i === L.ko ? '' : 'M' + P(i, 142) + 'h0' + (i % 18 === 0 ? 'M' + P(i, 130) + 'h0' : ''))).join(''); f.hot = 'M' + P(L.ko, 142) + 'h0'; f.ink = ink; f.hotInk = hot; f.kj = [...K.jp]; f.kt = 188 - f.kj.length * 26 + 'px'; f.en = K.en;
+      const z = fit(n < 40 ? 38 : n < 56 ? 34 : 30, 306); f.h = 'position:absolute;left:20px;width:306px;bottom:' + (L.done ? 54 : 26) + 'px;font:400 ' + z + 'px/1.02 ' + serif + ';letter-spacing:-1.5px';
+    }
     // a whole plate, printed to the edge: above the words or below them
     if (l === 'plate') { const up = this.dice(L.D, 9 + L.c) < .6, lo = n < 32 ? 50 : n < 48 ? 42 : 36, room = 502 - (up ? 98 : 92) - dn - 344 * A[2] / A[1]; let z = fit(62, 306); while (z > lo && this.rows(L.t, z, -2, 304) * z > room) z--; const th = this.rows(L.t, z, -2, 304) * z, hh = Math.min(Math.round(344 * A[2] / A[1]), 502 - th - (up ? 76 : 96) - dn); f.bg = 'position:absolute;inset:0;overflow:hidden;color:#171815;background:' + gr; f.img = A[0]; f.im = 'position:absolute;left:0;' + (up ? 'top:0' : 'bottom:' + dn * 1.7 + 'px') + ';width:344px;height:' + hh + 'px;object-fit:cover;object-position:50% ' + (L.a === 'okiku' || L.a === 'noh' ? 0 : 50) + '%;' + mix; f.tag = 'position:absolute;left:0;top:' + (up ? 0 : 14) + 'px;padding:' + (up ? '22px 14px 10px' : '8px 14px 6px') + ' 20px;font:400 13px/1.5 var(--mono);background:' + gr; f.line = up; f.h = 'position:absolute;left:20px;width:308px;' + (up ? 'bottom:' + (34 + (dn && 16)) + 'px' : 'top:58px') + ';font:400 ' + z + 'px/1 ' + serif + ';letter-spacing:-2px;color:' + (L.c === 1 ? '#173CAD' : L.c ? '#171815' : '#761D29'); f.cap = 'position:absolute;right:16px;font:400 12px/1.3 var(--mono);' + (up ? 'top:' + (hh + 9) + 'px' : 'top:24px'); f.ttl = up ? 'position:absolute;left:20px;font:500 15px/1.1 var(--jp);letter-spacing:.2em;top:' + (hh + 8) + 'px' : 'display:none'; }
     // one thing, cut out, next to the number of the day
