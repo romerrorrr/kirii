@@ -1,0 +1,17 @@
+name: Fotos (temporal)
+on:
+  push:
+    branches: [fotos-tmp]
+permissions:
+  contents: write
+jobs:
+  bajar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 buscar.py lista.txt salida 5
+      - run: |
+          cd salida && git init -q -b fotos-tmp-salida && git add -A
+          git -c user.name=github-actions -c user.email=github-actions@users.noreply.github.com commit -qm "Candidatas temporales"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" fotos-tmp-salida
