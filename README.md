@@ -34,6 +34,8 @@ Cada pantalla se abre directo con su nombre: `#today`, `#dial` (Explore), `#tick
 | `src/template.html` | Las pantallas |
 | `src/styles.css`, `src/shell.css` | Estilos, tipografías y entrada |
 | `src/app.js` | Estado, navegación y gestos |
+| `src/explore-lenses.js`, `src/explore.js` | Los lugares y cómo los elige cada perspectiva |
+| `src/plates.js` | Los dibujos en código de Explore |
 | `src/today.js` | Qué hojas trae cada día, sus diseños y grabados |
 | `src/invitations.js` | Las 400 invitaciones, una por línea; se editan a mano |
 | `src/camera.js` | La cámara y sus doce filtros |
@@ -73,6 +75,25 @@ El título y las etiquetas de un hallazgo se pueden cambiar después: ábrelo en
 for t in tests/*.mjs; do node $t; done
 ```
 
-### Explore — editorial city guides
+### Explore: siete perspectivas, siete programas distintos
 
-Explore keeps 42 verified reference destinations in seven offline city packs: Hangzhou, Madrid, Barcelona, Lisbon, London, Dublin and Bogotá. Pick a city/area, a perspective and the amount of observation time; the ranking favours that perspective, visit duration, approximate local area and variety against recent completed walks. Five-minute sessions and unsupported locations use free detours. Travel time, live opening hours and turn-by-turn routes are not estimated; named tickets link to official information and map search. A one-time optional location lookup is processed locally; precise device coordinates are not persisted or uploaded. Saved tickets retain the chosen perspective and time, and active walks survive reopening, pause/resume and link captures to their archive contact sheet. Photos are actual place references, not personal discoveries. See CREDITS.md. The archive is still device-local, not cross-device cloud sync.
+Explore tiene 153 lugares en siete ciudades (Hangzhou, Madrid, Barcelona, Lisboa, Londres, Dublín y Bogotá). Cada lugar pertenece a una sola perspectiva, así que girar el dial cambia los lugares y no solo el texto. Solo si eliges una zona pequeña se completa con guías generales:
+
+| Perspectiva | Qué da de cada lugar |
+| --- | --- |
+| Architect | Cuándo se construyó, quién, de qué está hecho |
+| Filmmaker | La hora de la luz de hoy, calculada en el teléfono, un encuadre y una toma |
+| Collector | Una serie que completar y cuál es la rara; sabe qué día hay mercado |
+| Designer | El problema, la respuesta y desde cuándo |
+| Archaeologist | Qué fue, qué es y qué rastro queda |
+| Naturalist | La temporada, qué mirar y qué escuchar; sabe en qué mes estamos |
+| Wanderer | Dónde empezar, una regla y cuándo parar |
+
+Las caminatas libres (5 minutos, otras ciudades o una habitación) también son distintas en cada perspectiva: 21 en total.
+
+- `src/explore-lenses.js`: los lugares de cada perspectiva. Para agregar uno, copia una línea; cada uno lleva el enlace a su fuente.
+- `src/explore-cities.js` y `src/explore-photos.js`: los 42 lugares con fotografía y sus licencias (ver `CREDITS.md`).
+- `src/plates.js`: los dibujos de los lugares sin foto. Son código, no imágenes generadas.
+- `src/explore.js`: cómo se elige. Primero los lugares de la perspectiva; pesan la duración, la cercanía, el mercado o la temporada de hoy, y lo que ya caminaste.
+
+No estima rutas, traslados ni horarios en vivo. La ubicación es opcional, se usa una sola vez en el teléfono y no se guarda. Los tickets guardados conservan su perspectiva y su duración.

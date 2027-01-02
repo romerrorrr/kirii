@@ -2,12 +2,14 @@
 // Named sites are verified source-backed suggestions, not live opening-hours or route estimates.
 import { EXPLORE_PHOTOS } from './explore-photos.js';
 import { EXTRA_PLACES } from './explore-cities.js';
+import { LENS, ZONE, HOME, LENS_PLACES, AREA_LABEL } from './explore-lenses.js';
+import { dusk } from './plates.js';
 
-export const WHO = [['The Architect', 'Materials, and how they meet.'], ['The Filmmaker', 'Light, movement, where a frame begins.'], ['The Collector', 'Variations. The odd one out.'], ['The Designer', 'Shapes that solve something.'], ['The Archaeologist', 'Traces of whoever was here before.'], ['The Naturalist', 'Plants, patterns, small lives.'], ['The Wanderer', 'Whatever you were not looking for.']];
+export const WHO = [['The Architect', 'How a building stands, and what it is made of.'], ['The Filmmaker', 'Where the light is, and at what time.'], ['The Collector', 'A set to complete, and the odd one out.'], ['The Designer', 'A problem, and the shape that solved it.'], ['The Archaeologist', 'What was here before, and its traces.'], ['The Naturalist', 'What is alive here this month.'], ['The Wanderer', 'A start, a rule, and no destination.']];
 export const TIMES = ['5 min', '15 min', '30 min', '1 hour', 'Open'];
 export const MINUTES = [5,15,30,60,null];
 export const AREAS = [
-  ['all','All Hangzhou'],['canal','Grand Canal · Gongshu'],['old','Old City · Shangcheng'],['lake','West Lake · Xihu'],['hills','Western hills']
+  ['all','All Hangzhou'],['canal','Grand Canal · Gongshu'],['old','Old City · Shangcheng'],['lake','West Lake · Xihu'],['hills',AREA_LABEL.hills],['river',AREA_LABEL.river],['north',AREA_LABEL.north]
 ];
 const src = (n) => 'https://www.ehangzhou.gov.cn/'+n+'.htm';
 const publicStreet = 'Observe from public streets and paths. Check local restrictions; do not enter homes or gated areas.';
@@ -71,23 +73,38 @@ export const HANGZHOU = data.map(([id,no,name,local,area,kind,min,ideal,weights,
  id,no,name,local,area,kind,min,ideal,weights,point,source,access,why,clues,extra, ...EXPLORE_PHOTOS[id],city:'Hangzhou',c:color[i%3],real:true
 }));
 export const CITIES = ['Hangzhou','Madrid','Barcelona','Lisbon','London','Dublin','Bogotá'];
-export const ALL_PLACES = HANGZHOU.concat(EXTRA_PLACES.map((p,i)=>({...p,c:color[i%3],real:true})));
-export const cityAreas = (city) => city==='Hangzhou'?AREAS:[['all','All '+city],...Array.from(new Map(ALL_PLACES.filter(p=>p.city===city).map(p=>[p.area,p.areaLabel])))];
+// The first 42 guides have a home perspective with its own facts, and general clues for the other six.
+const homed = p => { const h=HOME[p.id]; return h?{...p,home:h[0],note:{facts:h[1],clues:h[2],tag:h[3],...h[4]}}:p; };
+export const ALL_PLACES = HANGZHOU.concat(EXTRA_PLACES.map((p,i)=>({...p,c:color[i%3],real:true}))).map(homed).concat(LENS_PLACES);
+export const cityAreas = (city) => city==='Hangzhou'?AREAS:[['all','All '+city],...Array.from(new Set(ALL_PLACES.filter(p=>p.city===city).map(p=>p.area)),a=>[a,AREA_LABEL[a]])];
 export const hasCity = city => ALL_PLACES.some(p=>p.city===city);
-const OPEN = [
- ['near','901','Right where you are','Any public place','A small observation, without travelling.',[
- ['Find where two materials meet.','Follow an edge to where it ends.'],['Frame one source of light.','Watch one movement cross your frame.'],['Find two things that are almost alike.','Keep the odd one out.'],['Find a shape that solves a problem.','Notice a detail made for a hand.'],['Find a trace of use.','Look for a repair or a worn surface.'],['Find one living thing or its shadow.','Notice the smallest change in light.'],['Stop where you already are.','Notice what you usually pass.']
- ],['Stay in the same spot for one more minute.','Keep one detail, not the whole scene.']],
- ['block','902','One small block','A short public walk','An ordinary street becomes a sequence of details.',[
- ['Compare two public entrances.','Find a seam between two surfaces.'],['Find a foreground and a background.','Wait for a small movement to cross.'],['Collect three different street details.','Find one that is unlike the others.'],['Find a public sign made from simple forms.','Notice the shape of a useful object.'],['Find a trace of wear at street level.','Compare an older and a newer surface.'],['Watch plants at the edge of the street.','Find a pattern in shadow.'],['Choose a safe public direction.','Turn back when something asks for attention.']
- ],['Make a photograph looking back.','Record a short ambient sound if you want.']],
- ['room','903','A room, again','At home or a permitted interior','An expedition that needs no destination.',[
- ['Find how a wall meets a window.','Observe a joint or hinge.'],['Frame the light through one opening.','Keep the same frame from a second height.'],['Arrange nothing; find two similar objects.','Look for the smallest difference.'],['Notice one everyday object that fits the hand.','Find a shape repeated in the room.'],['Find a mark left by someone’s use.','Observe a surface without guessing its age.'],['Find a patch of sunlight or a plant.','Watch a change in light.'],['Look at the room from a corner you ignore.','Give one ordinary object your attention.']
- ],['Record the room’s quiet sound.','Keep a second detail without rearranging anything.']]
+// Three walks for anywhere, different for each perspective. [name, where, why, facts, clues, photo or drawing]
+const FREE = [
+ [['One corner','Where two streets meet','Every corner is an argument between two buildings. Find out who won.',['Ask: which side is older?','Somebody who had to turn a corner','Count the materials: three or more'],['Count the materials on one corner.','Find the joint where two of them meet.','Find what keeps the rain out.','Draw the corner with five lines.'],'r2_i13d.webp'],
+  ['Who holds the roof?','Any building with people in it','Follow the weight from the roof to the ground. It always leaves a trail.',['Whenever it was: the weight is still there','Nobody thanks this part','Columns, walls, or luck'],['Start at the top and follow the weight down.','Find a column that is doing nothing.','Look for the place that would worry you.','Knock: is it solid?'],['gallery']],
+  ['This room','Wherever you are sitting','You know this room too well. Read it as if it were for sale.',['Look for a date on a window or a pipe','Whoever chose that door','What is under the paint?'],['Find how a wall meets the ceiling.','Look at one hinge as if it were a building.','Measure the room in steps.','Find the thing that was added later.'],['bays']]],
+ [['One light','Any window or lamp','Forget the subject. Look for the light first and wait to see who walks in.',['Light from one side only','Nothing moves but what crosses it'],['Find a light that comes from one side.','Frame it before anybody is there.','Wait. Somebody will arrive.','Keep the frame after they leave.'],'r2_i03b.webp'],
+  ['A film of feet','Any busy pavement','A whole street in the lowest twenty centimetres.',['Camera on the ground, horizon at the ankles','Six seconds, no faces'],['Put the camera on the ground.','Find the slowest pair of shoes.','Keep a shadow with no owner in frame.','Stop when a dog looks at the camera.'],['hills']],
+  ['The last minute','A window facing west','Every day ends in front of somebody’s window. Today, yours.',['Window frame included, glass and all','One take from light to lamp'],['Start before it looks beautiful.','Find what goes dark first.','Keep the first lamp across the street.','Film the room, not the sky.'],['city']]],
+ [['Five of a kind','One street','Choose anything: bells, chairs, letter boxes. After the third you will see them everywhere.',['You choose. Smaller is better','Five','The one that should not count, but does'],['Choose one kind of thing. Say it aloud.','Find the second. Compare them.','Find one that breaks your rule.','Put the five in order.'],'r2_i07e.webp'],
+  ['One colour','Ten minutes around you','A colour is a collection somebody else started.',['Everything with the colour of your shoes','Six shades','A living one'],['Look at your shoes. That is the colour.','Find it in something useless.','Find it in something alive.','Find the one that is almost right.'],['button']],
+  ['Keys, drawers, pockets','At home','The smallest museum in the city is a drawer nobody has sorted.',['What a single drawer contains','Seven things','The one you cannot explain'],['Open the messiest drawer.','Find two things that belonged together.','Find the oldest object in it.','Keep the one you cannot name.'],['key']]],
+ [['Made for a hand','Any street or shop','Handles, buttons, lids. Somebody thought about your fingers.',['How does it say “push”?','A shape that fits a palm','Long before screens'],['Find a handle that explains itself.','Find one that lies.','See where hands have polished it.','Redraw it with one line less.'],'r2_i01b.webp'],
+  ['A sign nobody reads','One block','The best signs disappear because they work.',['Say one thing to everybody','Two colours, one shape','Whenever somebody got lost'],['Find a sign that needs no words.','Find one that needs too many.','Look for a home-made one that works better.','Design the sign this street is missing.'],['postbox']],
+  ['The repeated piece','Pavement, wall or cloth','Every pattern is one small decision, many times.',['Fill a surface with a single piece','Turn it, repeat it','Since the first basket'],['Find a pattern at your feet.','Isolate the smallest piece that repeats.','Find the place where it goes wrong.','See what happens at the edge.'],['keil']]],
+ [['What was this?','Any old shop front','Nobody removes everything. There is always a hook, a letter, a step.',['Look above the sign','Whatever it sells today','A screw with nothing to hold'],['Look above the sign for an older one.','Find a screw that holds nothing.','Find a step worn in the middle.','Ask somebody over seventy.'],'r2_i15d.webp'],
+  ['Layers of paint','One wall or door','A chip in a door is a calendar.',['The colour underneath','The colour on top','A chip the size of a coin'],['Find a chip. Count the colours.','Find the mark of a poster.','Look for a name that somebody tried to erase.','Find the most repaired metre of the wall.'],['wall']],
+  ['Dig at home','The room you use most','If this room were found in a thousand years, what would they get wrong?',['Somebody else’s room','Yours, for a while','A mark you did not make'],['Find a mark you did not make.','Find one that you did.','Choose the object that would confuse them most.','Write its museum label.'],['foundations']]],
+ [['One tree','The nearest one','You have passed it many times. Today, stay until it does something.',['Any month. It is never doing nothing','Who lives on it','Leaves, or the lack of them'],['Find the nearest tree. Learn its bark.','Count who is using it.','Look for next season: a bud, a seed.','Find where its roots lift the pavement.'],'r2_i32e.webp'],
+  ['What grows in a crack','Any pavement','Nobody planted it, waters it or asked it to come.',['After rain is best','Five plants without a gardener','Get low. It is windier down there'],['Find a plant that nobody planted.','Find the smallest flower in the street.','Look for moss. Which way does it face?','Find one that is winning against concrete.'],['leaf']],
+  ['Birds from here','A window','Five minutes at a window is a census.',['Early, or just before dark','Shape and flight before colour','One call, then its answer'],['Count the kinds of bird, not the birds.','Find who is in charge.','Wait for a call and its answer.','See where they go when they leave.'],['goose']]],
+ [['Three coins','Where you are now','Let a coin be the guide. It has no favourite street.',['Your own door','Heads right, tails left, at every corner','After seven tosses'],['Toss a coin at every corner. Obey.','Keep what you find at the third corner.','If it sends you home, stop and look.','After seven tosses, find your way back.'],'r2_i19b.webp'],
+  ['Follow a colour','Any street','Choose red. Let the next red thing tell you where to go.',['The first red thing you see','Walk to the next one you can see from there','When there is no more red'],['Find something red. Walk to it.','From there, find the next.','If you lose it, turn around once.','Keep the last red thing.'],['lanes']],
+  ['Very slowly','One hundred metres','A hundred metres can take half an hour if you let it.',['Any door','Half your speed, then half again','When something makes you forget the rule'],['Walk at half your speed.','Half again.','Stop each time somebody overtakes you.','Keep the detail you would have missed.'],['alleys']]]
 ];
-const reference = ['r2_i13d.webp','r2_i03b.webp','r2_i07e.webp','r2_i01b.webp','r2_i15d.webp','r2_i32e.webp','r2_i19b.webp'];
-function freePlans(city,wi,time){
- return OPEN.map(([id,no,name,kind,why,clues,extra],i)=>({...{id,no,name,local:'',kind,city,area:'Anywhere',why,clues,extra,real:false,c:color[i]},img:'assets/'+(i===2?'r2_i07e.webp':i===1?'r2_i24d.webp':reference[wi]),alt:'Visual reference, not a specific destination',access:i===2?'Only explore an interior where you have permission.':'Stay in public, safe places. No route or destination is required.'}));
+function freePlans(city,wi){
+ return FREE[wi].map(([name,kind,why,facts,clues,pic],i)=>({id:'free'+wi+i,no:String(901+wi*3+i),name,local:'',kind,city,area:'Anywhere',why,home:wi,note:{facts,clues,tag:kind},real:false,c:color[(i+wi)%3],
+  ...(typeof pic==='string'?{img:'assets/'+pic,alt:'Visual reference, not a specific destination'}:{draw:[wi,...pic]}),access:/home|sitting|window|room/i.test(kind)?'Wherever you are allowed to be.':'Stay in public, safe places. No route or destination is required.'}));
 }
 const fold = x=>String(x||'').normalize('NFD').replace(/[̀-ͯ]/g,'').trim().toLowerCase();
 export const normalizeCity = raw => {
@@ -111,26 +128,56 @@ export function mapFor(place){
 }
 export function planFor(place,wi,time){
  wi=validLens(wi); time=validTime(time);
- const lead=place.clues[wi]||place.clues[0], all=[...lead,...place.extra];
- const count=[1,2,3,4,4][time], clues=all.slice(0,count);
- return {...place,wi,time,planId:place.id+':'+wi+':'+time,task:clues[0],three:clues,who:WHO[wi][0],duration:TIMES[time],
-  area:place.real?areaLabel(place.area,place.city):'Anywhere', mapUrl:mapFor(place), mapName:place.city==='Hangzhou'?'Amap':'Maps',alt:place.alt||'Reference photograph of '+place.name,
+ const own=place.home===wi&&place.note, all=own?own.clues:[...(place.clues?.[wi]||place.clues?.[0]||place.note.clues),...(place.extra||[])];
+ const clues=all.slice(0,[1,2,3,4,4][time]);
+ return {...place,wi,time,own:!!own,planId:place.id+':'+wi+':'+time,task:clues[0],three:clues,who:WHO[wi][0],duration:TIMES[time],
+  area:place.real?areaLabel(place.area,place.city):'Anywhere', mapUrl:mapFor(place), mapName:place.city==='Hangzhou'?'Amap':'Maps',alt:place.alt||(place.draw?'Drawing of ':'Reference photograph of ')+place.name,
   timeNote:place.real?'Observation time at the place. Travel and queues are not included.':'Start wherever you are. No travel required.'};
+}
+// What is true today: the hour of the light, market days and seasons, in the time of that city.
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'], MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const clock=(ms,zone)=>new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',minute:'2-digit'}).format(ms);
+export function cityDay(city,now=Date.now()){
+ const q=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:ZONE[city],weekday:'long',month:'numeric'}).formatToParts(now).map(x=>[x.type,x.value]));
+ return {day:DAYS.indexOf(q.weekday),month:Number(q.month)};
+}
+const MIDDLE=Object.fromEntries(CITIES.map(c=>{const L=ALL_PLACES.filter(p=>p.city===c&&p.point);return [c,[0,1].map(i=>L.reduce((a,p)=>a+p.point[i],0)/L.length)];}));
+const WEST=['north','north-east','east','south-east','south','south-west','west','north-west'];
+export function light(city,point,now=Date.now()){
+ const at=point||MIDDLE[city]; if(!at)return null; const d=dusk(at,now); if(!d.set)return null;
+ return {golden:clock(d.golden||d.noon,ZONE[city]),set:clock(d.set,ZONE[city]),to:WEST[Math.round(d.az/45)%8]};
+}
+const isDay=(p,t)=>p.note?.days?.includes(t.day), isSeason=(p,t)=>p.note?.months?.includes(t.month);
+export function today(plan,now=Date.now()){
+ const n=plan.own&&plan.note; if(!n)return {tag:plan.kind,facts:[]};
+ const t=cityDay(plan.real?plan.city:undefined,now); let tag=n.tag||plan.kind, L=n.facts;
+ if(plan.wi===1){ const g=plan.real?light(plan.city,plan.point,now):null; L=[n.light||(g?'Golden from '+g.golden+'. Sunset '+g.set+', '+g.to:'The hour before sunset, or one lamp'),...L]; if(g&&!n.light)tag='Golden from '+g.golden; }
+ if(n.days){ const next=[1,2,3,4,5,6,7].find(k=>n.days.includes((t.day+k)%7)); tag=isDay(plan,t)?'Today, '+DAYS[t.day]:'Next: '+DAYS[(t.day+next)%7]; }
+ if(plan.real&&n.months){ const next=[1,2,3,4,5,6,7,8,9,10,11].find(k=>n.months.includes((t.month-1+k)%12+1)); tag=n.months.length===12?'All year':isSeason(plan,t)?'Good in '+MONTHS[t.month-1]:'Better in '+MONTHS[(t.month-1+next)%12]; }
+ return {tag,month:t.month,facts:LENS[plan.wi].facts.map((k,i)=>({k,v:L[i]})).filter(x=>x.v)};
+}
+// One line for the dial: what this perspective has in this city right now.
+export function lensNow(city,wi,now=Date.now()){
+ city=normalizeCity(city); const L=ALL_PLACES.filter(p=>p.city===city&&p.home===wi), n=L.length, many=(k,one,more)=>k+' '+(k===1?one:more);
+ if(!n)return 'Three free walks'; const t=cityDay(city,now);
+ if(wi===1){const g=light(city,null,now);return g?'Golden today from '+g.golden:many(n,'scene','scenes');}
+ if(wi===2){const m=L.filter(p=>isDay(p,t)).length;return m?many(m,'market today','markets today'):many(n,'collection','collections');}
+ if(wi===5){const m=L.filter(p=>isSeason(p,t)).length;return m===n?'All '+n+' at their best now':m+' of '+n+(m===1?' at its best now':' at their best now');}
+ return [many(n,'building to read','buildings to read'),,,many(n,'problem, solved','problems, solved'),many(n,'layer to lift','layers to lift'),,many(n,'rule to follow','rules to follow')][wi];
 }
 export function recommend({city='Hangzhou',area='all',wi=0,time=2,position=null,history=[],now=Date.now()}={}){
  city=normalizeCity(city);wi=validLens(wi);time=validTime(time);
- const free=freePlans(city,wi,time);
+ const free=freePlans(city,wi);
  if(!hasCity(city)||time===0) return free.map(p=>planFor(p,wi,time));
- const target=MINUTES[time]||90, local=area!=='all'&&cityAreas(city).some(a=>a[0]===area), pos=position&&Number.isFinite(position.lat)&&Number.isFinite(position.lon)&&position.accuracy<=1500?position:null;
- const ranked=ALL_PLACES.filter(p=>p.city===city&&(!local||p.area===area)&&p.min<=target).map(p=>{
-  const fit=2-Math.min(4,Math.abs(target-p.ideal)/15), near=pos&&p.point?Math.max(-6,2-km([pos.lat,pos.lon],p.point)/1.5):0;
+ const target=MINUTES[time]||90, local=area!=='all'&&cityAreas(city).some(a=>a[0]===area), pos=position&&Number.isFinite(position.lat)&&Number.isFinite(position.lon)&&position.accuracy<=1500?position:null, t=cityDay(city,now);
+ const ranked=ALL_PLACES.filter(p=>p.city===city&&(!local||p.area===area)&&p.min<=target&&(p.home===wi||p.clues)).map(p=>{
+  const own=p.home===wi, fit=2-Math.min(4,Math.abs(target-p.ideal)/15), near=pos&&p.point?Math.max(-6,2-km([pos.lat,pos.lon],p.point)/1.5):0;
   const visits=history.filter(w=>w?.plan?.id===p.id), same=visits.filter(w=>w.plan.wi===wi), recent=visits.some(w=>Number.isFinite(w.endedAt)&&now-w.endedAt>=0&&now-w.endedAt<7*86400000);
-  const repetition=Math.min(8,visits.length*1.5+same.length*2+(recent?2:0));
-  return {p,score:p.weights[wi]*4+fit+near-repetition};
- }).sort((a,b)=>b.score-a.score||a.p.no.localeCompare(b.p.no,'en'));
- const picks=ranked.slice(0,2).map(x=>x.p);
- // A third named option is useful at 30-60 minutes; always include a free route.
- if(time>=2&&ranked.length>=3)picks.push(ranked[2].p);
+  const repetition=Math.min(8,visits.length*1.5+same.length*2+(recent?2:0)), when=own?(isDay(p,t)?3:p.note.days?-1:0)+(isSeason(p,t)?2:p.note.months?-1:0):0;
+  return {p,own,score:(own?0:p.weights[wi])+fit+near+when-repetition};
+ }).sort((a,b)=>b.own-a.own||b.score-a.score||a.p.no.localeCompare(b.p.no,'en'));
+ // Places that belong to this perspective come first. The general ones only fill a small area.
+ const picks=ranked.slice(0,time>=2?3:2).map(x=>x.p);
  if(time===1&&!local&&!pos) picks.unshift(free[0]);
  picks.push(...free.filter(p=>!picks.some(x=>x.id===p.id)).slice(0,Math.max(time===1&&!local&&!pos?0:1,3-picks.length)));
  return picks.map(p=>planFor(p,wi,time));

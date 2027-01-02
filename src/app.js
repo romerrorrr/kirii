@@ -1,5 +1,6 @@
 import { Companions } from './companions.js';
-import { WHO, TIMES, MINUTES, CITIES, cityAreas, hasCity, areaLabel, normalizeCity, locationMatch, recommend, savedPlans, legacyPlan, elapsed, upgradeWalk, createWalk, pauseWalk } from './explore.js';
+import { WHO, TIMES, MINUTES, CITIES, cityAreas, hasCity, areaLabel, normalizeCity, locationMatch, recommend, today, lensNow, savedPlans, legacyPlan, elapsed, upgradeWalk, createWalk, pauseWalk } from './explore.js';
+import { plate } from './plates.js';
 import { FAMILIES, INITIAL_FAMILIES, cleanFamily, familyKey, familyName, labelsOf, speciesIndex, drawerBox, drawerBottom } from './species.js';
 
 // Screens, state and gestures
@@ -139,14 +140,17 @@ export class App extends Companions {
     const position = s.position && Date.now() - s.position.at < 900000 ? s.position : null;
     const TINT = ['#761D29','#173CAD','#C3CE79','#171815'];
     // two tickets side by side never share a colour
-    const plans = recommend({city:s.city, area:s.area, wi, time:s.time, position, history:s.walks}).reduce((L,p,i) => L.concat({...p, c: !i || L[i-1].c !== p.c ? p.c : TINT.find((c) => c !== p.c && c !== L[i-2]?.c)}), []);
+    const plans = recommend({city:s.city, area:s.area, wi, time:s.time, position, history:s.walks}).reduce((L,p,i) => { const no = [L[i-1]?.c, p.draw && { 3: '#173CAD', 5: '#C3CE79' }[p.wi]]; return L.concat({...p, c: no.includes(p.c) ? TINT.find((c) => !no.includes(c) && c !== p.c && c !== L[i-2]?.c) || TINT.find((c) => !no.includes(c)) : p.c}); }, []);
     const saved = savedPlans(s.saved,wi,s.time);
     const rememberTicket = (plan, key) => {
       const next = {...this.state.saved};
       if (next[key]) delete next[key]; else { next[key] = plan; this.petEvent('save'); }
       set({saved:next});
     };
+    // drawn once a day, and only when a ticket is on screen
+    const drawing = (t) => { if (!['tickets','place'].includes(v)) return ''; const K = this.plates || (this.plates = new Map()), id = t.id + TD; if (!K.has(id)) { if (K.size > 24) K.delete(K.keys().next().value); try { K.set(id, plate({...t, month: today(t).month})); } catch (e) { return ''; } } return K.get(id); };
     const present = (t, key=t.planId, origin='tickets') => {
+      const live = today(t); t = {...t, tag: live.tag, facts: live.facts, hasFacts: live.facts.length > 0, img: t.draw ? drawing(t) : t.img, photo: !!t.photoSource, drawn: !!t.draw && t.real};
       const on = !!s.saved[key], green = t.c === '#C3CE79', ink = green ? '#171815' : '#F6F4EC';
       const cut = 'polygon(0 0,100% 0,100% 84%,0 100%)';
       return {...t,key,ink, saved:on, on:on?'true':'false', saveText:on?'Ticket saved':'Save ticket', aria:'View '+t.name, look:t.real ? 'View place' : 'See the walk',
@@ -368,7 +372,7 @@ export class App extends Companions {
       views: [-1, 0, 1].map((d) => { const j = Math.round(pos) + d; return { img: VIEW[((j % 7) + 7) % 7], style: 'position:absolute;left:0;top:0;width:225px;height:225px;max-width:none;image-rendering:pixelated;transform:translateX(' + ((j - pos) * 231).toFixed(1) + 'px)' }; }),
       big: [-1, 0, 1].map((d) => { const j = Math.round(pos) + d, b = s.blur; return { t: ((j % 7) + 7) % 7 + 1, style: 'position:absolute;left:0;right:0;top:0;text-align:left;font:400 140px/124px var(--serif);letter-spacing:-8px;font-variant-numeric:lining-nums;transform:translateY(' + ((j - pos) * 132).toFixed(1) + 'px);' + (b > 1 ? 'color:rgba(23,60,173,.45);text-shadow:0 ' + b * 1.6 + 'px ' + b + 'px rgba(23,60,173,.5),0 -' + b * 1.6 + 'px ' + b + 'px rgba(23,60,173,.5)' : 'color:#173CAD') }; }),
       who: WHO[wi][0], prevLens:()=>snap(Math.round(s.a/ST)*ST+ST),nextLens:()=>snap(Math.round(s.a/ST)*ST-ST),
-      sees: say && v === 'dial' ? say.t : WHO[wi][1],
+      sees: say && v === 'dial' ? say.t : WHO[wi][1], seesNow: lensNow(s.city, wi),
       dDown: (e) => { grab(e); cancelAnimationFrame(this.raf); this.q = { p: ang(e), a0: s.a, sum: 0, t: performance.now() }; },
       dMove: (e) => { const q = this.q; if (!q) return; const n = ang(e); let d = n - q.p; if (d > 180) d -= 360; if (d < -180) d += 360; q.p = n; q.sum += d; const t = performance.now(), sp = Math.abs(d) / Math.max(8, t - q.t); q.t = t; this.petEvent('turn', d); const raw = q.a0 + q.sum, near = Math.round(raw / ST) * ST, off = raw - near; set({ say: null, a: near + off * (Math.abs(off) < 7 ? .35 : 1), blur: Math.min(9, sp * 14) | 0, turning: true, wi }); },
       dUp: (e) => { const q = this.q; this.q = null; if (!q) return; if (Math.abs(q.sum) < 3) { let n = ang(e) + 90; n = ((n % 360) + 540) % 360 - 180; if (Math.abs(n) > 20) return snap(Math.round((this.state.a - n) / ST) * ST); } snap(Math.round(this.state.a / ST) * ST); },

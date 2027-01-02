@@ -1,5 +1,5 @@
 body{margin:0}
-.k{--serif:Georgia,Gelasio,'Times New Roman',serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--jp:'Shippori Mincho','Hiragino Mincho ProN',serif}
+.k{--serif:Georgia,Gelasio,'Times New Roman',serif;--sans:'Helvetica Neue',Helvetica,Arial,sans-serif;--mono:'DM Mono',ui-monospace,Menlo,monospace;--jp:'Shippori Mincho',Gelasio,'Songti SC','Hiragino Mincho ProN',serif}
 .k button{font:inherit;color:inherit;border:0;padding:0;margin:0;background:none;cursor:pointer;text-align:left;border-radius:0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .k button:focus-visible,.k input:focus-visible{outline:2px solid #173CAD;outline-offset:3px}
 .k p,.k h1,.k h2,.k h3{margin:0;font-weight:400}
