@@ -1,4 +1,5 @@
 import { Day } from './today.js';
+import { nearness } from './seasons.js';
 
 // Capture: the camera, its twelve live films and the shutter sound
 export class Camera extends Day {
@@ -96,9 +97,17 @@ export class Camera extends Day {
     if (this.cine) this.cine.draw(); if (this.view() !== 'capture') { this.ck = this.tk = null; if (this.eye) this.eyeShut(); return; }
     if (this.eyeWanted()) this.eyeOpen(); else if (this.eye) this.eyeShut(); const on = this.eyeOn();
     const s = this.state, now = performance.now(), key = [this.srcNow, s.cx, s.cy, s.zm, s.gr].join('|').slice(-900); if (!on) { this.camLoad(this.srcNow === 'eye' ? 'assets/rojas.webp' : this.srcNow); if (!this.ci.im) return; }
+    if (this.hueEl && now > (this.ht || 0)) { this.ht = now + 260; this.hueStep(on); }
     // a live picture is redrawn as often as this phone can afford
     if (this.vc && s.film) { const k2 = key + s.film; if (this.ck !== k2 || (now > (this.ct || 0) && (on || (s.film === 3 && !this.calm.matches)))) { if (this.camFilm(this.vc, s.film, 516, 495, 1.5, now / 1000)) { this.ck = k2; const cost = performance.now() - now; this.ct = now + Math.max(50, cost * 1.7); } } } else this.ck = null;
     if (this.re && (this.tk !== key || on) && now > (this.tt || 0)) { const c = this.re.querySelectorAll('canvas'); if (!c.length) return; this.ti = (this.ti || 0) % 12; if (this.ti === 0) this.tkNext = key; if (c[this.ti]) this.camFilm(c[this.ti], this.ti, 108, 108, this.ti === 2 || this.ti === 5 ? .9 : .8, .9); this.ti++; if (this.ti === 12) this.tk = this.tkNext; this.tt = now + (on && this.tk ? 130 : this.ti < 12 ? 15 : 60); }
+  }
+  // the middle of the picture against the colour you are looking for
+  hueStep(on) {
+    const ask = this.state.ask, im = on ? this.vid : this.ci && this.ci.im; if (!ask || !ask.hue || !im) return; const w = im.videoWidth || im.naturalWidth, h = im.videoHeight || im.naturalHeight; if (!w) return;
+    const c = this.hc || (this.hc = document.createElement('canvas')), g = c.getContext('2d', { willReadFrequently: true }), s = this.state, k = Math.min(w, h) * .12 / this.near(); c.width = c.height = 6;
+    try { g.drawImage(im, Math.max(0, Math.min(w - k, w * (on ? .5 : s.cx) - k / 2)), Math.max(0, Math.min(h - k, h * (on ? .5 : s.cy) - k / 2)), k, k, 0, 0, 6, 6); const d = g.getImageData(0, 0, 6, 6).data, m = [0, 0, 0]; for (let i = 0; i < 144; i += 4) for (let j = 0; j < 3; j++) m[j] += d[i + j] / 36;
+      const to = [1, 3, 5].map((i) => parseInt(ask.hue.slice(i, i + 2), 16)), n = nearness(m, to), [, b, t] = this.hueEl.children; b.style.background = 'rgb(' + m.map(Math.round).join(',') + ')'; t.textContent = n.tip; if (n.found && !this.hueHit) { this.hueHit = true; this.click(2600, .3); if (navigator.vibrate) navigator.vibrate(18); this.petEvent('film', 0); } if (!n.found) this.hueHit = false; } catch (e) { /* not readable */ }
   }
   click(f, v) { try { const C = window.AudioContext || window.webkitAudioContext, a = this.ck2 || (this.ck2 = new C()), t = a.currentTime, n = a.createBuffer(1, 900, a.sampleRate), d = n.getChannelData(0); for (let i = 0; i < 900; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / 900, 6); const b = a.createBufferSource(), l = a.createBiquadFilter(), g = a.createGain(); b.buffer = n; l.type = 'bandpass'; l.frequency.value = f; g.gain.value = v; b.connect(l); l.connect(g); g.connect(a.destination); b.start(t); } catch (e) { /* silent */ } }
 }

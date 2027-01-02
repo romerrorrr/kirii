@@ -5,11 +5,11 @@ import { LENS_PLACES, HOME, AREA_LABEL } from '../src/explore-lenses.js';
 import { App } from '../src/app.js';
 globalThis.document={createElement:()=>({getContext:()=>({measureText:t=>({width:t.length*14})}),toDataURL:()=> 'data:image/png;base64,AA'})};
 assert.equal(HANGZHOU.length,12);
-for(const p of HANGZHOU){assert.ok(fs.existsSync(p.img),p.id);assert.ok(p.source.startsWith('https://'));assert.ok(p.photoSource.startsWith('https://commons.wikimedia.org/'));assert.ok(p.photoLicense);assert.equal(p.clues.length,7);assert.ok(p.clues.every(x=>x.length===2));}
+for(const p of HANGZHOU){assert.ok(!p.img,p.id);assert.ok(p.source.startsWith('https://'));assert.equal(p.clues.length,7);assert.ok(p.clues.every(x=>x.length===2));}
 assert.equal(ALL_PLACES.length,174); const GUIDES=ALL_PLACES.slice(0,42); assert.equal(CITIES.length,8);
 assert.equal(new Set(ALL_PLACES.map(p=>p.id)).size,174);
 assert.equal(new Set(ALL_PLACES.map(p=>p.no)).size,174);
-for(const p of GUIDES){assert.ok(fs.existsSync(p.img),p.id);assert.ok(p.source.startsWith('https://'));assert.ok(p.photoSource.startsWith('https://commons.wikimedia.org/'));assert.ok(p.photoLicense&&p.licenseUrl.startsWith('https://'));assert.equal(p.clues.length,7);assert.ok(p.clues.every(c=>c.length===2));}
+for(const p of GUIDES){assert.ok(p.draw?.length>1&&!p.img,p.id);assert.ok(p.source.startsWith('https://'));assert.equal(p.clues.length,7);assert.ok(p.clues.every(c=>c.length===2));}
 // Every place belongs to one perspective, with its own facts and four clues short enough for a ticket.
 for(const p of ALL_PLACES){assert.ok(p.home>=0&&p.home<7,p.id);assert.equal(p.note.clues.length,4,p.id);assert.equal(p.note.facts.length,p.home===1?2:3,p.id);assert.ok(p.note.clues[0].length<=76&&p.note.clues.every(c=>c.length<=88),p.id);assert.ok(AREA_LABEL[p.area],p.id);}
 for(const p of LENS_PLACES){assert.match(p.source,/^https:\/\/[^/]+\/.+/,p.id);assert.equal(p.draw[0],p.home);assert.ok(p.point.length===2&&p.why&&p.access&&p.local);}
@@ -70,5 +70,7 @@ v=app.renderVals();v.keep();assert.equal(app.state.finds[0].p,ticket.name);asser
 const reopened=new App({live:true,start:'walk',saved:JSON.parse(JSON.stringify({walk:app.state.walk,finds:app.state.finds,city:app.state.city,area:app.state.area,exploreVersion:1}))});reopened.ink=app.ink;v=reopened.renderVals();assert.equal(v.wName,ticket.name);assert.ok(v.wCnt.includes('1 find'));
 app.state.v='walk';v=app.renderVals();v.finish();v=app.renderVals();assert.equal(app.state.walk,null);assert.equal(app.state.walks[0].plan.planId,ticket.planId);assert.equal(app.state.walks[0].ids[0],app.state.finds[0].id);assert.ok(v.aWalks);assert.ok(v.walks[0].ph[0].has);
 app.state.v='dial';app.state.city='Other city';v=app.renderVals();v.findDetour();v=app.renderVals();const free=v.tickets[0];assert.equal(free.real,false);free.open();v=app.renderVals();v.begin();v=app.renderVals();v.finish();v=app.renderVals();assert.ok(v.sFinishWalk);v.discardWalk();assert.equal(app.state.walk,null);assert.equal(app.state.walks.length,1);
-const cache=JSON.parse(fs.readFileSync('sw.js','utf8').match(/FILES = (\[.*?\]);/)[1]);assert.ok(GUIDES.every(p=>cache.includes(p.img)));assert.ok(['src/explore.js','src/explore-photos.js','src/explore-cities.js','src/explore-lenses.js','src/plates.js'].every(f=>cache.includes(f)));
-console.log('Explore: 174 places, each in one perspective; 42 licensed photographs, multi-city lens/time/area cases, geographic fallback, stable tickets, pause/resume/reload, capture linked to contact sheet and empty walk discard verified.');
+// A card kept when Explore still had photographs opens as a drawing
+{const old={...planFor(HANGZHOU[0],0,2),draw:undefined,img:'assets/exp_gongchen.webp'};app.state.saved={[old.planId]:old};app.state.v='tickets';const seen=JSON.stringify(app.renderVals());assert.ok(seen.includes(old.name)&&!seen.includes('exp_'));}
+const cache=JSON.parse(fs.readFileSync('sw.js','utf8').match(/FILES = (\[.*?\]);/)[1]);assert.ok(!cache.some(f=>f.includes('exp_')));assert.ok(['src/explore.js','src/explore-cities.js','src/explore-lenses.js','src/plates.js'].every(f=>cache.includes(f)));
+console.log('Explore: 174 places, each in one perspective; every card a drawing, multi-city lens/time/area cases, geographic fallback, stable tickets, pause/resume/reload, capture linked to contact sheet and empty walk discard verified.');

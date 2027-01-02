@@ -1,4 +1,5 @@
 import { Device } from './device.js';
+import { perchesOn, placeNow, inTheWay, roomToTalk, frameOf } from './perches.js';
 
 // Luna, Sumi and Momo: drawing, movement and personality
 export class Companions extends Device {
@@ -6,8 +7,10 @@ export class Companions extends Device {
   petInit() {
     this.pt = { x: 90, h: 0, sink: 0, sq: 0, rot: 0, sit: 0, walk: 0, ph: 0, lx: 0, ly: 0, tx: 0, ty: 0, lid: 0, mood: '', al: 0, ar: 0, wave: 0, ant: 0, av: 0, free: null, lastx: 90, turn: 0, nod: 0, tilt: 0, melt: 0, spin: 0, cyc: 0, prop: '' };
     this.mind = { said: {}, torn: 0, kept: 0, drawer: null, label: null, shots: 0 }; this.road = 0;
+    this.perch = null; this.seek = 1.2; this.stay = 4.5; this.bits = [];
     this.jobs = []; this.tok = 0; this.clock = 0; this.pokes = 0; this.ptrAt = -9;
     const loop = (t) => { this.petRaf = requestAnimationFrame(loop); const d = Math.min(.05, (t - (this.pT || t)) / 1000); this.pT = t; this.petStep(d); };
+    if (!this.kind && this.live) document.addEventListener('input', this.petTyping = (e) => { const c = e.target, root = this.petRoot(); if (!root || !root.contains(c) || !c.getBoundingClientRect) return; const b = frameOf(root).of(c.getBoundingClientRect()), n = (c.value || '').length; this.ptr = { x: Math.min(b[2], b[0] + 12 + (n * 8) % Math.max(60, b[2] - b[0])), y: Math.min(b[3], b[1] + 24 + Math.floor(n * 8 / Math.max(60, b[2] - b[0])) * 22) + (this.sy || 0) }; this.ptrAt = this.clock; if (this.pt.mood === 'sleep') this.pt.mood = ''; });
     if (!this.calm.matches) { this.petRaf = requestAnimationFrame(loop); this.petLife(); } else this.petDraw();
   }
   petTween(ms, fn) { const k = this.tok; return new Promise((ok, no) => this.jobs.push({ k, t: 0, ms, fn: fn || (() => {}), ok, no })); }
@@ -18,12 +21,20 @@ export class Companions extends Device {
     (async () => { try { await fn(); if (k === this.tok) this.petLife(); } catch (e) { if (e !== 0) throw e; } })();
   }
   who() { return this.kind || this.state.kind; }
-  petSpot() {
+  // the place it is in: something on the screen it climbed, or its usual corner of each screen
+  petSpot() { return this.perch ? this.petPerch() : this.petHome(); }
+  petPerch() {
+    const q = this.perch; if (q.at === this.clock && q.was !== undefined) return q.was || q.last; q.at = this.clock; const n = this.petRoot() && placeNow(q, this.petRoot()), sy = this.sy || 0; q.was = n ? null : false;
+    if (n) { const side = q.how === 'side', x = side ? n.x + q.s * (-30 + 34 * (this.pt.peek || 0)) : 0; q.was = q.last = { a: side ? x : n.a, b: side ? x : n.b, y: n.y + sy, perch: q.how, low: q.how === 'rim', edge: n.x, s: q.s, box: n.box, pic: q.pic }; } return q.was || q.last;
+  }
+  petRoot() { const e = this.petEl; return e && e.closest ? e.closest('[data-root]') : null; }
+  petHome() {
     const s = this.state; if (s.echo) return undefined; if (this.view() === 'archive') return s.q !== null ? undefined : { time: { a: 206, b: 356, y: this.arcY || 370 }, walks: { a: 130, b: 340, y: 186 }, map: { a: 50, b: 340, y: 186 }, pages: { a: 96, b: 300, y: 186, calm: 1 } }[s.tab];
-    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 52, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 292, b: 346, y: 140 }, species: { a: 50, b: 340, y: 176 }, col: { a: 60, b: 330, y: (this.VH || 844) - 72, low: 1 } }[this.view()];
+    return { capture: { a: 214, b: 345, y: 84 }, print: { a: 190, b: 340, y: 84 }, walk: { a: 110, b: 270, y: 574, march: 1 }, today: { a: 118, b: 306, y: 112 }, dial: { rim: 1, x: 303, y: 272, r: 37 }, tickets: { a: 292, b: 346, y: 140 }, species: { a: 50, b: 340, y: 176 } }[this.view()];
   }
   petStep(d) {
-    const p = this.pt, s = this.petSpot(); this.clock += d; if (!this.kind) this.petSide(d); if (!s || !this.petEl) return;
+    const p = this.pt; this.clock += d; if (!this.kind) { this.petSide(d); this.petWatch(d); } const s = this.petSpot(); if (!s || !this.petEl) return;
+    for (let i = this.bits ? this.bits.length : 0; i--;) { const b = this.bits[i]; b.t -= d; b.x += b.vx * d; b.y += b.vy * d; if (!b.z) b.vy += 30 * d; if (b.t < 0) this.bits.splice(i, 1); }
     for (const j of this.jobs.splice(0)) { if (j.k !== this.tok) { j.no(0); continue; } j.t += d * 1000; const t = Math.min(1, j.t / j.ms); j.fn(t); if (t < 1) this.jobs.push(j); else j.ok(); }
     const at = this.petAt(), at2 = this.look && this.look.till > this.clock ? this.look : null, near = at2 || (this.ptr && this.clock - this.ptrAt < 2.5), eyeOn = at2 || this.ptr;
     const gx = near ? Math.max(-1, Math.min(1, (eyeOn.x - at.x) / 90)) : p.tx, gy = near ? Math.max(-1, Math.min(1, (eyeOn.y - at.y + 40) / 110)) : p.ty;
@@ -46,11 +57,12 @@ export class Companions extends Device {
   petBounce(c) { const p = this.pt, f = c - Math.floor(c); if (f < .26) { p.h = 0; p.sq = -.24 * Math.sin(f / .26 * 3.14); p.al = p.ar = 0; return false; } const t = (f - .26) / .74; p.h = 15 * 4 * t * (1 - t); p.sq = .07; p.al = p.ar = t < .6 ? .7 : .2; return true; }
   petAt() { const p = this.pt, s = this.petSpot(); return p.free || { x: s.rim ? s.x : Math.max(s.a, Math.min(s.b, p.x)), y: s.y }; }
   petDraw(only) {
-    const el = this.petEl, s = this.petSpot(); if (!el || !s) return;
+    const el = this.petEl, s = this.petSpot(); if (!el) return; if (el.style) { const gone = !s || (this.hid && !this.pt.free); if (gone !== (el.style.visibility === 'hidden')) el.style.visibility = gone ? 'hidden' : ''; } if (!s) return;
     const p = this.pt, cv = el.querySelector('canvas'), at = this.petAt(), held = !!p.free, rot = s.rim && !held ? s.r : p.rot, sink = p.sink;
     el.style.transform = 'translate(' + (at.x - 45).toFixed(1) + 'px,' + (at.y - 81 - p.h - (this.sy || 0) * (held || s.low || s.fix ? 0 : 1)).toFixed(1) + 'px) rotate(' + rot.toFixed(1) + 'deg)';
-    cv.style.transformOrigin = '45px 52px'; cv.style.transform = 'translateY(' + (sink + (p.fall || 0)) + 'px) rotate(' + p.spin.toFixed(0) + 'deg)'; cv.style.clipPath = sink > .5 ? 'inset(0 0 ' + (21 + sink) + 'px 0)' : 'none';
-    el.lastElementChild.style.pointerEvents = sink > 55 ? 'none' : 'auto';
+    cv.style.transformOrigin = '45px 52px'; cv.style.transform = 'translateY(' + (sink + (p.fall || 0)) + 'px) rotate(' + p.spin.toFixed(0) + 'deg)'; cv.style.clipPath = sink > .5 ? 'inset(-9px -9px ' + (21 + sink) + 'px)' : 'none';
+    if (s.perch === 'side' && !held) { const c = Math.max(0, s.s > 0 ? s.edge - at.x + 45 : at.x + 45 - s.edge); cv.style.clipPath = s.s > 0 ? 'inset(-9px -9px -9px ' + c.toFixed(1) + 'px)' : 'inset(-9px ' + c.toFixed(1) + 'px -9px -9px)'; }
+    el.lastElementChild.style.pointerEvents = sink > 55 || (s.perch === 'side' && (p.peek || 0) < .6) ? 'none' : 'auto';
     if (!only) this.petPaint(cv, p, this.who(), this.clock, this.blink < 0, held);
   }
   petPaint(cv, p, kind, clock, blink, held) {
@@ -124,8 +136,62 @@ export class Companions extends Device {
     else if (momo && md !== 'sleep') [[-1.2, 0], [-.6, .6], [0, .6], [.6, .6], [1.2, 0]].forEach((d) => cell(mx + d[0], my + d[1], line));
     else if (md === 'happy' || p.wave) [-2, -1, 0, 1, 2].forEach((i) => cell(mx + i * .55, my + (Math.abs(i) < 2 ? .45 : 0), line)); else if (md !== 'sleep') [-.5, .1].forEach((i) => cell(mx + i, my, line));
     if (wet) { wet = false; const m = Math.min(1, melt), rx = 4.5 + 9 * m, ry = .8 + 1.5 * m; part((u, v) => { const w = v + melt * 9.5 - 26; return w < .1 && Math.pow(u / rx, 2) + Math.pow(w / (ry + Math.sin(u * 1.1 + clock * 5) * .3 * m), 2) < 1; }, (u) => (u < -rx * .35 && u > -rx * .7 ? .5 : 0)); }
+    if (this.bits) for (const b of this.bits) for (const [x, y] of b.z === 2 ? [[0, 3], [0, 2], [0, 1], [0, 0], [1, 1], [2, 2], [3, 3], [3, 2], [3, 1], [3, 0]] : b.z ? [[0, 0], [1, 0], [2, 0], [3, 0], [2, 1], [1, 2], [0, 3], [1, 3], [2, 3], [3, 3]] : b.big ? [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]] : [[0, 0]]) put(Math.round(b.x + (b.z === 1 ? Math.sin(b.t * 4) : 0)) + x, Math.round(b.y) + y, b.z ? ASH : [118, 29, 41]);
     g.putImageData(im, 0, 0);
   }
+  petSparks() { if (this.bits) for (let i = 0; i < 6; i++) { const a = -3.14 * (.1 + i * .16); this.bits.push({ x: 30, y: 15, vx: Math.cos(a) * (16 + Math.random() * 9), vy: Math.sin(a) * (14 + Math.random() * 10), t: .6 + Math.random() * .4, big: i % 2 }); } }
+  // ---- going somewhere: every few seconds it finds another thing on the screen to climb, and it leaves when it is in the way
+  petWatch(d) {
+    const root = this.petRoot(), busy = this.busy || this.hold || this.pt.free; if (!root || !this.state.pet) return; const v = this.view(), q = this.perch;
+    if (this.pv !== v + (this.state.tab || '') + !!this.state.echo) { this.pv = v + (this.state.tab || '') + !!this.state.echo; this.perch = null; this.hid = false; this.pt.peek = 0; this.pt.sit = 0; this.stay = this.petHome() ? 4.5 : 1.4; this.seek = 1.2; this.checked = 0; return; }
+    const sy = this.sy || 0, jump = sy - (this.sy0 || 0); this.sy0 = sy; if (jump) { this.pt.av += Math.max(-40, Math.min(40, jump * 1.6)); this.moved = this.clock; }
+    this.stay -= d; const s = this.petSpot(), lost = q ? q.was === false : !s || (!s.rim && !s.low && !s.march && s.y - sy < 66);
+    if (lost && !busy) { if (!this.hid && s) { this.hid = true; this.seek = Math.max(this.seek, .9); } this.seek -= d; if (this.seek < 0 && this.clock - (this.moved || 0) > .7) { this.seek = 2.5; if (this.petHome() && this.petHome().y - sy > 66 && Math.random() < .5) { this.perch = null; this.hid = false; this.petRun(() => this.petArrive()); } else { const L = this.petPlaces(); if (L.length) { const to = this.petPick(L); this.petRun(async () => { this.perch = to; await this.petArrive(); }); } } } return; }
+    if (q && !busy && !this.leaving && (this.checked = (this.checked || 0) - d) < 0) { this.checked = 1.1; const a = this.petAt(); if (this.pt.sink < 60 && inTheWay(q, a.x, a.y - sy, root, this.petEl)) { this.leaving = 1; this.petRun(async () => { await this.petTo(q.how === 'side' ? { peek: 0 } : { sink: 92 }, 200); this.perch = null; this.hid = true; this.leaving = 0; this.seek = 1; for (;;) await this.petTween(900); }); } }
+  }
+  petPlaces() { const root = this.petRoot(); if (!root || ['capture', 'walk', 'dial', 'pets', 'studio'].includes(this.view()) || this.state.echo || this.state.familyPicker) return []; try { return perchesOn(root, this.petEl, root.querySelector('[data-bar]')); } catch (e) { return []; } }
+  petPick(L) { const M = L.filter((q) => q.el !== this.last); return (M.length ? M : L).map((q) => [q, Math.random() ** (1 / q.weight)]).sort((a, b) => b[1] - a[1])[0][0]; }
+  // the thing gives way a little when somebody lands on it
+  petGive(k) { const q = this.perch; if (q && !q.bar && q.el.animate) q.el.animate([{ translate: '0 0' }, { translate: '0 ' + 4 * k + 'px' }, { translate: '0 ' + -1.2 * k + 'px' }, { translate: '0 0' }], { duration: 430, easing: 'ease-out' }); }
+  async petGo(to) {
+    const p = this.pt, w = this.who(), L = to ? null : this.petPlaces(), home = this.petHome(), canHome = this.perch && home && home.y - (this.sy || 0) > 66; if (!to && !L.length && !canHome) { this.stay = 6; return; }
+    const next = to || (canHome && (Math.random() < .2 || !L.length) ? null : this.petPick(L)), here = this.petSpot(); this.look = null;
+    if (w === 'momo' && next && next.how === 'on' && here && here.perch !== 'side' && !here.low && !here.rim) {
+      await this.petTo({ sit: 0, sink: 0, sq: -.3 }, 150); const f = this.petAt(); this.perch = next; const n = this.petPerch(); if (next.was) { p.x = n.a + Math.random() * (n.b - n.a); const g = this.petAt(), h = Math.max(50, 30 + Math.abs(f.y - g.y) * .25); p.mood = 'happy'; p.al = p.ar = 1; p.dir = Math.sign(g.x - f.x) || 1;
+        await this.petTween(560 + Math.hypot(f.x - g.x, f.y - g.y) * .7, (t) => { const q = this.petPerch(); p.free = { x: f.x + (g.x - f.x) * t, y: f.y + (q.y - f.y) * t - h * 4 * t * (1 - t) }; p.spin = p.dir * 360 * Math.min(1, t * 1.15); }); p.free = null; p.spin = 0; p.al = p.ar = 0; this.last = next.el; this.petGive(1.5); await this.petTo({ sq: -.28 }, 70); await this.petTo({ sq: 0 }, 150); p.mood = ''; this.stay = 7 + Math.random() * 8; return; }
+    }
+    if (here && here.perch === 'side') await this.petTo({ peek: 0 }, 320); else if (w === 'sumi') { await this.petTo({ sit: 0, melt: 1 }, 520); await this.petTo({ sink: 24 }, 260); } else { await this.petTo({ sit: 0, sq: -.2 }, 130); await this.petTo({ sq: 0, sink: 92 }, 300); }
+    this.hid = true; this.perch = next; await this.petTween(260 + Math.random() * 500); await this.petArrive();
+  }
+  async petArrive() {
+    const p = this.pt, w = this.who(), q = this.perch, s = this.petSpot(); this.last = q && q.el; this.stay = (w === 'sumi' ? 10 : w === 'momo' ? 5 : 7) + Math.random() * 6; this.checked = 1.5; if (!s) return;
+    Object.assign(p, { sit: 0, h: 0, sq: 0, rot: 0, tilt: 0, spin: 0, fall: 0, al: 0, ar: 0, melt: 0, peek: 0, sink: 92 }); p.x = s.a + Math.random() * (s.b - s.a); p.lastx = this.petAt().x; this.look = null; const wait = (t) => this.petTween(t * 1000), put = s.perch === 'side' ? { peek: 1 } : { sink: 0 };
+    if (s.rim) { p.sink = 0; this.hid = false; return; }
+    if (s.perch === 'side') {
+      p.sink = 0; p.tilt = s.s * .1; this.hid = false; p.tx = -s.s; p.ty = .2; await this.petTo({ peek: w === 'momo' ? .9 : .5 }, w === 'sumi' ? 1100 : 520); await wait(w === 'momo' ? .3 : .9); p.tx = 0; await this.petTo({ peek: 1, tilt: s.s * .2 }, 420); return;
+    }
+    if (s.low) { this.hid = false; await this.petTo({ sink: 25 }, w === 'sumi' ? 1000 : 480); p.tx = -1; await wait(.9); p.tx = 1; await wait(.9); p.tx = 0; return; }
+    if (w === 'sumi') { p.sink = 24; p.melt = 1; this.hid = false; await this.petTo({ sink: 0 }, 420); await wait(.5); p.ty = -.2; await this.petTo({ melt: 0 }, 900); this.petGive(.6); }
+    else if (w === 'momo') { this.hid = false; await this.petTo({ sink: 30 }, 160); p.al = p.ar = 1; p.mood = 'happy'; await this.petTween(420, (t) => { p.sink = Math.max(0, 30 * (1 - t * 2.4)); p.h = 34 * 4 * t * (1 - t); }); p.h = 0; p.al = p.ar = 0; this.petGive(1.5); await this.petTo({ sq: -.28 }, 70); await this.petTo({ sq: 0 }, 150); p.mood = ''; }
+    else { this.hid = false; await this.petTo({ sink: 24 }, 460); p.tx = -1; p.ty = -.2; await wait(.8); p.tx = 1; await wait(.8); p.tx = 0; p.al = p.ar = .5; await this.petTo({ sink: 0 }, 380); p.al = p.ar = 0; this.petGive(1); await this.petTo({ sq: -.14 }, 80); await this.petTo({ sq: 0 }, 130); await this.petTo({ sit: 1 }, 260); }
+    if (q && q.pic) await this.petStudy();
+  }
+  // it looks at the picture it is on, thinks about it, and then looks at you
+  async petStudy() {
+    const p = this.pt, w = this.who(), s = this.petSpot(), a = this.petAt(), wait = (t) => this.petTween(t * 1000); if (!s || !s.box) return; const mx = (s.box[0] + s.box[2]) / 2, my = (s.box[1] + s.box[3]) / 2 + (this.sy || 0), q = mx < a.x ? -1 : 1;
+    if (s.perch === 'on') await this.petTo({ sit: 1 }, 220); this.petLook(mx, my + 60, 3); await wait(1.3); const lean = s.perch === 'side' ? -s.s * .12 : q * .16;
+    if (w === 'sumi') { await this.petTo({ lid: .1, tilt: lean }, 500); this.petLook(mx, my + 60, 2.6); await wait(2.4); await this.petTo({ lid: .55, tilt: 0 }, 500); }
+    else if (w === 'momo') { p.mood = 'wow'; await wait(.7); p.mood = ''; if (s.perch === 'on') { await this.petTo({ sit: 0 }, 90); await this.petHop(11, 2); this.petGive(1.2); } }
+    else { await this.petTo({ tilt: lean }, 320); await wait(1.1); await this.petTo({ tilt: 0 }, 260); if (Math.random() < .5 && s.perch === 'on') await this.petNote(); }
+    this.look = null; p.tx = 0; p.ty = 0; await wait(.9); if (Math.random() < .45) { p.mood = 'happy'; await wait(1); p.mood = ''; }
+  }
+  // it comes to where something happened, if it was far from there
+  async petCome() {
+    const c = this.ptr && this.clock - this.ptrAt < 2 ? this.ptr : null, a = this.petSpot() && !this.hid ? this.petAt() : null, sy = this.sy || 0; if (!c || (a && Math.abs(a.y - c.y) < 300 && a.y - sy > 60)) { if (this.hid && this.perch && this.perch.was) this.hid = false; return; }
+    const far = (q) => { const r = this.petRoot(), n = r && placeNow(q, r); return n ? Math.abs(n.y + sy - c.y) : 9e3; }, L = this.petPlaces().filter((q) => q.how === 'on').sort((x, y) => far(x) - far(y)); if (!L.length || far(L[0]) > 420) return;
+    this.perch = L[0]; this.last = L[0].el; this.stay = 9; this.checked = 2; const s = this.petPerch(); Object.assign(this.pt, { x: Math.max(s.a, Math.min(s.b, c.x)), sink: 92, sit: 0, melt: 0, peek: 0, tilt: 0 }); this.pt.lastx = this.petAt().x; this.hid = false; await this.petTo({ sink: 0 }, 230); this.petGive(1);
+  }
+  async petNo() { const p = this.pt; await this.petTo({ sit: 0 }, 60); p.mood = ''; this.look = null; p.ty = .2; for (const q of [-1, 1, -1, 1]) { p.tx = q; await this.petTo({ tilt: q * .09 }, 170); } p.tx = 0; await this.petTo({ tilt: 0 }, 140); }
   // things that move next to the companion: the lineup of three, and a playing frame
   petSide(d) {
     if (this.frEl && this.frReel) { const n = this.frReel.length, t = Math.floor(this.clock * 8) % (n * 2 - 2), k = t < n ? t : n * 2 - 2 - t; if (this.frK !== k) { this.frK = k; this.frEl.src = this.frReel[k]; } return; }
@@ -162,22 +228,28 @@ export class Companions extends Device {
     if (v === 'walk') L.push(s.walk && s.walk.off ? 'Break. Good.' : "Let's take the long way.", s.walk && s.walk.ids.length ? 'Show me the last one.' : 'Nothing yet. Good sign.');
     return L;
   }
-  petSay(t) { const a = this.petAt(); if (!t) return; this.setState({ say: { t, x: a.x, y: a.y } }); clearTimeout(this.ts2); this.ts2 = setTimeout(() => this.setState({ say: null }), 3000); }
+  petSay(t) {
+    const a = this.petAt(); if (!t || this.hid) return; const s = this.petSpot(), root = s && !s.rim && this.petRoot(), sy = s && s.low && !s.perch ? 0 : this.sy || 0; let at = null;
+    if (root && !['capture', 'walk'].includes(this.view())) { const w = Math.min(150, 20 + t.length * 7.4), h = t.length * 7.4 > 150 ? 42 : 24; at = roomToTalk(a.x, a.y - sy, w, h, root, this.petEl, s.low); if (!at) return; at = { l: at[0], t: at[1] + sy, w, r: at[2] }; }
+    this.setState({ say: { t, x: a.x, y: a.y, at } }); clearTimeout(this.ts2); this.ts2 = setTimeout(() => this.setState({ say: null }), 3000); }
   petLook(x, y, sec) { this.look = { x, y, till: this.clock + (sec || 1.5) }; }
   petLife() {
     const p = this.pt, R = (a, b) => a + Math.random() * (b - a), wait = (s) => this.petTween(s * 1000);
     this.petRun2 = async () => {
-      const s0 = this.petSpot(); p.free = null; this.busy = 0;
-      await this.petTo({ h: 0, sq: 0, rot: 0, al: 0, ar: 0, tilt: 0, spin: 0, fall: 0, melt: s0 && s0.march ? p.melt : 0, sink: s0 && s0.low ? 44 : 0, sit: p.sit, lid: .55 }, 180);
+      const s0 = this.petSpot(); p.free = null; this.busy = 0; if (!this.leaving && this.perch && this.hid) { await wait(1); }
+      await this.petTo({ h: 0, sq: 0, rot: 0, al: 0, ar: 0, tilt: 0, spin: 0, fall: 0, melt: s0 && s0.march ? p.melt : 0, sink: s0 && s0.low ? (this.hid ? p.sink : 25) : 0, peek: s0 && s0.perch === 'side' ? 1 : 0, sit: s0 && s0.perch === 'side' ? 0 : p.sit, lid: .55 }, 180);
       let idle = 0, hello = !s0 || this.mind.said[this.view()];
       for (;;) {
         const s = this.petSpot(), w = this.who(); if (!s) { await wait(.5); continue; }
         await wait(w === 'momo' ? R(.3, 1.1) : w === 'sumi' ? R(1.8, 3.6) : R(1, 2.2)); p.tx = R(-1, 1); p.ty = R(-.4, .8); idle++;
         const n = Math.random(), quiet = this.clock - this.ptrAt;
         if (!hello && idle > 1) { hello = true; this.mind.said[this.view()] = 1; this.petSay(this.petThink()[0]); await wait(1.5); continue; }
+        if (this.hid) continue; if (!this.kind && this.stay < 0 && !s.march) { await this.petGo(); idle = 1; continue; }
+        if (s.perch === 'side') { if (n < .4) await this.petStudy(); else if (n < .6) { p[s.s > 0 ? 'ar' : 'al'] = .9; p.mood = 'happy'; await wait(1); p.ar = p.al = 0; p.mood = ''; } else if (n < .8) { await this.petTo({ peek: .1 }, 300); await wait(R(.5, 1.4)); await this.petTo({ peek: 1 }, w === 'sumi' ? 900 : 340); } else await this.petTo({ tilt: s.s * R(.05, .24) }, 400); continue; }
+        if (s.perch === 'on' && s.pic && n > .62 && idle > 1) { await this.petStudy(); continue; }
         if (s.march) { if (n < .2) { p.mood = 'happy'; await wait(1.4); p.mood = ''; } else if (n < .4 && w === 'luna') { p.wave = 1; await wait(1); p.wave = 0; } continue; }
         if (s.calm) { await this.petTo({ sit: 1 }, 240); this.petLook(195, 400, 3); await wait(R(4, 7)); if (w === 'momo') await this.petDance(1); continue; }
-        if (s.low) { await this.petTo({ sink: n < .3 ? 40 : 90 }, 420); if (p.sink > 80) { p.x = R(s.a, s.b); await wait(R(1, 3)); await this.petTo({ sink: 41 }, 500); } continue; }
+        if (s.low) { await this.petTo({ sink: n < .5 ? 20 + n * 30 : 90 }, 420); if (p.sink > 80) { p.x = R(s.a, s.b); await wait(R(1, 3)); await this.petTo({ sink: 25 }, 500); } continue; }
         if (quiet > (w === 'momo' ? 16 : 24) && idle > 5) { await this.petSleep(s); idle = 0; continue; }
         if (s.rim) { if (w === 'sumi') { if (n < .5) await this.petPeek(); } else if (w === 'momo') await this.petDance(1); else if (n < .5) await this.petTilt(); continue; }
         if (w === 'luna') { if (n < .34) await this.petWalk(R(s.a, s.b)); else if (n < .56) await this.petNote(); else if (n < .76) await this.petTilt(); else if (n < .9) { await this.petTo({ sit: 1 }, 240); p.ty = .9; await wait(R(2, 4)); await this.petTo({ sit: 0 }, 200); } else { p.wave = 1; p.mood = 'happy'; await wait(1.2); p.wave = 0; p.mood = ''; } }
@@ -204,14 +276,14 @@ export class Companions extends Device {
   async petSleep(s) {
     const p = this.pt, w = this.who(), up = () => { if (this.clock - this.ptrAt < .4) p.mood = ''; };
     if (w === 'sumi') await this.petTo({ melt: .74 }, 1100); else if (w === 'momo' && !s.rim) { await this.petDance(1); await this.petTween(260, (t) => { p.spin = 84 * t * t; p.fall = 12 * t * t; }); } else if (!s.rim) await this.petTo({ sit: 1, sq: 0 }, 260);
-    p.mood = 'sleep'; await this.petTween(9000, up); p.mood = 'wow'; await this.petTo({ melt: 0, spin: 0, fall: 0 }, 260); await this.petTween(400); p.mood = '';
+    p.mood = 'sleep'; let z = 0; await this.petTween(9000, (t) => { up(); if (t * 4 > z && this.bits && p.mood === 'sleep') { z++; this.bits.push(p.spin > 40 ? { x: 22, y: 14, vx: -5, vy: -1, t: 2.2, z: 2 } : { x: 42, y: 20, vx: 2, vy: -5, t: 2.2, z: 1 }); } }); p.mood = 'wow'; await this.petTo({ melt: 0, spin: 0, fall: 0 }, 260); await this.petTween(400); p.mood = '';
   }
   async petHop(h, n) { const p = this.pt; await this.petTo({ sit: 0, melt: 0, sink: this.petSpot().low ? 30 : 0 }, 90); for (let i = 0; i < (n || 1); i++) { await this.petTo({ sq: -.2 }, 80); p.sq = .1; p.al = p.ar = 1; await this.petTween(330, (t) => { p.h = h * 4 * t * (1 - t); }); p.al = p.ar = 0; p.h = 0; await this.petTo({ sq: -.22 }, 60); await this.petTo({ sq: 0 }, 120); } }
   // the same feeling, three temperaments
-  async petJoy() { const p = this.pt, w = this.who(); await this.petTo({ sit: 0, sink: this.petSpot().low ? 30 : 0 }, 80); if (w === 'momo') { await this.petHop(20); await this.petFlip(); } else if (w === 'sumi') { p.mood = 'happy'; for (let i = 0; i < 3; i++) await this.petTween(330, (t) => { p.sq = -.11 * Math.sin(t * 3.14); p.ant = Math.sin(t * 6.28) * 1.6; }); await this.petTo({ melt: .3 }, 260); await this.petTo({ melt: 0 }, 260); } else { p.mood = 'happy'; await this.petHop(13); p.nod = 1; await this.petTween(700); p.nod = 0; } p.mood = ''; }
+  async petJoy() { const p = this.pt, w = this.who(); await this.petCome(); if (this.petSpot() && this.petSpot().perch === 'side') { p.mood = 'happy'; this.petSparks(); await this.petTween(1300); p.mood = ''; return; } this.petSparks(); await this.petTo({ sit: 0, sink: this.petSpot().low ? 30 : 0 }, 80); if (w === 'momo') { await this.petHop(20); await this.petFlip(); } else if (w === 'sumi') { p.mood = 'happy'; for (let i = 0; i < 3; i++) await this.petTween(330, (t) => { p.sq = -.11 * Math.sin(t * 3.14); p.ant = Math.sin(t * 6.28) * 1.6; }); await this.petTo({ melt: .3 }, 260); await this.petTo({ melt: 0 }, 260); } else { p.mood = 'happy'; await this.petHop(13); p.nod = 1; await this.petTween(700); p.nod = 0; } p.mood = ''; }
   async petWow() { const p = this.pt, w = this.who(); await this.petTo({ sit: 0, sink: 0 }, 70); p.mood = 'wow'; if (w === 'momo') await this.petHop(28, 2); else if (w === 'sumi') { await this.petTo({ melt: 1 }, 130); await this.petTween(700); await this.petTo({ melt: .55 }, 380); await this.petTween(800); p.mood = ''; await this.petTo({ melt: 0 }, 420); } else { const q = this.ptr && this.ptr.x < this.petAt().x ? -1 : 1; await this.petTo({ tilt: q * .18, ar: .6 }, 150); await this.petTween(800); await this.petTo({ tilt: 0, ar: 0 }, 200); } p.mood = ''; }
   petEvent(e, v) {
-    const p = this.pt, wait = (s) => this.petTween(s * 1000); if (!p || this.calm.matches || !this.state.pet || !this.petSpot()) return;
+    const p = this.pt, wait = (s) => this.petTween(s * 1000); if (!p || this.calm.matches || !this.state.pet || (!this.petSpot() && e !== 'save' && e !== 'kept')) return; if (this.hid && !['save', 'kept', 'stick'].includes(e)) return;
     if (e === 'peel') this.petLook(this.ptr ? this.ptr.x : 300, this.ptr ? this.ptr.y : 500, .4);
     const w = this.who(), run = (fn) => { this.busy = 1; this.petRun(async () => { await fn(); this.busy = 0; }); };
     if (e === 'peel' && this.petNow !== 'peel') { this.petNow = 'peel'; run(async () => { await this.petWow(); await wait(4); }); }
@@ -222,6 +294,7 @@ export class Companions extends Device {
     }
     if (e === 'still') { this.petNow = ''; const many = this.spin > 420; this.spin = 0; run(async () => { p.h = 0; if (many && w === 'momo') { p.mood = 'dizzy'; await this.petTween(900, (t) => { p.tilt = Math.sin(t * 16) * .2; }); this.petSay('Again!'); p.mood = ''; await this.petFlip(); } else if (many) { p.mood = 'dizzy'; await this.petTween(1700, (t) => { p.ant = Math.sin(t * 20) * 1.6; p.tilt = Math.sin(t * 13) * .14 * (1 - t); }); p.mood = ''; } else if (w === 'sumi') { await this.petTo({ melt: 0, tilt: 0 }, 420); } else if (w === 'momo') await this.petHop(10); else { p.nod = 1; await wait(.7); } }); }
     if (e === 'drawer') { this.petLook(v, 420, 2); run(async () => { await this.petTo({ sink: 0, sit: 0 }, 60); await this.petWalk(v, 4); p.ty = 1; p.mood = 'wow'; await this.petTo({ tilt: .12 }, 120); await wait(.7); }); }
+    if (e === 'no') run(async () => { await this.petCome(); await this.petNo(); });
     if (e === 'save') run(async () => { await this.petJoy(); await wait(.4); });
     if (e === 'kept') { this.mind.kept++; run(async () => { await this.petTo({ sit: 0, sink: 0 }, 80); if (w === 'luna') await this.petNote(); else await this.petJoy(); }); }
     if (e === 'aside' && this.petNow !== 'aside') { this.petNow = 'aside'; run(async () => { await this.petTo({ sit: 0 }, 60); if (w === 'sumi') { await this.petTo({ melt: 1 }, 260); await wait(1.5); this.petNow = ''; await this.petTo({ melt: 0 }, 500); } else if (w === 'momo') { p.mood = 'happy'; await this.petTo({ al: 1, ar: 1, sq: -.18 }, 140); await wait(1.4); this.petNow = ''; await this.petTo({ al: 0, ar: 0, sq: 0 }, 160); } else { await this.petTo({ sink: 90 }, 200); await wait(1.3); this.petNow = ''; await this.petTo({ sink: 38 }, 300); await wait(.7); await this.petTo({ sink: 0 }, 200); } p.mood = ''; }); }
@@ -241,8 +314,12 @@ export class Companions extends Device {
   }
   petUp() {
     const q = this.hold, p = this.pt; this.hold = null; if (!q) return; if (q.stroke && !q.far) { this.petRun(async () => { p.sq = 0; p.mood = 'happy'; await this.petTween(900); }); return; } if (!q.far) return this.petPoke();
-    const s = this.petSpot(), f = { ...p.free }, tx = s.rim ? s.x : Math.max(s.a, Math.min(s.b, f.x)), ty = s.y - (s.low ? 0 : this.sy || 0), up = f.y > ty;
-    this.petRun(async () => { p.al = p.ar = 1; p.mood = 'wow'; await this.petTween(up ? 460 : 180 + Math.sqrt(Math.max(0, ty - f.y)) * 20, (t) => { p.free = { x: f.x + (tx - f.x) * t, y: f.y + (ty - f.y) * (up ? t : t * t) - (up ? 46 * 4 * t * (1 - t) : 0) }; }); p.free = null; p.x = tx; p.al = p.ar = 0; if (s.low) p.sink = 30; const w = this.who(); p.tilt = 0; if (w === 'sumi') { p.sq = 0; await this.petTo({ melt: 1 }, 110); await this.petTween(900); p.mood = ''; await this.petTo({ melt: 0 }, 700); return; } if (w === 'momo') { await this.petHop(16); await this.petHop(8); await this.petHop(4); this.petSay('Again!'); return; } await this.petTo({ sq: -.3 }, 70); await this.petTo({ sq: .1 }, 110); await this.petTo({ sq: 0 }, 110); p.mood = 'happy'; await this.petTween(800); p.mood = ''; });
+    const s = this.petSpot(), f = { ...p.free }, sy = this.sy || 0; let tx = s.rim ? s.x : Math.max(s.a, Math.min(s.b, f.x)), ty = s.y - (s.low && !s.perch ? 0 : sy);
+    // let go over something and it lands on that
+    const root = this.petRoot(), under = s.march || !root ? null : this.petPlaces().filter((q) => q.how === 'on').map((q) => [q, placeNow(q, root)]).filter(([, n]) => n && f.x > n.a - 30 && f.x < n.b + 30 && n.y > f.y - 24).sort((a, b) => a[1].y - b[1].y)[0];
+    if (under && (this.perch || under[1].y < ty || ty < f.y)) { this.perch = this.petLand = under[0]; this.last = under[0].el; this.hid = false; this.stay = 12; tx = Math.max(under[1].a, Math.min(under[1].b, f.x)); ty = under[1].y; p.peek = 0; } else if (s.perch === 'side') { this.perch = null; this.hid = !this.petHome(); }
+    const up = f.y > ty, hard = under ? 1.6 : 0;
+    this.petRun(async () => { p.al = p.ar = 1; p.mood = 'wow'; await this.petTween(up ? 460 : 180 + Math.sqrt(Math.max(0, ty - f.y)) * 20, (t) => { p.free = { x: f.x + (tx - f.x) * t, y: f.y + (ty - f.y) * (up ? t : t * t) - (up ? 46 * 4 * t * (1 - t) : 0) }; }); p.free = null; p.x = tx; p.lastx = tx; p.al = p.ar = 0; if (hard) this.petGive(hard); if (this.petSpot() && this.petSpot().low) p.sink = 30; const w = this.who(); p.tilt = 0; if (w === 'sumi') { p.sq = 0; await this.petTo({ melt: 1 }, 110); await this.petTween(900); p.mood = ''; await this.petTo({ melt: 0 }, 700); return; } if (w === 'momo') { await this.petHop(16); await this.petHop(8); await this.petHop(4); this.petSay('Again!'); return; } await this.petTo({ sq: -.3 }, 70); await this.petTo({ sq: .1 }, 110); await this.petTo({ sq: 0 }, 110); p.mood = 'happy'; await this.petTween(800); p.mood = ''; });
   }
   petPoke() {
     const p = this.pt, n = this.pokes++;

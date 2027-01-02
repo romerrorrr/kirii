@@ -60,13 +60,8 @@ export const EXTRA_PLACES = [
       "Keep one quiet detail rather than the whole garden."
     ],
     "no": "201",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Jard%C3%ADn_del_Pr%C3%ADncipe_de_Anglona_Madrid.jpg",
-    "photoAuthor": "Esetena",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pointSource": "https://commons.wikimedia.org/wiki/Category:Jard%C3%ADn_del_Pr%C3%ADncipe_de_Anglona",
-    "city": "Madrid",
-    "img": "assets/exp_mad-anglona.webp"
+    "city": "Madrid"
   },
   {
     "id": "mad-vistillas",
@@ -128,13 +123,8 @@ export const EXTRA_PLACES = [
       "Listen to how garden sound differs from the street."
     ],
     "no": "202",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Jardines_de_Las_Vistillas_(Madrid)_01.jpg",
-    "photoAuthor": "Luis García (Zaqarbal)",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "pointSource": "https://commons.wikimedia.org/wiki/Category:Gardens_of_Las_Vistillas",
-    "city": "Madrid",
-    "img": "assets/exp_mad-vistillas.webp"
+    "city": "Madrid"
   },
   {
     "id": "mad-moyano",
@@ -196,13 +186,8 @@ export const EXTRA_PLACES = [
       "Compare the rhythm of the booths with the surrounding street."
     ],
     "no": "203",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Bookstalls_in_Madrid.JPG",
-    "photoAuthor": "Daderot",
-    "photoLicense": "Public domain",
-    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Cuesta_de_Moyano,_Madrid.jpg",
-    "city": "Madrid",
-    "img": "assets/exp_mad-moyano.webp"
+    "city": "Madrid"
   },
   {
     "id": "mad-matadero",
@@ -264,13 +249,8 @@ export const EXTRA_PLACES = [
       "Find a building-level view that explains the small detail."
     ],
     "no": "204",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Nave_16_del_centro_Cultural_Matadero,_Madrid.jpg",
-    "photoAuthor": "Vilacor",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Nave_16_del_centro_Cultural_Matadero,_Madrid.jpg",
-    "city": "Madrid",
-    "img": "assets/exp_mad-matadero.webp"
+    "city": "Madrid"
   },
   {
     "id": "mad-arganzuela",
@@ -332,13 +312,8 @@ export const EXTRA_PLACES = [
       "Look along the river rather than at the crossing."
     ],
     "no": "205",
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Puente_monumental_del_parque_de_Arganzuela.jpg",
-    "photoAuthor": "Rick Ligthelm from Rotterdam, The Netherlands",
-    "photoLicense": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Puente_monumental_del_parque_de_Arganzuela.jpg",
-    "city": "Madrid",
-    "img": "assets/exp_mad-arganzuela.webp"
+    "city": "Madrid"
   },
   {
     "id": "bcn-poblenou-park",
@@ -396,16 +371,11 @@ export const EXTRA_PLACES = [
       "Stand still and record a brief garden sound.",
       "Try the same composition wide and close."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Parc_del_Centre_del_Poblenou;_Barcelona.jpg",
-    "photoAuthor": "Christine  Zenino",
-    "photoLicense": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "point": [
       41.40776388888889,
       2.201427777777778
     ],
-    "city": "Barcelona",
-    "img": "assets/exp_bcn-poblenou-park.webp"
+    "city": "Barcelona"
   },
   {
     "id": "bcn-can-framis",
@@ -463,16 +433,11 @@ export const EXTRA_PLACES = [
       "Compare the museum exterior with a surrounding modern building.",
       "Take a second detail photograph from another permitted viewpoint."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Barcelona_-_Museu_Can_Framis_(3).jpg",
-    "photoAuthor": "Fred Romero",
-    "photoLicense": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "point": [
       41.403209,
       2.194991
     ],
-    "city": "Barcelona",
-    "img": "assets/exp_bcn-can-framis.webp"
+    "city": "Barcelona"
   },
   {
     "id": "bcn-sant-antoni",
@@ -530,16 +495,11 @@ export const EXTRA_PLACES = [
       "Make a short field recording from a quiet public edge.",
       "Compare a full elevation and the smallest detail you noticed."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Mercat_S_Antoni.jpg",
-    "photoAuthor": "Canaan",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "point": [
       41.378611,
       2.162083
     ],
-    "city": "Barcelona",
-    "img": "assets/exp_bcn-sant-antoni.webp"
+    "city": "Barcelona"
   },
   {
     "id": "bcn-tres-xemeneies",
@@ -597,16 +557,11 @@ export const EXTRA_PLACES = [
       "Try a vertical composition of one old and one new element.",
       "Record a short sound from a safe, quieter corner."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:024_Jardins_de_les_Tres_Xemeneies_(Barcelona).jpg",
-    "photoAuthor": "Enric",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "point": [
       41.37444,
       2.17114
     ],
-    "city": "Barcelona",
-    "img": "assets/exp_bcn-tres-xemeneies.webp"
+    "city": "Barcelona"
   },
   {
     "id": "bcn-rubio-lluch",
@@ -664,16 +619,11 @@ export const EXTRA_PLACES = [
       "Keep a photograph of a small detail in the courtyard.",
       "Compare a photo at the entrance with one in the garden."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Antic_hospital_de_la_Santa_Creu_de_Barcelona_in_el_Raval,_Barcelona,_Catalonia,_Spain,_2024_January.jpg",
-    "photoAuthor": "Ximonic (Simo Räsänen)",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "point": [
       41.38084,
       2.170013
     ],
-    "city": "Barcelona",
-    "img": "assets/exp_bcn-rubio-lluch.webp"
+    "city": "Barcelona"
   },
   {
     "id": "lis-torel",
@@ -735,13 +685,8 @@ export const EXTRA_PLACES = [
       "Make a second frame from another permitted point.",
       "Listen to the city from above for a moment."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:MIRADOURO_DO_JARDIM_DO_TOREL.jpg",
-    "photoAuthor": "Yair Haklai",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pointSource": "https://commons.wikimedia.org/wiki/Category:Jardim_do_Torel",
-    "city": "Lisbon",
-    "img": "assets/exp_lis-torel.webp"
+    "city": "Lisbon"
   },
   {
     "id": "lis-principe-real",
@@ -803,13 +748,8 @@ export const EXTRA_PLACES = [
       "Find one geometric detail and one organic form.",
       "Return to the same point of view after a few minutes."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Cipres_Portugues_(Jard%C3%ADn_Principe_Real,_Lisboa).jpg",
-    "photoAuthor": "Alatryste",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "pointSource": "https://commons.wikimedia.org/wiki/Category:Jardim_do_Pr%C3%ADncipe_Real_(Lisbon)",
-    "city": "Lisbon",
-    "img": "assets/exp_lis-principe-real.webp"
+    "city": "Lisbon"
   },
   {
     "id": "lis-tapada",
@@ -871,13 +811,8 @@ export const EXTRA_PLACES = [
       "Keep a view of the garden beside a close-up texture.",
       "Notice where the path changes from open to sheltered."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Tapada_das_Necessidades_e_Pal%C3%A1cio.jpg",
-    "photoAuthor": "GualdimG",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pointSource": "https://www.lisboa.pt/fileadmin/informacao/dossies/tapada_necessidades/PSGRQN_Anexo1_RelatorioInventarioDiagnosticoVegetacao.pdf#page=7",
-    "city": "Lisbon",
-    "img": "assets/exp_lis-tapada.webp"
+    "city": "Lisbon"
   },
   {
     "id": "lis-gulbenkian",
@@ -939,13 +874,8 @@ export const EXTRA_PLACES = [
       "Make two photographs that reveal the same scene differently.",
       "Find the boundary between shadow and reflected sky."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Lake_detail,_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg",
-    "photoAuthor": "Jules Verne Times Two / julesvernex2.com",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Lake_detail,_Jardim_da_Funda%C3%A7%C3%A3o_Calouste_Gulbenkian,_Lisbon,_Portugal_julesvernex2.jpg",
-    "city": "Lisbon",
-    "img": "assets/exp_lis-gulbenkian.webp"
+    "city": "Lisbon"
   },
   {
     "id": "lis-pavilion",
@@ -1007,13 +937,8 @@ export const EXTRA_PLACES = [
       "Try a frame low to the ground from a safe vantage.",
       "Compare the pavilion’s outline from two public points."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Pala_do_Pavilh%C3%A3o_de_Portugal.jpg",
-    "photoAuthor": "Pedro Simões from Lisboa, Portugal",
-    "photoLicense": "CC BY 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
     "pointSource": "https://commons.wikimedia.org/wiki/Category:Pavilh%C3%A3o_de_Portugal",
-    "city": "Lisbon",
-    "img": "assets/exp_lis-pavilion.webp"
+    "city": "Lisbon"
   },
   {
     "id": "lon-barbican",
@@ -1075,13 +1000,8 @@ export const EXTRA_PLACES = [
       51.519348,
       -0.093313
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Barbican_Estate_Lakeside_City_of_London_2026_10.jpg",
-    "photoAuthor": "Julian Herzog (Website)",
-    "photoLicense": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Barbican_Estate_Lakeside_City_of_London_2026_10.jpg",
-    "city": "London",
-    "img": "assets/exp_lon-barbican.webp"
+    "city": "London"
   },
   {
     "id": "lon-dunstan",
@@ -1143,13 +1063,8 @@ export const EXTRA_PLACES = [
       51.509597,
       -0.082687
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Gothic_Arch_St_Dunstan-in-the-East_(14087183767).jpg",
-    "photoAuthor": "Images George Rex from London, England",
-    "photoLicense": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Gothic_Arch_St_Dunstan-in-the-East_(14087183767).jpg",
-    "city": "London",
-    "img": "assets/exp_lon-dunstan.webp"
+    "city": "London"
   },
   {
     "id": "lon-postman",
@@ -1211,13 +1126,8 @@ export const EXTRA_PLACES = [
       51.5163,
       -0.0969
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Postman%27s_Park_Wall_of_Heroes.JPG",
-    "photoAuthor": "Iridescent",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Postman%27s_Park,_Aldersgate_EC1_-_geograph.org.uk_-_495126.jpg",
-    "city": "London",
-    "img": "assets/exp_lon-postman.webp"
+    "city": "London"
   },
   {
     "id": "lon-coaldrops",
@@ -1279,13 +1189,8 @@ export const EXTRA_PLACES = [
       51.535246,
       -0.125919
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Coal_Drops_Yard,_King%27s_Cross.jpg",
-    "photoAuthor": "AndyScott",
-    "photoLicense": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Coal_Drops_Yard,_Granary_Square_-_geograph.org.uk_-_6069705.jpg",
-    "city": "London",
-    "img": "assets/exp_lon-coaldrops.webp"
+    "city": "London"
   },
   {
     "id": "lon-gasholder",
@@ -1347,13 +1252,8 @@ export const EXTRA_PLACES = [
       51.537254,
       -0.127855
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Gasholder_Park,_King%27s_Cross,_Gasholder_No_8_circular_path.jpg",
-    "photoAuthor": "AndyScott",
-    "photoLicense": "CC0",
-    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
     "pointSource": "https://commons.wikimedia.org/wiki/File:Gasholder_Park,_King%27s_Cross,_London_-_geograph.org.uk_-_5683889.jpg",
-    "city": "London",
-    "img": "assets/exp_lon-gasholder.webp"
+    "city": "London"
   },
   {
     "id": "dub-basin",
@@ -1415,12 +1315,7 @@ export const EXTRA_PLACES = [
       53.35712,
       -6.269943
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Blessington_Street_Basin_-_The_Basin.jpg",
-    "photoAuthor": "David Kernan",
-    "photoLicense": "CC BY 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
-    "city": "Dublin",
-    "img": "assets/exp_dub-basin.webp"
+    "city": "Dublin"
   },
   {
     "id": "dub-smithfield",
@@ -1482,12 +1377,7 @@ export const EXTRA_PLACES = [
       53.347638,
       -6.278263
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:SMITHFIELD_MARKET_AREA_(SMITHFIELD_SQUARE_-_SMITHFIELD_PLAZA)-164849.jpg",
-    "photoAuthor": "William Murphy",
-    "photoLicense": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "city": "Dublin",
-    "img": "assets/exp_dub-smithfield.webp"
+    "city": "Dublin"
   },
   {
     "id": "dub-iveagh",
@@ -1549,12 +1439,7 @@ export const EXTRA_PLACES = [
       53.335096,
       -6.260241
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Iveagh_Gardens,_Dublin_City_Park.jpg",
-    "photoAuthor": "Oliver Gargan",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "city": "Dublin",
-    "img": "assets/exp_dub-iveagh.webp"
+    "city": "Dublin"
   },
   {
     "id": "dub-castle-garden",
@@ -1616,12 +1501,7 @@ export const EXTRA_PLACES = [
       53.34260621,
       -6.26690808
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:The_Dubhlinn_Gardens_Dublin_Castle_01.JPG",
-    "photoAuthor": "J.-H. Janßen",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "city": "Dublin",
-    "img": "assets/exp_dub-castle-garden.webp"
+    "city": "Dublin"
   },
   {
     "id": "dub-grand-canal",
@@ -1683,12 +1563,7 @@ export const EXTRA_PLACES = [
       53.344432,
       -6.23905
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Grand_Canal_Square.jpg",
-    "photoAuthor": "Failte Ireland",
-    "photoLicense": "CC BY-SA 2.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-    "city": "Dublin",
-    "img": "assets/exp_dub-grand-canal.webp"
+    "city": "Dublin"
   },
   {
     "id": "bog-eje",
@@ -1751,12 +1626,7 @@ export const EXTRA_PLACES = [
       "Keep one close detail of masonry.",
       "Record a brief street sound without focusing on conversations."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Reflejo_del_Eje_ambiental.JPG",
-    "photoAuthor": "Felipe Restrepo Acosta",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "city": "Bogotá",
-    "img": "assets/exp_bog-eje.webp"
+    "city": "Bogotá"
   },
   {
     "id": "bog-independencia",
@@ -1819,12 +1689,7 @@ export const EXTRA_PLACES = [
       "Find a view where the garden conceals the city.",
       "Keep one close texture and one wide frame."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:2017_Bogot%C3%A1_Torres_del_Parque_desde_el_Parque_de_la_Independencia.jpg",
-    "photoAuthor": "Felipe Restrepo Acosta",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "city": "Bogotá",
-    "img": "assets/exp_bog-independencia.webp"
+    "city": "Bogotá"
   },
   {
     "id": "bog-virgilio",
@@ -1887,12 +1752,7 @@ export const EXTRA_PLACES = [
       "Make a pair of frames: horizontal and curved.",
       "Compare a brick texture with a plant texture."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Biblioteca_Barco_entrada_-_Bogot%C3%A1.JPG",
-    "photoAuthor": "Felipe Restrepo Acosta",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "city": "Bogotá",
-    "img": "assets/exp_bog-virgilio.webp"
+    "city": "Bogotá"
   },
   {
     "id": "bog-virrey",
@@ -1955,12 +1815,7 @@ export const EXTRA_PLACES = [
       "Keep one frame looking along the corridor.",
       "Compare two sounds without collecting conversations."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Canal_parque_El_virrey_5582.jpg",
-    "photoAuthor": "Felipe Restrepo Acosta",
-    "photoLicense": "CC BY-SA 3.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-    "city": "Bogotá",
-    "img": "assets/exp_bog-virrey.webp"
+    "city": "Bogotá"
   },
   {
     "id": "bog-usaquen",
@@ -2023,11 +1878,6 @@ export const EXTRA_PLACES = [
       "Keep a detail of the pavement or street lamp.",
       "Compare the enclosing façades from two public positions."
     ],
-    "photoSource": "https://commons.wikimedia.org/wiki/File:Bogot%C3%A1_barrio_Usaqu%C3%A9n_plaza.JPG",
-    "photoAuthor": "Felipe Restrepo Acosta",
-    "photoLicense": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-    "city": "Bogotá",
-    "img": "assets/exp_bog-usaquen.webp"
+    "city": "Bogotá"
   }
 ];

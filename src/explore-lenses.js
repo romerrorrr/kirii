@@ -83,7 +83,7 @@ Madrid: [
  ['Plaza del Ángel, looking down','Walk only as far as the sentence you are reading','When a sentence answers you'],['Read the ground. Look up only when a sentence ends.','Take the first side street after a sentence you like.','Find the word most people have stepped on.','Write down one line and leave it in your archive.'],['letters'],'Follow the letters'],
 [6,317,'colonia-prensa','mad-south','Colonia de la Prensa','Colonia de la Prensa, Eugenia de Montijo','A village for journalists',15,30,[40.3836,-3.7436],wiki('es','Colonia_de_la_Prensa'),HOMES,
  'In 1913 a group of journalists built themselves a village outside Madrid. The city later arrived around it.',
- ['The two little towers, Eugenia de Montijo 61','Turn whenever you lose sight of a tall building','At the house you would have chosen'],['Go in between the towers. Notice what changes in sound.','Turn left at the next garden that is overflowing.','Find a house that kept its name.','Leave by a street you did not use to enter.'],['lanes'],'Enter by the towers']
+ ['The two little towers, Eugenia de Montijo 61','Turn whenever you lose sight of a tall building','At the house you would have chosen'],['Go in between the towers. Notice what changes in sound.','Turn left at the next garden that is overflowing.','Find a house that kept its name.','Leave by a street you did not use to enter.'],['lanes', 'villas'],'Enter by the towers']
 ],
 Barcelona: [
 [0,321,'pavilion','bcn-montjuic','Barcelona Pavilion','Pavelló Mies van der Rohe','A house with nobody in it',15,30,[41.3706,2.15],wiki('en','Barcelona_Pavilion'),TICKET,
@@ -133,7 +133,7 @@ Barcelona: [
  ['Under the bell tower in Plaça de la Vila','From each square, leave by the narrowest street','At the fourth square, with something to drink'],['Leave the square by its narrowest street.','In the next square, find who has been there the longest.','Follow a sound, not a sign.','Look back: can you still see the bell tower?'],['squares'],'Four squares'],
 [6,336,'aiguafreda','bcn-hills','The laundry street','Carrer d’Aiguafreda, Horta','Washerwomen’s lane',15,30,[41.4306,2.1594],'https://meet.barcelona.cat/en/visit-barcelona/discover-barcelona/landmarks-and-places/carrer-aiguafreda-99400477225',HOMES,
  'For three centuries this lane washed the city’s clothes: in on Monday, back on Saturday. The wells are still there.',
- ['The first well you see','Walk as slowly as someone carrying wet sheets','Where the lane runs out'],['Count the wells. Each house had its own.','Find a washing trough with a new job.','Look for anything drying in the sun.','Leave Horta by the steepest street.'],['lanes'],'At laundry speed']
+ ['The first well you see','Walk as slowly as someone carrying wet sheets','Where the lane runs out'],['Count the wells. Each house had its own.','Find a washing trough with a new job.','Look for anything drying in the sun.','Leave Horta by the steepest street.'],['lanes', 'laundry'],'At laundry speed']
 ],
 Lisbon: [
 [0,341,'maat','lis-west','MAAT','MAAT, Avenida Brasília, Belém','A roof you can walk',15,30,[38.6959,-9.1946],'https://en.wikipedia.org/wiki/Museum_of_Art,_Architecture_and_Technology','The roof and riverside are usually open. Exhibitions need a ticket.',
@@ -186,7 +186,7 @@ Lisbon: [
  ['The old Royal Cine, Rua da Graça','Turn only when you find a star','At the seventh star'],['Find the first star. It may be under your feet.','Find a star made of iron.','Find the streets named after his family.','Look for a star that somebody added later.'],['stars'],'Seven stars'],
 [6,357,'mouraria','lis-graca','Neighbours on the wall','Beco das Farinhas, Mouraria','Portraits in the lanes',15,30,[38.7136,-9.1341],'https://spottedbylocals.com/lisbon/a-tribute-by-the-wall',HOMES,
  'The photographer Camilla Watson printed her neighbours straight onto the walls of the lanes where they live.',
- ['Beco das Farinhas','Each portrait chooses the next turn: follow their eyes','When somebody on a wall looks like somebody in a doorway'],['Turn the way the first portrait is looking.','Find a portrait the weather has started to erase.','Look for a door next to its own face.','Say good afternoon to someone who is not on a wall.'],['lanes'],'Follow their eyes']
+ ['Beco das Farinhas','Each portrait chooses the next turn: follow their eyes','When somebody on a wall looks like somebody in a doorway'],['Turn the way the first portrait is looking.','Find a portrait the weather has started to erase.','Look for a door next to its own face.','Say good afternoon to someone who is not on a wall.'],['lanes', 'faces'],'Follow their eyes']
 ],
 London: [
 [0,361,'alexandra-road','lon-north','Alexandra Road','Rowley Way, Alexandra and Ainsworth Estate','Concrete terraces',15,30,[51.5390,-0.1830],wiki('en','Alexandra_Road_Estate'),HOMES,
@@ -236,7 +236,7 @@ London: [
  ['St Michael’s Alley, at the Jamaica Wine House','Never walk on a street with cars','When you meet daylight and a bus'],['Take the alley that looks like a mistake.','Find a door with no street in front of it.','Keep to passages: cross roads, never follow them.','Find the smallest patch of sky.'],['alleys'],'No cars allowed'],
 [6,376,'inner-temple','lon-city','The lawyers’ maze','Mitre Court, Fleet Street','Courtyards off Fleet Street',15,30,[51.5127,-0.1097],wiki('en','Inner_Temple'),'Private lanes usually open on weekdays. Respect closed gates and quiet signs.',
  'A door on Fleet Street leads to a village of lawyers with its own lamps, its own gardens and a winged horse.',
- ['Mitre Court, off Fleet Street','At every fork, follow the winged horse','When you can smell the river'],['Find the first winged horse. Turn that way.','Find the pump in Hare Court.','Read the names painted beside a staircase.','Find a sundial and check it against your phone.'],['lanes'],'Follow the horse']
+ ['Mitre Court, off Fleet Street','At every fork, follow the winged horse','When you can smell the river'],['Find the first winged horse. Turn that way.','Find the pump in Hare Court.','Read the names painted beside a staircase.','Find a sundial and check it against your phone.'],['lanes', 'wings'],'Follow the horse']
 ],
 Dublin: [
 [0,381,'busaras','dub-north','Busáras','Busáras, Store Street','Bus station',15,15,[53.3500,-6.2519],wiki('en','Bus%C3%A1ras'),'Working bus station. The hall is public; do not block passengers.',
@@ -446,7 +446,52 @@ Tokyo: [
 ]
 };
 
-// The first guides belong to one perspective too. They keep their photographs and their general clues.
+// The drawing of each of the first guides (see plates.js). The ones with a number are collections.
+export const DRAW = {
+ 'gongchen': ['threearch'],
+ 'qiaoxi': ['offcanal'],
+ 'xiaohe': ['threewaters'],
+ 'dadou': ['bales'],
+ 'fuyi': ['granary'],
+ 'hefang': ['trade', 12],
+ 'imperial': ['channel'],
+ 'beishan': ['lakeframe'],
+ 'quyuan': ['lotusbridge'],
+ 'guozhuang': ['moonwindow'],
+ 'manao': ['corridor'],
+ 'yunqi': ['bamboo'],
+ 'mad-anglona': ['gardens'],
+ 'mad-vistillas': ['contours'],
+ 'mad-moyano': ['spine', 12],
+ 'mad-matadero': ['slaughterhouse'],
+ 'mad-arganzuela': ['spiralbridge'],
+ 'bcn-poblenou-park': ['skyring'],
+ 'bcn-can-framis': ['patched'],
+ 'bcn-sant-antoni': ['card', 12],
+ 'bcn-tres-xemeneies': ['chimneys'],
+ 'bcn-rubio-lluch': ['courtyards'],
+ 'lis-torel': ['rooftops'],
+ 'lis-principe-real': ['umbrella'],
+ 'lis-tapada': ['agave'],
+ 'lis-gulbenkian': ['reedglass'],
+ 'lis-pavilion': ['sail'],
+ 'lon-barbican': ['highwalk'],
+ 'lon-dunstan': ['tracery'],
+ 'lon-postman': ['plaque', 12],
+ 'lon-coaldrops': ['kiss'],
+ 'lon-gasholder': ['gasring'],
+ 'dub-basin': ['swan'],
+ 'dub-smithfield': ['horseshoe'],
+ 'dub-iveagh': ['hedges'],
+ 'dub-castle-garden': ['serpents'],
+ 'dub-grand-canal': ['poles'],
+ 'bog-eje': ['pools'],
+ 'bog-independencia': ['bricktowers'],
+ 'bog-virgilio': ['brickramp'],
+ 'bog-virrey': ['creek'],
+ 'bog-usaquen': ['village']
+};
+// The first guides belong to one perspective too, and keep their general clues.
 // id: [lens, [facts], [clues], tag, {days, months}]
 export const HOME = {
  'gongchen': [3, ['Cross a busy canal without stopping the boats', 'Three arches, the tallest in the middle', 'The Ming dynasty'], ['Work out why the middle arch is the largest.','Find a step made for a foot and a ramp made for a wheel.','Find the beasts guarding the piers from boats.','Draw the whole bridge in one line.'], 'Three arches'],

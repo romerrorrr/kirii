@@ -80,7 +80,7 @@ export const KO = `東風解凍|The east wind melts the ice|p glass|Find somethi
 
 const RAD = Math.PI / 180, turn = (a) => ((a % 360) + 360) % 360, DAY = 864e5;
 const sunLon = (ms) => { const d = ms / DAY - 10957.5, M = (357.529 + .98560028 * d) * RAD; return turn(280.459 + .98564736 * d + 1.915 * Math.sin(M) + .02 * Math.sin(2 * M)); };
-const koAt = (ms) => Math.floor(turn(sunLon(ms) - 315) / 5);
+export const koAt = (ms) => Math.floor(turn(sunLon(ms) - 315) / 5);
 // the small season of a day, with its first and last date; the noon of that day decides
 export function smallSeason(now = Date.now()) {
   const d = new Date(now), noon = new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12).getTime(), n = koAt(noon); let a = 0, b = 0;
