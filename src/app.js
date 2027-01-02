@@ -67,7 +67,7 @@ export class App extends Companions {
       const south = /Australia|Auckland|Argentina|Buenos|Sao_Paulo|Santiago|Montevideo|Johannesburg/.test(Intl.DateTimeFormat().resolvedOptions().timeZone || '');
       const a = sunArc(city, now, 344, 96), sh = shadowNow(city, now), left = (x) => Math.max(0, Math.min(290, x - 18)), lab = 'position:absolute;top:100px;font:400 12px/1.3 var(--mono);color:#55564E;left:';
       this.almKey = key; this.tiles = cityTiles(city, now, south);
-      this.almMade = { alm: true, almT: city + ' today', hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + a.y.toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), shade: !!sh, ...(sh ? { shB: sh.body, shC: sh.cast, shT: 'Your shadow is ' + sh.m + ' m long', shS: 'margin-top:4px;font:400 13px/1.4 var(--mono);color:#55564E;text-align:' + (sh.left ? 'left' : 'right') } : {}) };
+      this.almMade = { alm: true, almT: city + ' today', hasSun: !!a, ...(a ? { sunN: a.night || 'M-9 -9', sunD: a.day || 'M-9 -9', sunG: a.gold || 'M-9 -9', sunP: 'M' + a.x.toFixed(1) + ' ' + Math.min(a.y, 84).toFixed(1) + 'h0', rise: a.d.hour.rise, sset: a.d.hour.golden + ' gold, ' + a.d.hour.set + ' set', riseS: lab + left(a.riseX) + 'px', setS: lab + Math.min(196, left(a.setX) - 60) + 'px', sunAria: 'Sunrise ' + a.d.hour.rise + ', golden light from ' + a.d.hour.golden + ', sunset ' + a.d.hour.set } : {}), shade: !!sh, ...(sh ? { shB: sh.body, shC: sh.cast, shT: 'Your shadow is ' + sh.m + ' m long', shS: 'margin-top:4px;font:400 13px/1.4 var(--mono);color:#55564E;text-align:' + (sh.left ? 'left' : 'right') } : {}) };
     }
     return { ...this.almMade, almL: this.tiles.map((t) => this.tile(t, visit)) };
   }
@@ -80,7 +80,7 @@ export class App extends Companions {
   }
   tilePic(t, wide) {
     if (t.pic) return this.printed(t.pic.id, photoFile(t.pic.id), t.pic.lens, wide ? 430 : 260, wide ? 255 : 272);
-    if (!t.art || !t.art.draw) return null; const K = this.tileArt || (this.tileArt = new Map()), id = t.id + new Date(this.now ? this.now() : Date.now()).getMonth(); if (!K.has(id)) { if (K.size > 8) K.clear(); try { K.set(id, plate({ ...t.art, month: new Date().getMonth() + 1 })); } catch (e) { K.set(id, null); } } return K.get(id);
+    if (!t.art || !t.art.draw) return null; const K = this.tileArt || (this.tileArt = new Map()), id = t.id + new Date(this.now ? this.now() : Date.now()).getMonth(); if (!K.has(id)) { if (K.size > 8) K.clear(); try { K.set(id, plate({ ...t.art, plain: true, month: new Date().getMonth() + 1 })); } catch (e) { K.set(id, null); } } return K.get(id);
   }
   get printed() { return this.press_ || (this.press_ = printer(() => { clearTimeout(this.inkT); this.inkT = setTimeout(() => this.setState({ ink: (this.state.ink || 0) + 1 }), 30); })); }
   /** The story behind a picture, and the way to go and look for it. */

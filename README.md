@@ -134,8 +134,9 @@ Explore tiene 174 lugares en ocho ciudades (Hangzhou, Madrid, Barcelona, Lisboa,
 Las caminatas libres (5 minutos, otras ciudades o una habitación) también son distintas en cada perspectiva: 21 en total.
 
 - `src/explore-lenses.js`: los lugares de cada perspectiva. Para agregar uno, copia una línea; cada uno lleva el enlace a su fuente.
-- `src/explore-cities.js` y `src/explore-photos.js`: los 42 lugares con fotografía y sus licencias (ver `CREDITS.md`).
-- `src/plates.js`: los dibujos de los lugares sin foto. Son código, no imágenes generadas.
+- `src/explore-cities.js`: los primeros 42 lugares.
+- `src/plates.js`: los dibujos. Son código, no imágenes generadas. Casi todo Explore usa dibujos.
+- `src/photos.js` y `assets/ph/`: las fotos libres de Wikimedia Commons que el celular imprime con dos tintas, en los lugares cuyos dibujos se parecían demasiado (Collector y Walker), en las caminatas libres y en Today. Autores y licencias en `CREDITS.md`.
 - `src/explore.js`: cómo se elige. Primero los lugares de la perspectiva; pesan la duración, la cercanía, el mercado o la temporada de hoy, y lo que ya caminaste.
 
 No estima rutas, traslados ni horarios en vivo. La ubicación es opcional, se usa una sola vez en el teléfono y no se guarda. Los tickets guardados conservan su perspectiva y su duración.
